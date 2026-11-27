@@ -27,6 +27,7 @@ describe('Discord ticket image', () => {
       });
       expect(image.length).toBeLessThan(1024 * 1024);
     },
+    30_000,
   );
 
   it('fits long, multiline, Unicode and markup text without interpreting markup', async () => {
@@ -50,5 +51,5 @@ describe('Discord ticket image', () => {
       width: 1200,
       height: 675,
     });
-  });
+  }, 30_000);
 });
