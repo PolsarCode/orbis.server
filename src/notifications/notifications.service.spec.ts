@@ -282,3 +282,50 @@ describe('Listing notifications across blocks', () => {
     );
   });
 });
+
+describe('Unseen notifications', () => {
+  const seenAt = new Date('2026-11-20T12:00:00Z');
+  const count = jest.fn();
+  const user = { findUnique: jest.fn(), update: jest.fn() };
+  const prisma = { notification: { count }, user };
+  const service = new NotificationsService(
+    prisma as unknown as PrismaService,
+    {} as PresenceGateway,
+  );
+
+  beforeEach(() => jest.clearAllMocks());
+
+  it('counts only unread notifications newer than when the bell was last opened', async () => {
+    user.findUnique.mockResolvedValue({ notificationsSeenAt: seenAt });
+    count.mockResolvedValueOnce(5).mockResolvedValueOnce(2);
+
+    await expect(service.unreadCount(4)).resolves.toEqual({
+      unreadCount: 5,
+      unseenCount: 2,
+    });
+    expect(count).toHaveBeenCalledWith({
+      where: { userId: 4, readAt: null, createdAt: { gt: seenAt } },
+    });
+  });
+
+  it('treats every unread notification as unseen when the bell was never opened', async () => {
+    user.findUnique.mockResolvedValue({ notificationsSeenAt: null });
+    count.mockResolvedValueOnce(3);
+
+    await expect(service.unreadCount(4)).resolves.toEqual({
+      unreadCount: 3,
+      unseenCount: 3,
+    });
+    expect(count).toHaveBeenCalledTimes(1);
+  });
+
+  it('records when the bell was opened without marking anything read', async () => {
+    await service.markSeen(4);
+
+    expect(user.update).toHaveBeenCalledWith({
+      where: { id: 4 },
+      data: { notificationsSeenAt: expect.any(Date) },
+    });
+    expect(count).not.toHaveBeenCalled();
+  });
+});

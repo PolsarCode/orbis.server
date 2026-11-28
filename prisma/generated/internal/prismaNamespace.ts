@@ -4869,6 +4869,7 @@ export const UserScalarFieldEnum = {
   deletionCode: 'deletionCode',
   deletionCodeExpiresAt: 'deletionCodeExpiresAt',
   sessionsRevokedAt: 'sessionsRevokedAt',
+  notificationsSeenAt: 'notificationsSeenAt',
   suggestionSlots: 'suggestionSlots',
   suggestionSlotsAt: 'suggestionSlotsAt',
   tourCompletedAt: 'tourCompletedAt',

@@ -66,6 +66,7 @@ export type UserMinAggregateOutputType = {
   deletionCode: string | null
   deletionCodeExpiresAt: Date | null
   sessionsRevokedAt: Date | null
+  notificationsSeenAt: Date | null
   suggestionSlots: number | null
   suggestionSlotsAt: Date | null
   tourCompletedAt: Date | null
@@ -101,6 +102,7 @@ export type UserMaxAggregateOutputType = {
   deletionCode: string | null
   deletionCodeExpiresAt: Date | null
   sessionsRevokedAt: Date | null
+  notificationsSeenAt: Date | null
   suggestionSlots: number | null
   suggestionSlotsAt: Date | null
   tourCompletedAt: Date | null
@@ -138,6 +140,7 @@ export type UserCountAggregateOutputType = {
   deletionCode: number
   deletionCodeExpiresAt: number
   sessionsRevokedAt: number
+  notificationsSeenAt: number
   suggestionSlots: number
   suggestionSlotsAt: number
   tourCompletedAt: number
@@ -188,6 +191,7 @@ export type UserMinAggregateInputType = {
   deletionCode?: true
   deletionCodeExpiresAt?: true
   sessionsRevokedAt?: true
+  notificationsSeenAt?: true
   suggestionSlots?: true
   suggestionSlotsAt?: true
   tourCompletedAt?: true
@@ -223,6 +227,7 @@ export type UserMaxAggregateInputType = {
   deletionCode?: true
   deletionCodeExpiresAt?: true
   sessionsRevokedAt?: true
+  notificationsSeenAt?: true
   suggestionSlots?: true
   suggestionSlotsAt?: true
   tourCompletedAt?: true
@@ -260,6 +265,7 @@ export type UserCountAggregateInputType = {
   deletionCode?: true
   deletionCodeExpiresAt?: true
   sessionsRevokedAt?: true
+  notificationsSeenAt?: true
   suggestionSlots?: true
   suggestionSlotsAt?: true
   tourCompletedAt?: true
@@ -385,6 +391,7 @@ export type UserGroupByOutputType = {
   deletionCode: string | null
   deletionCodeExpiresAt: Date | null
   sessionsRevokedAt: Date | null
+  notificationsSeenAt: Date | null
   suggestionSlots: number
   suggestionSlotsAt: Date | null
   tourCompletedAt: Date | null
@@ -446,6 +453,7 @@ export type UserWhereInput = {
   deletionCode?: Prisma.StringNullableFilter<"User"> | string | null
   deletionCodeExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   sessionsRevokedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  notificationsSeenAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   suggestionSlots?: Prisma.IntFilter<"User"> | number
   suggestionSlotsAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   tourCompletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -526,6 +534,7 @@ export type UserOrderByWithRelationInput = {
   deletionCode?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionCodeExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionsRevokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notificationsSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   suggestionSlots?: Prisma.SortOrder
   suggestionSlotsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tourCompletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -609,6 +618,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   deletionCode?: Prisma.StringNullableFilter<"User"> | string | null
   deletionCodeExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   sessionsRevokedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  notificationsSeenAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   suggestionSlots?: Prisma.IntFilter<"User"> | number
   suggestionSlotsAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   tourCompletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -689,6 +699,7 @@ export type UserOrderByWithAggregationInput = {
   deletionCode?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionCodeExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionsRevokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notificationsSeenAt?: Prisma.SortOrderInput | Prisma.SortOrder
   suggestionSlots?: Prisma.SortOrder
   suggestionSlotsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tourCompletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -735,6 +746,7 @@ export type UserScalarWhereWithAggregatesInput = {
   deletionCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   deletionCodeExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   sessionsRevokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  notificationsSeenAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   suggestionSlots?: Prisma.IntWithAggregatesFilter<"User"> | number
   suggestionSlotsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   tourCompletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -772,6 +784,7 @@ export type UserCreateInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -852,6 +865,7 @@ export type UserUncheckedCreateInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -931,6 +945,7 @@ export type UserUpdateInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1011,6 +1026,7 @@ export type UserUncheckedUpdateInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1091,6 +1107,7 @@ export type UserCreateManyInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -1128,6 +1145,7 @@ export type UserUpdateManyMutationInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1166,6 +1184,7 @@ export type UserUncheckedUpdateManyInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1230,6 +1249,7 @@ export type UserCountOrderByAggregateInput = {
   deletionCode?: Prisma.SortOrder
   deletionCodeExpiresAt?: Prisma.SortOrder
   sessionsRevokedAt?: Prisma.SortOrder
+  notificationsSeenAt?: Prisma.SortOrder
   suggestionSlots?: Prisma.SortOrder
   suggestionSlotsAt?: Prisma.SortOrder
   tourCompletedAt?: Prisma.SortOrder
@@ -1272,6 +1292,7 @@ export type UserMaxOrderByAggregateInput = {
   deletionCode?: Prisma.SortOrder
   deletionCodeExpiresAt?: Prisma.SortOrder
   sessionsRevokedAt?: Prisma.SortOrder
+  notificationsSeenAt?: Prisma.SortOrder
   suggestionSlots?: Prisma.SortOrder
   suggestionSlotsAt?: Prisma.SortOrder
   tourCompletedAt?: Prisma.SortOrder
@@ -1307,6 +1328,7 @@ export type UserMinOrderByAggregateInput = {
   deletionCode?: Prisma.SortOrder
   deletionCodeExpiresAt?: Prisma.SortOrder
   sessionsRevokedAt?: Prisma.SortOrder
+  notificationsSeenAt?: Prisma.SortOrder
   suggestionSlots?: Prisma.SortOrder
   suggestionSlotsAt?: Prisma.SortOrder
   tourCompletedAt?: Prisma.SortOrder
@@ -1990,6 +2012,7 @@ export type UserCreateWithoutOwnedCommunitiesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2069,6 +2092,7 @@ export type UserUncheckedCreateWithoutOwnedCommunitiesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2163,6 +2187,7 @@ export type UserUpdateWithoutOwnedCommunitiesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2242,6 +2267,7 @@ export type UserUncheckedUpdateWithoutOwnedCommunitiesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2320,6 +2346,7 @@ export type UserCreateWithoutMembershipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2399,6 +2426,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2493,6 +2521,7 @@ export type UserUpdateWithoutMembershipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2572,6 +2601,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2650,6 +2680,7 @@ export type UserCreateWithoutRailFoldersInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2729,6 +2760,7 @@ export type UserUncheckedCreateWithoutRailFoldersInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -2823,6 +2855,7 @@ export type UserUpdateWithoutRailFoldersInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2902,6 +2935,7 @@ export type UserUncheckedUpdateWithoutRailFoldersInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2980,6 +3014,7 @@ export type UserCreateWithoutInvitesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3059,6 +3094,7 @@ export type UserUncheckedCreateWithoutInvitesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3153,6 +3189,7 @@ export type UserUpdateWithoutInvitesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3232,6 +3269,7 @@ export type UserUncheckedUpdateWithoutInvitesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3310,6 +3348,7 @@ export type UserCreateWithoutCommunityBansInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3389,6 +3428,7 @@ export type UserUncheckedCreateWithoutCommunityBansInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3472,6 +3512,7 @@ export type UserCreateWithoutIssuedCommunityBansInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3551,6 +3592,7 @@ export type UserUncheckedCreateWithoutIssuedCommunityBansInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -3645,6 +3687,7 @@ export type UserUpdateWithoutCommunityBansInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3724,6 +3767,7 @@ export type UserUncheckedUpdateWithoutCommunityBansInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3813,6 +3857,7 @@ export type UserUpdateWithoutIssuedCommunityBansInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3892,6 +3937,7 @@ export type UserUncheckedUpdateWithoutIssuedCommunityBansInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3970,6 +4016,7 @@ export type UserCreateWithoutWallPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4049,6 +4096,7 @@ export type UserUncheckedCreateWithoutWallPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4132,6 +4180,7 @@ export type UserCreateWithoutPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4211,6 +4260,7 @@ export type UserUncheckedCreateWithoutPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4305,6 +4355,7 @@ export type UserUpdateWithoutWallPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4384,6 +4435,7 @@ export type UserUncheckedUpdateWithoutWallPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4473,6 +4525,7 @@ export type UserUpdateWithoutPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4552,6 +4605,7 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4630,6 +4684,7 @@ export type UserCreateWithoutRepostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4709,6 +4764,7 @@ export type UserUncheckedCreateWithoutRepostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -4803,6 +4859,7 @@ export type UserUpdateWithoutRepostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4882,6 +4939,7 @@ export type UserUncheckedUpdateWithoutRepostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4960,6 +5018,7 @@ export type UserCreateWithoutCommentsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5039,6 +5098,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5133,6 +5193,7 @@ export type UserUpdateWithoutCommentsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5212,6 +5273,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5290,6 +5352,7 @@ export type UserCreateWithoutLikesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5369,6 +5432,7 @@ export type UserUncheckedCreateWithoutLikesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5463,6 +5527,7 @@ export type UserUpdateWithoutLikesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5542,6 +5607,7 @@ export type UserUncheckedUpdateWithoutLikesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5620,6 +5686,7 @@ export type UserCreateWithoutBookmarksInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5699,6 +5766,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -5793,6 +5861,7 @@ export type UserUpdateWithoutBookmarksInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5872,6 +5941,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5950,6 +6020,7 @@ export type UserCreateWithoutForumThreadsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6029,6 +6100,7 @@ export type UserUncheckedCreateWithoutForumThreadsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6123,6 +6195,7 @@ export type UserUpdateWithoutForumThreadsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6202,6 +6275,7 @@ export type UserUncheckedUpdateWithoutForumThreadsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6280,6 +6354,7 @@ export type UserCreateWithoutForumPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6359,6 +6434,7 @@ export type UserUncheckedCreateWithoutForumPostsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6453,6 +6529,7 @@ export type UserUpdateWithoutForumPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6532,6 +6609,7 @@ export type UserUncheckedUpdateWithoutForumPostsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6610,6 +6688,7 @@ export type UserCreateWithoutSentFriendshipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6689,6 +6768,7 @@ export type UserUncheckedCreateWithoutSentFriendshipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6772,6 +6852,7 @@ export type UserCreateWithoutReceivedFriendshipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6851,6 +6932,7 @@ export type UserUncheckedCreateWithoutReceivedFriendshipsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -6945,6 +7027,7 @@ export type UserUpdateWithoutSentFriendshipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7024,6 +7107,7 @@ export type UserUncheckedUpdateWithoutSentFriendshipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7113,6 +7197,7 @@ export type UserUpdateWithoutReceivedFriendshipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7192,6 +7277,7 @@ export type UserUncheckedUpdateWithoutReceivedFriendshipsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7270,6 +7356,7 @@ export type UserCreateWithoutSuggestionDismissalsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -7349,6 +7436,7 @@ export type UserUncheckedCreateWithoutSuggestionDismissalsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -7432,6 +7520,7 @@ export type UserCreateWithoutDismissedByInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -7511,6 +7600,7 @@ export type UserUncheckedCreateWithoutDismissedByInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -7605,6 +7695,7 @@ export type UserUpdateWithoutSuggestionDismissalsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7684,6 +7775,7 @@ export type UserUncheckedUpdateWithoutSuggestionDismissalsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7773,6 +7865,7 @@ export type UserUpdateWithoutDismissedByInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7852,6 +7945,7 @@ export type UserUncheckedUpdateWithoutDismissedByInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7930,6 +8024,7 @@ export type UserCreateWithoutHashtagUsagesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8009,6 +8104,7 @@ export type UserUncheckedCreateWithoutHashtagUsagesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8103,6 +8199,7 @@ export type UserUpdateWithoutHashtagUsagesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8182,6 +8279,7 @@ export type UserUncheckedUpdateWithoutHashtagUsagesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8260,6 +8358,7 @@ export type UserCreateWithoutHashtagFollowsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8339,6 +8438,7 @@ export type UserUncheckedCreateWithoutHashtagFollowsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8433,6 +8533,7 @@ export type UserUpdateWithoutHashtagFollowsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8512,6 +8613,7 @@ export type UserUncheckedUpdateWithoutHashtagFollowsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8590,6 +8692,7 @@ export type UserCreateWithoutLibraryEntriesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8669,6 +8772,7 @@ export type UserUncheckedCreateWithoutLibraryEntriesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8763,6 +8867,7 @@ export type UserUpdateWithoutLibraryEntriesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8842,6 +8947,7 @@ export type UserUncheckedUpdateWithoutLibraryEntriesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -8920,6 +9026,7 @@ export type UserCreateWithoutCreatedConversationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -8999,6 +9106,7 @@ export type UserUncheckedCreateWithoutCreatedConversationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9082,6 +9190,7 @@ export type UserCreateWithoutConversationsAsAInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9161,6 +9270,7 @@ export type UserUncheckedCreateWithoutConversationsAsAInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9244,6 +9354,7 @@ export type UserCreateWithoutConversationsAsBInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9323,6 +9434,7 @@ export type UserUncheckedCreateWithoutConversationsAsBInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9417,6 +9529,7 @@ export type UserUpdateWithoutCreatedConversationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9496,6 +9609,7 @@ export type UserUncheckedUpdateWithoutCreatedConversationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9585,6 +9699,7 @@ export type UserUpdateWithoutConversationsAsAInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9664,6 +9779,7 @@ export type UserUncheckedUpdateWithoutConversationsAsAInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9753,6 +9869,7 @@ export type UserUpdateWithoutConversationsAsBInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9832,6 +9949,7 @@ export type UserUncheckedUpdateWithoutConversationsAsBInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -9910,6 +10028,7 @@ export type UserCreateWithoutConversationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -9989,6 +10108,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10083,6 +10203,7 @@ export type UserUpdateWithoutConversationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10162,6 +10283,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10240,6 +10362,7 @@ export type UserCreateWithoutMessagesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10319,6 +10442,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10413,6 +10537,7 @@ export type UserUpdateWithoutMessagesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10492,6 +10617,7 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10570,6 +10696,7 @@ export type UserCreateWithoutMessageReactionsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10649,6 +10776,7 @@ export type UserUncheckedCreateWithoutMessageReactionsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10743,6 +10871,7 @@ export type UserUpdateWithoutMessageReactionsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10822,6 +10951,7 @@ export type UserUncheckedUpdateWithoutMessageReactionsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -10900,6 +11030,7 @@ export type UserCreateWithoutNotificationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -10979,6 +11110,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11062,6 +11194,7 @@ export type UserCreateWithoutCausedNotificationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11141,6 +11274,7 @@ export type UserUncheckedCreateWithoutCausedNotificationsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11235,6 +11369,7 @@ export type UserUpdateWithoutNotificationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11314,6 +11449,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11403,6 +11539,7 @@ export type UserUpdateWithoutCausedNotificationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11482,6 +11619,7 @@ export type UserUncheckedUpdateWithoutCausedNotificationsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11560,6 +11698,7 @@ export type UserCreateWithoutReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11639,6 +11778,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11722,6 +11862,7 @@ export type UserCreateWithoutAssignedReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11801,6 +11942,7 @@ export type UserUncheckedCreateWithoutAssignedReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -11895,6 +12037,7 @@ export type UserUpdateWithoutReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -11974,6 +12117,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12063,6 +12207,7 @@ export type UserUpdateWithoutAssignedReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12142,6 +12287,7 @@ export type UserUncheckedUpdateWithoutAssignedReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12220,6 +12366,7 @@ export type UserCreateWithoutReportCommentsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12299,6 +12446,7 @@ export type UserUncheckedCreateWithoutReportCommentsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12393,6 +12541,7 @@ export type UserUpdateWithoutReportCommentsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12472,6 +12621,7 @@ export type UserUncheckedUpdateWithoutReportCommentsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12550,6 +12700,7 @@ export type UserCreateWithoutContentReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12629,6 +12780,7 @@ export type UserUncheckedCreateWithoutContentReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12712,6 +12864,7 @@ export type UserCreateWithoutResolvedReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12791,6 +12944,7 @@ export type UserUncheckedCreateWithoutResolvedReportsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -12885,6 +13039,7 @@ export type UserUpdateWithoutContentReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12964,6 +13119,7 @@ export type UserUncheckedUpdateWithoutContentReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13053,6 +13209,7 @@ export type UserUpdateWithoutResolvedReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13132,6 +13289,7 @@ export type UserUncheckedUpdateWithoutResolvedReportsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13210,6 +13368,7 @@ export type UserCreateWithoutBlocksMadeInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -13289,6 +13448,7 @@ export type UserUncheckedCreateWithoutBlocksMadeInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -13372,6 +13532,7 @@ export type UserCreateWithoutBlocksReceivedInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -13451,6 +13612,7 @@ export type UserUncheckedCreateWithoutBlocksReceivedInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -13545,6 +13707,7 @@ export type UserUpdateWithoutBlocksMadeInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13624,6 +13787,7 @@ export type UserUncheckedUpdateWithoutBlocksMadeInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13713,6 +13877,7 @@ export type UserUpdateWithoutBlocksReceivedInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13792,6 +13957,7 @@ export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13870,6 +14036,7 @@ export type UserCreateWithoutMutesMadeInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -13949,6 +14116,7 @@ export type UserUncheckedCreateWithoutMutesMadeInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14032,6 +14200,7 @@ export type UserCreateWithoutMutesReceivedInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14111,6 +14280,7 @@ export type UserUncheckedCreateWithoutMutesReceivedInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14205,6 +14375,7 @@ export type UserUpdateWithoutMutesMadeInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14284,6 +14455,7 @@ export type UserUncheckedUpdateWithoutMutesMadeInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14373,6 +14545,7 @@ export type UserUpdateWithoutMutesReceivedInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14452,6 +14625,7 @@ export type UserUncheckedUpdateWithoutMutesReceivedInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14530,6 +14704,7 @@ export type UserCreateWithoutKeywordFiltersInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14609,6 +14784,7 @@ export type UserUncheckedCreateWithoutKeywordFiltersInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14703,6 +14879,7 @@ export type UserUpdateWithoutKeywordFiltersInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14782,6 +14959,7 @@ export type UserUncheckedUpdateWithoutKeywordFiltersInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -14860,6 +15038,7 @@ export type UserCreateWithoutSteamAccountInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -14939,6 +15118,7 @@ export type UserUncheckedCreateWithoutSteamAccountInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -15033,6 +15213,7 @@ export type UserUpdateWithoutSteamAccountInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15112,6 +15293,7 @@ export type UserUncheckedUpdateWithoutSteamAccountInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15190,6 +15372,7 @@ export type UserCreateWithoutSteamGamesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -15269,6 +15452,7 @@ export type UserUncheckedCreateWithoutSteamGamesInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -15363,6 +15547,7 @@ export type UserUpdateWithoutSteamGamesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15442,6 +15627,7 @@ export type UserUncheckedUpdateWithoutSteamGamesInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15520,6 +15706,7 @@ export type UserCreateWithoutOauthAccountsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -15599,6 +15786,7 @@ export type UserUncheckedCreateWithoutOauthAccountsInput = {
   deletionCode?: string | null
   deletionCodeExpiresAt?: Date | string | null
   sessionsRevokedAt?: Date | string | null
+  notificationsSeenAt?: Date | string | null
   suggestionSlots?: number
   suggestionSlotsAt?: Date | string | null
   tourCompletedAt?: Date | string | null
@@ -15693,6 +15881,7 @@ export type UserUpdateWithoutOauthAccountsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15772,6 +15961,7 @@ export type UserUncheckedUpdateWithoutOauthAccountsInput = {
   deletionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deletionCodeExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sessionsRevokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notificationsSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   suggestionSlots?: Prisma.IntFieldUpdateOperationsInput | number
   suggestionSlotsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tourCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16242,6 +16432,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deletionCode?: boolean
   deletionCodeExpiresAt?: boolean
   sessionsRevokedAt?: boolean
+  notificationsSeenAt?: boolean
   suggestionSlots?: boolean
   suggestionSlotsAt?: boolean
   tourCompletedAt?: boolean
@@ -16323,6 +16514,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   deletionCode?: boolean
   deletionCodeExpiresAt?: boolean
   sessionsRevokedAt?: boolean
+  notificationsSeenAt?: boolean
   suggestionSlots?: boolean
   suggestionSlotsAt?: boolean
   tourCompletedAt?: boolean
@@ -16361,6 +16553,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   deletionCode?: boolean
   deletionCodeExpiresAt?: boolean
   sessionsRevokedAt?: boolean
+  notificationsSeenAt?: boolean
   suggestionSlots?: boolean
   suggestionSlotsAt?: boolean
   tourCompletedAt?: boolean
@@ -16399,6 +16592,7 @@ export type UserSelectScalar = {
   deletionCode?: boolean
   deletionCodeExpiresAt?: boolean
   sessionsRevokedAt?: boolean
+  notificationsSeenAt?: boolean
   suggestionSlots?: boolean
   suggestionSlotsAt?: boolean
   tourCompletedAt?: boolean
@@ -16407,7 +16601,7 @@ export type UserSelectScalar = {
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "name" | "avatarUrl" | "coverUrl" | "backgroundUrl" | "password" | "twoFactorSecret" | "twoFactorEnabledAt" | "twoFactorCodes" | "twoFactorLastStep" | "emailVerifiedAt" | "theme" | "appearOffline" | "showNsfw" | "showChangelog" | "mutedNotifications" | "status" | "isPublic" | "isAdmin" | "isVerified" | "suspendedAt" | "suspendedUntil" | "suspensionReason" | "deleteAt" | "deletionCode" | "deletionCodeExpiresAt" | "sessionsRevokedAt" | "suggestionSlots" | "suggestionSlotsAt" | "tourCompletedAt" | "checklistDismissedAt" | "completedTours" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "name" | "avatarUrl" | "coverUrl" | "backgroundUrl" | "password" | "twoFactorSecret" | "twoFactorEnabledAt" | "twoFactorCodes" | "twoFactorLastStep" | "emailVerifiedAt" | "theme" | "appearOffline" | "showNsfw" | "showChangelog" | "mutedNotifications" | "status" | "isPublic" | "isAdmin" | "isVerified" | "suspendedAt" | "suspendedUntil" | "suspensionReason" | "deleteAt" | "deletionCode" | "deletionCodeExpiresAt" | "sessionsRevokedAt" | "notificationsSeenAt" | "suggestionSlots" | "suggestionSlotsAt" | "tourCompletedAt" | "checklistDismissedAt" | "completedTours" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ownedCommunities?: boolean | Prisma.User$ownedCommunitiesArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -16532,6 +16726,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     deletionCode: string | null
     deletionCodeExpiresAt: Date | null
     sessionsRevokedAt: Date | null
+    notificationsSeenAt: Date | null
     suggestionSlots: number
     suggestionSlotsAt: Date | null
     tourCompletedAt: Date | null
@@ -17032,6 +17227,7 @@ export interface UserFieldRefs {
   readonly deletionCode: Prisma.FieldRef<"User", 'String'>
   readonly deletionCodeExpiresAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly sessionsRevokedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly notificationsSeenAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly suggestionSlots: Prisma.FieldRef<"User", 'Int'>
   readonly suggestionSlotsAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly tourCompletedAt: Prisma.FieldRef<"User", 'DateTime'>

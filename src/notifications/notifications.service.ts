@@ -200,10 +200,27 @@ export class NotificationsService {
   }
 
   async unreadCount(userId: number) {
-    const unreadCount = await this.prisma.notification.count({
-      where: { userId, readAt: null },
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { notificationsSeenAt: true },
     });
-    return { unreadCount };
+    const seenAt = user?.notificationsSeenAt;
+    const [unreadCount, unseenCount] = await Promise.all([
+      this.prisma.notification.count({ where: { userId, readAt: null } }),
+      seenAt
+        ? this.prisma.notification.count({
+            where: { userId, readAt: null, createdAt: { gt: seenAt } },
+          })
+        : null,
+    ]);
+    return { unreadCount, unseenCount: unseenCount ?? unreadCount };
+  }
+
+  async markSeen(userId: number) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { notificationsSeenAt: new Date() },
+    });
   }
 
   async markRead(userId: number, id: number) {

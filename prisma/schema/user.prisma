@@ -45,6 +45,7 @@ model User {
   deletionCode          String?
   deletionCodeExpiresAt DateTime?
   sessionsRevokedAt     DateTime?
+  notificationsSeenAt   DateTime?
   suggestionSlots       Int                   @default(10)
   suggestionSlotsAt     DateTime?
   tourCompletedAt       DateTime?

@@ -46,6 +46,12 @@ export class NotificationsController {
     return this.notificationsService.markAllRead(userId);
   }
 
+  @Post('seen')
+  @HttpCode(204)
+  markSeen(@UserId() userId: number): Promise<void> {
+    return this.notificationsService.markSeen(userId);
+  }
+
   @Post(':id/read')
   @HttpCode(204)
   markRead(
