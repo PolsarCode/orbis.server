@@ -49,7 +49,8 @@ import {
   viewableProfiles,
 } from './wall-access';
 import { LikesService } from '../likes/likes.service';
-import { coverUrl, getMedia } from '../library/library-api';
+import { loadMedia } from '../library/games';
+import { coverUrl } from '../library/library-api';
 import {
   HiddenBecause,
   hiddenFor,
@@ -1862,7 +1863,8 @@ export class PostsService {
     if (!/^\d{1,12}$/.test(mediaSourceId)) {
       throw new NotFoundException('Title not found');
     }
-    const media = await getMedia(
+    const media = await loadMedia(
+      this.prisma,
       mediaType,
       mediaSourceId,
       await showsNsfw(this.prisma, authorId),

@@ -74,6 +74,9 @@ export const ModelName = {
   ForumPost: 'ForumPost',
   Friendship: 'Friendship',
   SuggestionDismissal: 'SuggestionDismissal',
+  Game: 'Game',
+  GameList: 'GameList',
+  GameChart: 'GameChart',
   Hashtag: 'Hashtag',
   HashtagUsage: 'HashtagUsage',
   HashtagFollow: 'HashtagFollow',
@@ -448,6 +451,35 @@ export const SuggestionDismissalScalarFieldEnum = {
 } as const
 
 export type SuggestionDismissalScalarFieldEnum = (typeof SuggestionDismissalScalarFieldEnum)[keyof typeof SuggestionDismissalScalarFieldEnum]
+
+
+export const GameScalarFieldEnum = {
+  id: 'id',
+  data: 'data',
+  fetchedAt: 'fetchedAt'
+} as const
+
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const GameListScalarFieldEnum = {
+  key: 'key',
+  items: 'items',
+  fetchedAt: 'fetchedAt'
+} as const
+
+export type GameListScalarFieldEnum = (typeof GameListScalarFieldEnum)[keyof typeof GameListScalarFieldEnum]
+
+
+export const GameChartScalarFieldEnum = {
+  week: 'week',
+  adult: 'adult',
+  previousWeek: 'previousWeek',
+  entries: 'entries',
+  createdAt: 'createdAt'
+} as const
+
+export type GameChartScalarFieldEnum = (typeof GameChartScalarFieldEnum)[keyof typeof GameChartScalarFieldEnum]
 
 
 export const HashtagScalarFieldEnum = {

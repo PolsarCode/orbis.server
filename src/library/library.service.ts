@@ -26,9 +26,16 @@ import {
   imageUrl,
   Media,
   MEDIA_LISTS,
-  searchMedia,
   Season,
 } from './library-api';
+import { getGameChart } from './game-charts';
+import {
+  getGameList,
+  getGames,
+  getGameSeason,
+  loadMedia,
+  searchTitles,
+} from './games';
 import { GUEST_USER_ID } from '../auth/allow-guest';
 import { nsfwEntries, showsNsfw } from '../users/nsfw';
 import { notSuspended } from '../users/suspension';
@@ -110,9 +117,9 @@ function scheduledMonth(month: string, now: Date) {
   return offset >= -1 && offset <= 2;
 }
 
-function releaseOf(media: Media | null) {
-  const date = media?.details?.releaseDate;
-  const precision = media?.details?.releaseDatePrecision;
+function releaseOf(media: Media) {
+  const date = media.details?.releaseDate;
+  const precision = media.details?.releaseDatePrecision;
   return {
     releaseDate: typeof date === 'string' ? date : null,
     precision: PRECISIONS.find((value) => value === precision) ?? null,
@@ -231,7 +238,6 @@ export class LibraryService {
   private charts = new ExpiringCache<Chart>();
   private seasons = new ExpiringCache<Season>();
   private schedules = new ExpiringCache<AiringEpisode[]>();
-  private games = new ExpiringCache<Media>();
 
   constructor(
     private prisma: PrismaService,
@@ -313,7 +319,10 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     const items = await this.lists.get(
       `${type}:${name}:${adult}`,
-      () => getMediaList(type, name, adult),
+      () =>
+        type === 'game'
+          ? getGameList(this.prisma, name, adult)
+          : getMediaList(type, name, adult),
       () => LIST_LIFETIME_MS,
     );
     return this.listItems(userId, items);
@@ -327,7 +336,10 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     const found = await this.seasons.get(
       `${type}:${season}:${adult}`,
-      () => getSeason(type, season, adult),
+      () =>
+        type === 'game'
+          ? getGameSeason(this.prisma, season, adult)
+          : getSeason(type, season, adult),
       () => LIST_LIFETIME_MS,
     );
     return {
@@ -410,7 +422,10 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     return this.charts.get(
       `${type}:${week || 'current'}:${adult}`,
-      () => getChart(type, week, adult),
+      () =>
+        type === 'game'
+          ? getGameChart(this.prisma, week, adult)
+          : getChart(type, week, adult),
       chartLifetime,
     );
   }
@@ -597,7 +612,7 @@ export class LibraryService {
       throw new BadRequestException('Search for 2 to 100 characters');
     }
 
-    const results = await searchMedia(
+    const results = await searchTitles(
       query,
       await showsNsfw(this.prisma, userId),
     );
@@ -625,7 +640,8 @@ export class LibraryService {
       throw new NotFoundException('Title not found');
     }
 
-    const media = await getMedia(
+    const media = await loadMedia(
+      this.prisma,
       type,
       sourceId,
       await showsNsfw(this.prisma, userId),
@@ -702,15 +718,12 @@ export class LibraryService {
             () => LIST_LIFETIME_MS,
           )
         : [],
-      Promise.allSettled(
-        games.map((entry) =>
-          this.games.get(
-            `${entry.sourceId}:${adult}`,
-            () => getMedia('game', entry.sourceId, adult),
-            () => LIST_LIFETIME_MS,
-          ),
-        ),
-      ),
+      games.length > 0
+        ? getGames(
+            this.prisma,
+            games.map((entry) => entry.sourceId),
+          )
+        : new Map<string, Media>(),
     ]);
 
     const animeById = new Map(anime.map((entry) => [entry.sourceId, entry]));
@@ -731,10 +744,10 @@ export class LibraryService {
             ]
           : [];
       }),
-      games: games.flatMap((entry, index) => {
-        const profile = profiles[index];
-        if (profile.status === 'rejected') return [];
-        const release = releaseOf(profile.value);
+      games: games.flatMap((entry) => {
+        const profile = profiles.get(entry.sourceId);
+        if (!profile) return [];
+        const release = releaseOf(profile);
         if (
           release.releaseDate &&
           releaseEnd(release.releaseDate, release.precision) <= now.getTime()
@@ -776,7 +789,8 @@ export class LibraryService {
       progress = 0,
     }: AddLibraryEntryDto,
   ): Promise<LibraryEntryView> {
-    const media = await getMedia(
+    const media = await loadMedia(
+      this.prisma,
       type,
       sourceId,
       await showsNsfw(this.prisma, userId),

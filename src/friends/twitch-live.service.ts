@@ -5,10 +5,12 @@ import {
   OnModuleDestroy,
   OnModuleInit,
 } from '@nestjs/common';
+import { OAUTH_TIMEOUT_MS } from '../auth/oauth/oauth-providers';
 import {
-  OAUTH_TIMEOUT_MS,
-  oauthProviders,
-} from '../auth/oauth/oauth-providers';
+  TwitchAppToken,
+  TwitchCredentials,
+  twitchCredentials,
+} from '../common/twitch-app-token';
 import { PrismaService } from '../prisma.service';
 import { PresenceGateway } from './presence.gateway';
 
@@ -64,7 +66,7 @@ type ScheduleSegment = {
 export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(TwitchLiveService.name);
   private timer?: NodeJS.Timeout;
-  private appToken: { value: string; expiresAt: number } | null = null;
+  private appToken = new TwitchAppToken();
   private schedules = new Map<
     string,
     { value: NextStream | null; expiresAt: number }
@@ -77,7 +79,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
   ) {}
 
   onModuleInit() {
-    if (!this.credentials()) return;
+    if (!twitchCredentials()) return;
     this.timer = setInterval(() => void this.poll(), POLL_MS);
     this.timer.unref();
     void this.poll();
@@ -138,7 +140,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
     const cached = this.schedules.get(broadcasterId);
     if (cached && cached.expiresAt > Date.now()) return cached.value;
 
-    const credentials = this.credentials();
+    const credentials = twitchCredentials();
     if (!credentials) return null;
 
     try {
@@ -169,7 +171,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
     const cached = this.clipPages.get(key);
     if (cached && cached.expiresAt > Date.now()) return cached.value;
 
-    const credentials = this.credentials();
+    const credentials = twitchCredentials();
     if (!credentials) return { items: [], nextCursor: null };
 
     const params = new URLSearchParams({
@@ -182,7 +184,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
     try {
       response = await fetch(`https://api.twitch.tv/helix/clips?${params}`, {
         headers: {
-          Authorization: `Bearer ${await this.token(credentials)}`,
+          Authorization: `Bearer ${await this.appToken.get(credentials)}`,
           'Client-Id': credentials.clientId,
         },
         signal: AbortSignal.timeout(OAUTH_TIMEOUT_MS),
@@ -193,7 +195,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
         'Couldn’t load clips from Twitch. Please try again.',
       );
     }
-    if (response.status === 401) this.appToken = null;
+    if (response.status === 401) this.appToken.clear();
     if (!response.ok) {
       this.logger.warn(`Twitch clips failed with ${response.status}`);
       throw new BadGatewayException(
@@ -232,7 +234,7 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
 
   private async schedule(
     broadcasterId: string,
-    credentials: { clientId: string; clientSecret: string },
+    credentials: TwitchCredentials,
   ): Promise<NextStream | null> {
     const params = new URLSearchParams({
       broadcaster_id: broadcasterId,
@@ -242,14 +244,14 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
       `https://api.twitch.tv/helix/schedule?${params}`,
       {
         headers: {
-          Authorization: `Bearer ${await this.token(credentials)}`,
+          Authorization: `Bearer ${await this.appToken.get(credentials)}`,
           'Client-Id': credentials.clientId,
         },
         signal: AbortSignal.timeout(SCHEDULE_TIMEOUT_MS),
       },
     );
     if (response.status === 404) return null;
-    if (response.status === 401) this.appToken = null;
+    if (response.status === 401) this.appToken.clear();
     if (!response.ok) {
       throw new Error(`Schedule request failed with ${response.status}`);
     }
@@ -280,14 +282,8 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
       : null;
   }
 
-  private credentials() {
-    const clientId = oauthProviders.twitch.clientId();
-    const clientSecret = oauthProviders.twitch.clientSecret();
-    return clientId && clientSecret ? { clientId, clientSecret } : null;
-  }
-
   private async liveStreams(ids: string[]) {
-    const credentials = this.credentials();
+    const credentials = twitchCredentials();
     if (!credentials || ids.length === 0) return [];
 
     const params = new URLSearchParams({ first: String(BATCH_SIZE) });
@@ -296,13 +292,13 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
       `https://api.twitch.tv/helix/streams?${params}`,
       {
         headers: {
-          Authorization: `Bearer ${await this.token(credentials)}`,
+          Authorization: `Bearer ${await this.appToken.get(credentials)}`,
           'Client-Id': credentials.clientId,
         },
         signal: AbortSignal.timeout(OAUTH_TIMEOUT_MS),
       },
     );
-    if (response.status === 401) this.appToken = null;
+    if (response.status === 401) this.appToken.clear();
     if (!response.ok)
       throw new Error(`Streams request failed with ${response.status}`);
 
@@ -312,38 +308,5 @@ export class TwitchLiveService implements OnModuleInit, OnModuleDestroy {
     return data
       .filter((stream) => stream.type === 'live')
       .map((stream) => stream.user_id);
-  }
-
-  private async token({
-    clientId,
-    clientSecret,
-  }: {
-    clientId: string;
-    clientSecret: string;
-  }) {
-    if (this.appToken && this.appToken.expiresAt > Date.now()) {
-      return this.appToken.value;
-    }
-
-    const response = await fetch(oauthProviders.twitch.tokenUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: clientId,
-        client_secret: clientSecret,
-        grant_type: 'client_credentials',
-      }),
-      signal: AbortSignal.timeout(OAUTH_TIMEOUT_MS),
-    });
-    if (!response.ok)
-      throw new Error(`Token request failed with ${response.status}`);
-
-    const { access_token: value, expires_in: expiresIn } =
-      (await response.json()) as { access_token: string; expires_in: number };
-    this.appToken = {
-      value,
-      expiresAt: Date.now() + Math.max(expiresIn - 300, 60) * 1000,
-    };
-    return value;
   }
 }

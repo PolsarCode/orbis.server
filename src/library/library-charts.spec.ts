@@ -95,9 +95,9 @@ describe('Weekly charts', () => {
 
     prisma.user.findUnique.mockResolvedValue({ showNsfw: true });
     respond(200, chart);
-    await library.chart(6, MediaType.game, '2026-W44');
+    await library.chart(6, MediaType.manga, '2026-W44');
     expect(requested()).toMatch(
-      /\/api\/charts\/game\?week=2026-W44&adult=true$/,
+      /\/api\/charts\/manga\?week=2026-W44&adult=true$/,
     );
   });
 

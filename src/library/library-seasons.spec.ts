@@ -168,7 +168,7 @@ describe('Seasonal lists', () => {
 
     respond(502);
     await expect(
-      library.season(5, MediaType.game, '2027-winter'),
+      library.season(5, MediaType.manga, '2027-winter'),
     ).rejects.toBeInstanceOf(BadGatewayException);
   });
 

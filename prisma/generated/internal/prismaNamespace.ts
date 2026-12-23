@@ -407,6 +407,9 @@ export const ModelName = {
   ForumPost: 'ForumPost',
   Friendship: 'Friendship',
   SuggestionDismissal: 'SuggestionDismissal',
+  Game: 'Game',
+  GameList: 'GameList',
+  GameChart: 'GameChart',
   Hashtag: 'Hashtag',
   HashtagUsage: 'HashtagUsage',
   HashtagFollow: 'HashtagFollow',
@@ -449,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
+    modelProps: "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2152,6 +2155,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SuggestionDismissalCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SuggestionDismissalCountAggregateOutputType> | number
+        }
+      }
+    }
+    Game: {
+      payload: Prisma.$GamePayload<ExtArgs>
+      fields: Prisma.GameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        findFirst: {
+          args: Prisma.GameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        findMany: {
+          args: Prisma.GameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[]
+        }
+        create: {
+          args: Prisma.GameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        createMany: {
+          args: Prisma.GameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[]
+        }
+        delete: {
+          args: Prisma.GameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        update: {
+          args: Prisma.GameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        deleteMany: {
+          args: Prisma.GameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[]
+        }
+        upsert: {
+          args: Prisma.GameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>
+        }
+        aggregate: {
+          args: Prisma.GameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGame>
+        }
+        groupBy: {
+          args: Prisma.GameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameList: {
+      payload: Prisma.$GameListPayload<ExtArgs>
+      fields: Prisma.GameListFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameListFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameListFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        findFirst: {
+          args: Prisma.GameListFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameListFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        findMany: {
+          args: Prisma.GameListFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>[]
+        }
+        create: {
+          args: Prisma.GameListCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        createMany: {
+          args: Prisma.GameListCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameListCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>[]
+        }
+        delete: {
+          args: Prisma.GameListDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        update: {
+          args: Prisma.GameListUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameListDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameListUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameListUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameListUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameListPayload>
+        }
+        aggregate: {
+          args: Prisma.GameListAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameList>
+        }
+        groupBy: {
+          args: Prisma.GameListGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameListGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameListCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameListCountAggregateOutputType> | number
+        }
+      }
+    }
+    GameChart: {
+      payload: Prisma.$GameChartPayload<ExtArgs>
+      fields: Prisma.GameChartFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GameChartFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GameChartFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        findFirst: {
+          args: Prisma.GameChartFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GameChartFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        findMany: {
+          args: Prisma.GameChartFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>[]
+        }
+        create: {
+          args: Prisma.GameChartCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        createMany: {
+          args: Prisma.GameChartCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GameChartCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>[]
+        }
+        delete: {
+          args: Prisma.GameChartDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        update: {
+          args: Prisma.GameChartUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        deleteMany: {
+          args: Prisma.GameChartDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GameChartUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GameChartUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>[]
+        }
+        upsert: {
+          args: Prisma.GameChartUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GameChartPayload>
+        }
+        aggregate: {
+          args: Prisma.GameChartAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGameChart>
+        }
+        groupBy: {
+          args: Prisma.GameChartGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameChartGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GameChartCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GameChartCountAggregateOutputType> | number
         }
       }
     }
@@ -4523,6 +4748,35 @@ export const SuggestionDismissalScalarFieldEnum = {
 export type SuggestionDismissalScalarFieldEnum = (typeof SuggestionDismissalScalarFieldEnum)[keyof typeof SuggestionDismissalScalarFieldEnum]
 
 
+export const GameScalarFieldEnum = {
+  id: 'id',
+  data: 'data',
+  fetchedAt: 'fetchedAt'
+} as const
+
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const GameListScalarFieldEnum = {
+  key: 'key',
+  items: 'items',
+  fetchedAt: 'fetchedAt'
+} as const
+
+export type GameListScalarFieldEnum = (typeof GameListScalarFieldEnum)[keyof typeof GameListScalarFieldEnum]
+
+
+export const GameChartScalarFieldEnum = {
+  week: 'week',
+  adult: 'adult',
+  previousWeek: 'previousWeek',
+  entries: 'entries',
+  createdAt: 'createdAt'
+} as const
+
+export type GameChartScalarFieldEnum = (typeof GameChartScalarFieldEnum)[keyof typeof GameChartScalarFieldEnum]
+
+
 export const HashtagScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -5357,6 +5611,9 @@ export type GlobalOmitConfig = {
   forumPost?: Prisma.ForumPostOmit
   friendship?: Prisma.FriendshipOmit
   suggestionDismissal?: Prisma.SuggestionDismissalOmit
+  game?: Prisma.GameOmit
+  gameList?: Prisma.GameListOmit
+  gameChart?: Prisma.GameChartOmit
   hashtag?: Prisma.HashtagOmit
   hashtagUsage?: Prisma.HashtagUsageOmit
   hashtagFollow?: Prisma.HashtagFollowOmit

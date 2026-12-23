@@ -1,0 +1,21 @@
+model Game {
+  id        String   @id
+  data      Json
+  fetchedAt DateTime
+}
+
+model GameList {
+  key       String   @id
+  items     Json
+  fetchedAt DateTime
+}
+
+model GameChart {
+  week         String
+  adult        Boolean
+  previousWeek String?
+  entries      Json
+  createdAt    DateTime @default(now())
+
+  @@id([week, adult])
+}

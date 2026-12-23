@@ -1,7 +1,13 @@
 import { BadRequestException } from '@nestjs/common';
+import { getGames } from './games';
 import { LibraryService } from './library.service';
 import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
+
+jest.mock('./games', () => ({
+  ...jest.requireActual('./games'),
+  getGames: jest.fn(),
+}));
 
 function entry(id: number, mediaType: 'anime' | 'game', sourceId: string) {
   return {
@@ -39,12 +45,15 @@ describe('Library calendar', () => {
   let fetchMock: jest.SpyInstance;
   let library: LibraryService;
   const responses = new Map<string, unknown>();
+  const games = new Map<string, unknown>();
 
   const urls = () => fetchMock.mock.calls.map(([url]) => String(url));
 
   beforeEach(() => {
     jest.clearAllMocks();
     responses.clear();
+    games.clear();
+    (getGames as jest.Mock).mockResolvedValue(games);
     jest
       .spyOn(Date, 'now')
       .mockImplementation(() => Date.parse('2026-11-14T12:00:00.000Z'));
@@ -141,23 +150,11 @@ describe('Library calendar', () => {
       entry(5, 'game', '14'),
       entry(6, 'game', '15'),
     ]);
-    responses.set(
-      '/api/game/10',
-      game('10', '2026-12-04T00:00:00.000Z', 'day'),
-    );
-    responses.set(
-      '/api/game/11',
-      game('11', '2026-11-01T00:00:00.000Z', 'month'),
-    );
-    responses.set(
-      '/api/game/12',
-      game('12', '2026-11-10T00:00:00.000Z', 'day'),
-    );
-    responses.set('/api/game/13', game('13', null, null));
-    responses.set(
-      '/api/game/14',
-      game('14', '2026-01-01T00:00:00.000Z', 'year'),
-    );
+    games.set('10', game('10', '2026-12-04T00:00:00.000Z', 'day'));
+    games.set('11', game('11', '2026-11-01T00:00:00.000Z', 'month'));
+    games.set('12', game('12', '2026-11-10T00:00:00.000Z', 'day'));
+    games.set('13', game('13', null, null));
+    games.set('14', game('14', '2026-01-01T00:00:00.000Z', 'year'));
 
     const calendar = await library.calendar(4, '2026-11');
 

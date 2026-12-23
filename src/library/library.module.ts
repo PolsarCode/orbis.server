@@ -7,6 +7,7 @@ import { SteamSyncService } from './steam-sync.service';
 import { PrismaService } from '../prisma.service';
 import { DiscordChannelModule } from '../discord-channel/discord-channel.module';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { GameImportService } from './game-import.service';
 import { LibraryNoticesService } from './library-notices.service';
 
 @Module({
@@ -17,6 +18,7 @@ import { LibraryNoticesService } from './library-notices.service';
     SteamSyncService,
     ChartShareService,
     LibraryNoticesService,
+    GameImportService,
     PrismaService,
   ],
   exports: [LibraryService, SteamSyncService, ChartShareService],

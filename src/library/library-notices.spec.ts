@@ -1,6 +1,12 @@
+import { getGames } from './games';
 import { LibraryNoticesService } from './library-notices.service';
 import { PrismaService } from '../prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
+
+jest.mock('./games', () => ({
+  ...jest.requireActual('./games'),
+  getGames: jest.fn(),
+}));
 
 const NOW = Date.parse('2026-11-14T12:00:00.000Z');
 
@@ -47,6 +53,7 @@ describe('Catalog release notifications', () => {
   let notices: { entryId: number; kind: string; key: string }[];
   let lastSeen: { entryId: number; key: string }[];
   let responses: Map<string, unknown>;
+  let profiles: Map<string, unknown>;
   const notify = jest.fn();
   const prisma = {
     libraryEntry: {
@@ -89,6 +96,8 @@ describe('Catalog release notifications', () => {
     notices = [];
     lastSeen = [];
     responses = new Map();
+    profiles = new Map();
+    (getGames as jest.Mock).mockImplementation(async () => profiles);
     jest.spyOn(Date, 'now').mockImplementation(() => NOW);
     jest.spyOn(global, 'fetch').mockImplementation(async (url) => {
       const path = new URL(String(url)).pathname;
@@ -154,10 +163,7 @@ describe('Catalog release notifications', () => {
 
   it('remembers a game’s first known date without telling anyone', async () => {
     games = [entry(1, 'game', '10')];
-    responses.set(
-      '/api/game/10',
-      game('10', '2027-03-04T00:00:00.000Z', 'day'),
-    );
+    profiles.set('10', game('10', '2027-03-04T00:00:00.000Z', 'day'));
 
     await service.check();
 
@@ -176,10 +182,7 @@ describe('Catalog release notifications', () => {
   it('announces when a planned game gets an exact date', async () => {
     games = [entry(1, 'game', '10')];
     lastSeen = [{ entryId: 1, key: 'quarter:2027-01-01T00:00:00.000Z' }];
-    responses.set(
-      '/api/game/10',
-      game('10', '2027-03-04T00:00:00.000Z', 'day'),
-    );
+    profiles.set('10', game('10', '2027-03-04T00:00:00.000Z', 'day'));
 
     await service.check();
 
@@ -199,14 +202,8 @@ describe('Catalog release notifications', () => {
       { entryId: 1, key: 'day:2026-11-14T00:00:00.000Z' },
       { entryId: 2, key: 'day:2026-11-14T00:00:00.000Z' },
     ];
-    responses.set(
-      '/api/game/10',
-      game('10', '2026-11-14T00:00:00.000Z', 'day'),
-    );
-    responses.set(
-      '/api/game/11',
-      game('11', '2026-11-14T00:00:00.000Z', 'day'),
-    );
+    profiles.set('10', game('10', '2026-11-14T00:00:00.000Z', 'day'));
+    profiles.set('11', game('11', '2026-11-14T00:00:00.000Z', 'day'));
 
     await service.check();
 

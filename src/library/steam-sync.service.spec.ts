@@ -1,6 +1,6 @@
 import { PrismaService } from '../prisma.service';
 import { getAchievements, getOwnedGames } from '../steam/steam-api';
-import { matchSteamGames } from './library-api';
+import { matchSteamGames } from './igdb-api';
 import { LibraryService } from './library.service';
 import { SteamSyncService } from './steam-sync.service';
 
@@ -9,7 +9,7 @@ jest.mock('../steam/steam-api', () => ({
   getOwnedGames: jest.fn(),
   getAchievements: jest.fn(),
 }));
-jest.mock('./library-api', () => ({ matchSteamGames: jest.fn() }));
+jest.mock('./igdb-api', () => ({ matchSteamGames: jest.fn() }));
 
 const hollowKnight = {
   id: 'GAME_14593',

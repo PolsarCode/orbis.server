@@ -5,7 +5,8 @@ import {
   getOwnedGames,
   steamApiKey,
 } from '../steam/steam-api';
-import { matchSteamGames, SteamMatch } from './library-api';
+import { matchSteamGames } from './igdb-api';
+import { SteamMatch } from './library-api';
 import { showsNsfw } from '../users/nsfw';
 import { LibraryService } from './library.service';
 

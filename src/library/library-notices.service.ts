@@ -7,19 +7,18 @@ import {
 import { PrismaService } from '../prisma.service';
 import { Prisma } from '../../prisma/generated/client';
 import { runLocked } from '../common/locked-job';
-import { DAY, HOUR, MINUTE } from '../common/throttle';
+import { DAY, MINUTE } from '../common/throttle';
 import { notSuspended } from '../users/suspension';
 import {
   NewNotification,
   NotificationsService,
 } from '../notifications/notifications.service';
-import { coverUrl, getMedia, getSchedule, Media } from './library-api';
-import { ExpiringCache } from './library.service';
+import { getGames } from './games';
+import { coverUrl, getSchedule, Media } from './library-api';
 
 const NOTICE_MS = 15 * MINUTE;
 const NOTICE_LOCK = 727_012_056;
 const RECENT_MS = 2 * DAY;
-const GAME_LIFETIME_MS = 6 * HOUR;
 const ANNOUNCED = 'announced:';
 
 const entrySelect = {
@@ -81,7 +80,6 @@ export class LibraryNoticesService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(LibraryNoticesService.name);
   private timer?: NodeJS.Timeout;
   private running = false;
-  private games = new ExpiringCache<Media>();
 
   constructor(
     private prisma: PrismaService,
@@ -165,23 +163,7 @@ export class LibraryNoticesService implements OnModuleInit, OnModuleDestroy {
     const entries = await this.entries('game');
     if (entries.length === 0) return [];
     const ids = [...new Set(entries.map((entry) => entry.sourceId))];
-    const profiles = new Map<string, Media>();
-    await Promise.all(
-      ids.map(async (id) => {
-        try {
-          profiles.set(
-            id,
-            await this.games.get(
-              id,
-              () => getMedia('game', id, true),
-              () => GAME_LIFETIME_MS,
-            ),
-          );
-        } catch {
-          return;
-        }
-      }),
-    );
+    const profiles = await getGames(this.prisma, ids);
 
     const seen = await this.prisma.libraryNotice.findMany({
       where: {

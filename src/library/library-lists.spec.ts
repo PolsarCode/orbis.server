@@ -1,10 +1,18 @@
 import { BadGatewayException, NotFoundException } from '@nestjs/common';
+import { getGameChart } from './game-charts';
+import { getGameList, getGameSeason } from './games';
 import { LibraryService } from './library.service';
-import { getMedia, getMediaList } from './library-api';
+import { Chart, getMedia, getMediaList, Season } from './library-api';
 import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 import { MediaType } from '../../prisma/generated/client';
 
+jest.mock('./game-charts', () => ({ getGameChart: jest.fn() }));
+jest.mock('./games', () => ({
+  ...jest.requireActual('./games'),
+  getGameList: jest.fn(),
+  getGameSeason: jest.fn(),
+}));
 jest.mock('./library-api', () => ({
   ...jest.requireActual('./library-api'),
   getMedia: jest.fn(),
@@ -61,12 +69,34 @@ describe('Media lists', () => {
     await library.mediaList(5, MediaType.anime, 'trending');
     expect(fetchList).toHaveBeenCalledTimes(1);
 
-    await library.mediaList(5, MediaType.game, 'trending');
+    await library.mediaList(5, MediaType.manga, 'trending');
     expect(fetchList).toHaveBeenCalledTimes(2);
 
     now += HOUR;
     await library.mediaList(5, MediaType.anime, 'trending');
     expect(fetchList).toHaveBeenCalledTimes(3);
+  });
+
+  it('gets game lists, seasons and charts without the library', async () => {
+    jest.mocked(getGameList).mockResolvedValue([]);
+    jest
+      .mocked(getGameSeason)
+      .mockResolvedValue({ items: [] } as unknown as Season);
+    jest.mocked(getGameChart).mockResolvedValue({
+      entries: [],
+      endsAt: new Date(NOW).toISOString(),
+    } as unknown as Chart);
+    const fetchMock = jest.spyOn(global, 'fetch');
+
+    await library.mediaList(5, MediaType.game, 'top');
+    await library.season(5, MediaType.game, '2026-fall');
+    await library.chart(5, MediaType.game, '2026-W44');
+
+    expect(getGameList).toHaveBeenCalledWith(prisma, 'top', false);
+    expect(getGameSeason).toHaveBeenCalledWith(prisma, '2026-fall', false);
+    expect(getGameChart).toHaveBeenCalledWith(prisma, '2026-W44', false);
+    expect(fetchList).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('asks for 18+ titles only for people who show NSFW', async () => {

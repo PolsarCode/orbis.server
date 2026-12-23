@@ -47,6 +47,7 @@ export function coverUrl(entry: {
   coverImage: string | null;
   isAdult: boolean;
 }) {
+  if (entry.mediaType === 'game') return entry.coverImage;
   return entry.coverImage
     ? imageUrl(entry.mediaType, entry.sourceId, 'cover', entry.isAdult)
     : null;
@@ -89,13 +90,6 @@ export type SteamMatch = {
   year: number | null;
   isAdult: boolean;
 };
-
-export async function matchSteamGames(appIds: string[]) {
-  const { results } = await request<{ results: Record<string, SteamMatch> }>(
-    `/api/steam?ids=${appIds.join(',')}`,
-  );
-  return results;
-}
 
 export const MEDIA_LISTS = ['trending', 'season', 'top', 'upcoming'] as const;
 

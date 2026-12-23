@@ -133,6 +133,21 @@ export type Friendship = Prisma.FriendshipModel
  */
 export type SuggestionDismissal = Prisma.SuggestionDismissalModel
 /**
+ * Model Game
+ * 
+ */
+export type Game = Prisma.GameModel
+/**
+ * Model GameList
+ * 
+ */
+export type GameList = Prisma.GameListModel
+/**
+ * Model GameChart
+ * 
+ */
+export type GameChart = Prisma.GameChartModel
+/**
  * Model Hashtag
  * 
  */
