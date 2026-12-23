@@ -338,7 +338,6 @@ export class FriendsService {
             select: {
               userId: true,
               title: true,
-              mediaType: true,
               status: true,
             },
           }),

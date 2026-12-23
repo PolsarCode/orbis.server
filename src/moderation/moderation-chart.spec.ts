@@ -49,7 +49,7 @@ describe('Reported comments in chart discussions', () => {
       title: 'Comment',
       excerpt: 'Buy cheap followers',
       author: expect.objectContaining({ username: 'zoro' }),
-      link: '/library?tab=charts&type=game&week=2026-W46#discussion',
+      link: '/library?tab=charts&week=2026-W46#discussion',
     });
   });
 });

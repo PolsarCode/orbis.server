@@ -1,4 +1,5 @@
 import { BadGatewayException, NotFoundException } from '@nestjs/common';
+import { getGameChart } from './game-charts';
 import { LibraryService } from './library.service';
 import { LibraryController } from './library.controller';
 import { ALLOW_GUEST } from '../auth/allow-guest';
@@ -6,10 +7,12 @@ import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 import { MediaType } from '../../prisma/generated/client';
 
+jest.mock('./game-charts', () => ({ getGameChart: jest.fn() }));
+
 function media(sourceId: string) {
   return {
-    id: `ANIME_${sourceId}`,
-    type: 'ANIME',
+    id: `GAME_${sourceId}`,
+    type: 'GAME',
     sourceId,
     title: `Title ${sourceId}`,
     coverImage: `${sourceId}.webp`,
@@ -17,12 +20,12 @@ function media(sourceId: string) {
     score: 8.5,
     status: 'RELEASING',
     genres: ['Action'],
-    details: { episodes: 12 },
+    details: { platforms: ['PC'] },
   };
 }
 
 const chart = {
-  type: 'ANIME',
+  type: 'GAME',
   week: '2026-W45',
   startsAt: '2026-11-02T00:00:00.000Z',
   endsAt: '2026-11-09T00:00:00.000Z',
@@ -55,24 +58,23 @@ describe('Weekly charts', () => {
     libraryEntry: { findMany: jest.fn() },
     chartDiscussion: { upsert: jest.fn() },
   };
-  let fetchMock: jest.SpyInstance;
+  const fetchMock = jest.mocked(getGameChart);
   let library: LibraryService;
 
   function respond(status: number, body: unknown = {}) {
-    fetchMock.mockResolvedValueOnce({
-      status,
-      ok: status >= 200 && status < 300,
-      json: async () => body,
-    } as Response);
+    if (status === 200) fetchMock.mockResolvedValueOnce(body as never);
+    else {
+      fetchMock.mockRejectedValueOnce(
+        status === 404
+          ? new NotFoundException('Chart not found')
+          : new BadGatewayException(),
+      );
+    }
   }
-
-  const requested = () => String(fetchMock.mock.calls.at(-1)?.[0]);
 
   beforeEach(() => {
     jest.clearAllMocks();
-    fetchMock = jest
-      .spyOn(global, 'fetch')
-      .mockRejectedValue(new Error('No response queued'));
+    fetchMock.mockReset().mockRejectedValue(new Error('No response queued'));
     library = new LibraryService(
       prisma as unknown as PrismaService,
       {} as DiscordChannelService,
@@ -83,31 +85,29 @@ describe('Weekly charts', () => {
 
   afterEach(() => jest.restoreAllMocks());
 
-  it('asks the library for the chart, passing the week and 18+ setting through', async () => {
+  it('loads the chart, passing the week and 18+ setting through', async () => {
     respond(200, chart);
-    await library.chart(0, MediaType.anime);
-    expect(requested()).toMatch(/\/api\/charts\/anime$/);
+    await library.chart(0, MediaType.game);
+    expect(fetchMock).toHaveBeenLastCalledWith(prisma, undefined, false);
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
 
     respond(200, chart);
-    await library.chart(5, MediaType.manga, '2026-W45');
-    expect(requested()).toMatch(/\/api\/charts\/manga\?week=2026-W45$/);
+    await library.chart(5, MediaType.game, '2026-W45');
+    expect(fetchMock).toHaveBeenLastCalledWith(prisma, '2026-W45', false);
 
     prisma.user.findUnique.mockResolvedValue({ showNsfw: true });
     respond(200, chart);
-    await library.chart(6, MediaType.manga, '2026-W44');
-    expect(requested()).toMatch(
-      /\/api\/charts\/manga\?week=2026-W44&adult=true$/,
-    );
+    await library.chart(6, MediaType.game, '2026-W44');
+    expect(fetchMock).toHaveBeenLastCalledWith(prisma, '2026-W44', true);
   });
 
   it('keeps the chart as it is and shapes each title like a list item', async () => {
     respond(200, chart);
     prisma.libraryEntry.findMany.mockResolvedValue([
-      { id: 9, mediaId: 'ANIME_2', status: 'current', isPublic: false },
+      { id: 9, mediaId: 'GAME_2', status: 'current', isPublic: false },
     ]);
 
-    const result = await library.chart(5, MediaType.anime);
+    const result = await library.chart(5, MediaType.game);
 
     expect(result).toMatchObject({
       week: '2026-W45',
@@ -127,11 +127,11 @@ describe('Weekly charts', () => {
       [2, 'new', null],
     ]);
     expect(result.entries[0].media).toMatchObject({
-      type: 'anime',
+      type: 'game',
       sourceId: '1',
       genres: ['Action'],
       releaseStatus: 'RELEASING',
-      details: { episodes: 12 },
+      details: { platforms: ['PC'] },
       inLibrary: false,
       entry: null,
     });
@@ -144,31 +144,31 @@ describe('Weekly charts', () => {
   it('skips the library lookup for guests', async () => {
     respond(200, chart);
 
-    const result = await library.chart(0, MediaType.anime);
+    const result = await library.chart(0, MediaType.game);
 
     expect(prisma.libraryEntry.findMany).not.toHaveBeenCalled();
     expect(result.entries.every(({ media }) => !media.inLibrary)).toBe(true);
   });
 
-  it('reports a week the library doesn’t have as not found', async () => {
+  it('reports a week that isn’t saved as not found', async () => {
     respond(404, { error: 'Not found' });
 
-    await expect(library.chart(5, MediaType.anime, '2020-W01')).rejects.toThrow(
+    await expect(library.chart(5, MediaType.game, '2020-W01')).rejects.toThrow(
       new NotFoundException('Chart not found'),
     );
   });
 
-  it('refuses a malformed week without asking the library', async () => {
+  it('refuses a malformed week without loading a chart', async () => {
     await expect(
-      library.chart(5, MediaType.anime, '2026-45&adult=true'),
+      library.chart(5, MediaType.game, '2026-45&adult=true'),
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('reports other library failures as unavailable', async () => {
+  it('reports other failures as unavailable', async () => {
     respond(502, { error: 'Upstream failed' });
 
-    await expect(library.chart(5, MediaType.anime)).rejects.toBeInstanceOf(
+    await expect(library.chart(5, MediaType.game)).rejects.toBeInstanceOf(
       BadGatewayException,
     );
   });
@@ -193,75 +193,75 @@ describe('Weekly charts', () => {
 
     it('keeps this week’s chart for an hour, but never past the end of the week', async () => {
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       now += HOUR / 2;
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       now += HOUR;
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
       now = Date.parse(thisWeek.endsAt) - 10 * 60 * 1000;
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       expect(fetchMock).toHaveBeenCalledTimes(3);
 
       now += 11 * 60 * 1000;
       respond(200, { ...thisWeek, week: '2026-W47' });
-      const next = await library.chart(5, MediaType.anime);
+      const next = await library.chart(5, MediaType.game);
       expect(next.week).toBe('2026-W47');
       expect(fetchMock).toHaveBeenCalledTimes(4);
     });
 
     it('keeps a past week for days once it links to the next week', async () => {
       respond(200, { ...chart, nextWeek: '2026-W46' });
-      await library.chart(5, MediaType.anime, '2026-W45');
+      await library.chart(5, MediaType.game, '2026-W45');
       now += 3 * DAY;
-      await library.chart(5, MediaType.anime, '2026-W45');
+      await library.chart(5, MediaType.game, '2026-W45');
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it('asks again hourly about a past week with no next week yet', async () => {
       respond(200, chart);
-      await library.chart(5, MediaType.anime, '2026-W45');
+      await library.chart(5, MediaType.game, '2026-W45');
       now += HOUR / 2;
-      await library.chart(5, MediaType.anime, '2026-W45');
+      await library.chart(5, MediaType.game, '2026-W45');
       expect(fetchMock).toHaveBeenCalledTimes(1);
 
       now += HOUR;
       respond(200, { ...chart, nextWeek: '2026-W46' });
-      const result = await library.chart(5, MediaType.anime, '2026-W45');
+      const result = await library.chart(5, MediaType.game, '2026-W45');
       expect(result.nextWeek).toBe('2026-W46');
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it('keeps each week and 18+ variant apart', async () => {
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime, '2026-W46');
+      await library.chart(5, MediaType.game, '2026-W46');
       prisma.user.findUnique.mockResolvedValue({ showNsfw: true });
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       expect(fetchMock).toHaveBeenCalledTimes(3);
     });
 
-    it('keeps showing the last copy while the library is down', async () => {
+    it('keeps showing the last copy while IGDB is down', async () => {
       respond(200, thisWeek);
-      await library.chart(5, MediaType.anime);
+      await library.chart(5, MediaType.game);
       now += 2 * HOUR;
       respond(502);
 
-      const result = await library.chart(5, MediaType.anime);
+      const result = await library.chart(5, MediaType.game);
       expect(result.week).toBe('2026-W46');
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
       respond(502);
-      await expect(library.chart(5, MediaType.manga)).rejects.toBeInstanceOf(
-        BadGatewayException,
-      );
+      await expect(
+        library.chart(5, MediaType.game, '2026-W45'),
+      ).rejects.toBeInstanceOf(BadGatewayException);
     });
   });
 
@@ -273,23 +273,23 @@ describe('Weekly charts', () => {
       });
     });
 
-    it('opens one thread per media type and week, returning its id and comment count', async () => {
+    it('opens one thread per week, returning its id and comment count', async () => {
       respond(200, chart);
 
       const first = await library.chartDiscussion(
         0,
-        MediaType.anime,
+        MediaType.game,
         '2026-W45',
       );
       const second = await library.chartDiscussion(
         5,
-        MediaType.anime,
+        MediaType.game,
         '2026-W45',
       );
 
       expect(first).toEqual({ id: 4, commentCount: 2 });
       expect(second).toEqual(first);
-      const key = { mediaType: 'anime', week: '2026-W45' };
+      const key = { mediaType: 'game', week: '2026-W45' };
       expect(prisma.chartDiscussion.upsert).toHaveBeenNthCalledWith(1, {
         where: { mediaType_week: key },
         create: key,
@@ -312,19 +312,19 @@ describe('Weekly charts', () => {
       ).toBe(true);
     });
 
-    it('won’t open a thread for a week the library doesn’t have', async () => {
+    it('won’t open a thread for a week that isn’t saved', async () => {
       respond(404, { error: 'Not found' });
 
       await expect(
-        library.chartDiscussion(5, MediaType.manga, '2020-W01'),
+        library.chartDiscussion(5, MediaType.game, '2020-W01'),
       ).rejects.toThrow(new NotFoundException('Chart not found'));
       expect(prisma.chartDiscussion.upsert).not.toHaveBeenCalled();
     });
 
-    it('needs a well-formed week and doesn’t ask the library otherwise', async () => {
+    it('needs a well-formed week and loads nothing otherwise', async () => {
       for (const week of [undefined, '', '2026-45', '2026-W45&adult=true']) {
         await expect(
-          library.chartDiscussion(5, MediaType.anime, week),
+          library.chartDiscussion(5, MediaType.game, week),
         ).rejects.toThrow(new NotFoundException('Chart not found'));
       }
       expect(fetchMock).not.toHaveBeenCalled();

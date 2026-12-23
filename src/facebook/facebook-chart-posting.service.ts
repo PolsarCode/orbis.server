@@ -64,7 +64,7 @@ async function lookup<T>(request: Promise<T>): Promise<Lookup<T>> {
 }
 
 export function chartCaption(type: MediaType, chart: ChartWeek) {
-  return `Trending ${CHART_LABELS[type]} of ${weekRange(chart)} on Orbis!\n\nJoin the discussion: ${webUrl()}${chartShortPath(type, chart.week)}`;
+  return `Trending ${CHART_LABELS[type]} of ${weekRange(chart)} on Orbis!\n\nJoin the discussion: ${webUrl()}${chartShortPath(chart.week)}`;
 }
 
 @Injectable()

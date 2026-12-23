@@ -34,24 +34,23 @@ const counted = (sourceId: string, adds: number) => ({
 });
 
 const entry = (sourceId: string, coverImage: string | null = 'cover.webp') => ({
-  mediaType: 'anime',
+  mediaType: 'game',
   sourceId,
   title: `Title ${sourceId}`,
   coverImage,
-  isAdult: false,
 });
 
 describe('Most added titles', () => {
   it('only counts public, non-18+ adds of the type from public profiles that aren’t suspended, in the week', async () => {
     const { prisma, library } = setup();
 
-    await library.mostAdded(MediaType.manga, until);
+    await library.mostAdded(MediaType.game, until);
 
     const [{ where }] = prisma.libraryEntry.groupBy.mock.calls[0] as [
       { where: Record<string, unknown> & { user: Record<string, unknown> } },
     ];
     expect(where).toMatchObject({
-      mediaType: 'manga',
+      mediaType: 'game',
       isPublic: true,
       isAdult: false,
       createdAt: { gte: weekAgo, lt: until },
@@ -69,7 +68,7 @@ describe('Most added titles', () => {
   it('ranks titles by adds, then the latest add, then source id, keeping five', async () => {
     const { prisma, library } = setup();
 
-    await library.mostAdded(MediaType.anime, until);
+    await library.mostAdded(MediaType.game, until);
 
     expect(prisma.libraryEntry.groupBy).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -98,7 +97,7 @@ describe('Most added titles', () => {
       entry('5114'),
     ]);
 
-    const result = await library.mostAdded(MediaType.anime, until);
+    const result = await library.mostAdded(MediaType.game, until);
 
     expect(result).toEqual({
       startsAt: '2026-11-04T00:00:00.000Z',
@@ -106,25 +105,25 @@ describe('Most added titles', () => {
       items: [
         {
           media: {
-            type: 'anime',
+            type: 'game',
             sourceId: '21',
             title: 'Title 21',
-            coverImage: 'https://library.boseriko.com/api/anime/21/cover',
+            coverImage: 'cover.webp',
           },
           adds: 4,
         },
         {
           media: {
-            type: 'anime',
+            type: 'game',
             sourceId: '5114',
             title: 'Title 5114',
-            coverImage: 'https://library.boseriko.com/api/anime/5114/cover',
+            coverImage: 'cover.webp',
           },
           adds: 2,
         },
         {
           media: {
-            type: 'anime',
+            type: 'game',
             sourceId: '9253',
             title: 'Title 9253',
             coverImage: null,
@@ -171,21 +170,18 @@ describe('Most added titles', () => {
     });
 
     it('ends the week at the start of today unless a date is given', () => {
-      controller.mostAdded(MediaType.anime);
-      expect(service.mostAdded).toHaveBeenLastCalledWith(
-        MediaType.anime,
-        until,
-      );
+      controller.mostAdded(MediaType.game);
+      expect(service.mostAdded).toHaveBeenLastCalledWith(MediaType.game, until);
 
-      controller.mostAdded(MediaType.anime, '2026-11-01');
+      controller.mostAdded(MediaType.game, '2026-11-01');
       expect(service.mostAdded).toHaveBeenLastCalledWith(
-        MediaType.anime,
+        MediaType.game,
         new Date('2026-11-01T00:00:00.000Z'),
       );
     });
 
     it('refuses dates that aren’t available', () => {
-      expect(() => controller.mostAdded(MediaType.anime, '2026-11-20')).toThrow(
+      expect(() => controller.mostAdded(MediaType.game, '2026-11-20')).toThrow(
         BadRequestException,
       );
       expect(service.mostAdded).not.toHaveBeenCalled();

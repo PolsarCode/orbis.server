@@ -1,14 +1,11 @@
 import { LibraryService } from './library.service';
-import { getMedia } from './library-api';
+import { getGames } from './games';
 import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 
-jest.mock('./library-api', () => ({
-  ...jest.requireActual('./library-api'),
-  getMedia: jest.fn(),
-}));
+jest.mock('./games', () => ({ getGames: jest.fn() }));
 
-const media = getMedia as jest.Mock;
+const media = getGames as jest.Mock;
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const NOW = Date.UTC(2026, 9, 29, 12);
@@ -19,7 +16,7 @@ type Saved = {
   checkedAt: number;
 };
 
-describe('Anime spotlight', () => {
+describe('Game spotlight', () => {
   const prisma = {
     setting: { findUnique: jest.fn(), upsert: jest.fn() },
     libraryEntry: { findMany: jest.fn() },
@@ -44,7 +41,7 @@ describe('Anime spotlight', () => {
 
   function item(sourceId: string, addedAt = NOW) {
     return {
-      type: 'anime',
+      type: 'game',
       sourceId,
       title: sourceId,
       coverImage: `${sourceId}.webp`,
@@ -55,28 +52,32 @@ describe('Anime spotlight', () => {
 
   function candidates(...ids: string[]) {
     prisma.libraryEntry.findMany.mockResolvedValue(
-      ids.map((sourceId) => ({ sourceId, title: sourceId, coverImage: null })),
+      ids.map((sourceId) => ({ sourceId })),
     );
   }
 
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(Date, 'now').mockReturnValue(NOW);
-    media.mockImplementation((_type: string, sourceId: string) =>
-      sourceId === 'broken'
-        ? Promise.reject(new Error('unavailable'))
-        : Promise.resolve({
-            title: `Title ${sourceId}`,
-            isAdult: sourceId === 'adult',
-            coverImage: `${sourceId}.webp`,
-            bannerImage: `${sourceId}-banner.webp`,
-          }),
-    );
+    media.mockImplementation(async (_prisma: unknown, ids: string[]) => {
+      const found = ids.filter((id) => id !== 'broken');
+      return new Map(
+        found.map((id) => [
+          id,
+          {
+            title: `Title ${id}`,
+            isAdult: id === 'adult',
+            coverImage: `${id}.webp`,
+            bannerImage: `${id}-banner.webp`,
+          },
+        ]),
+      );
+    });
   });
 
   afterEach(() => jest.restoreAllMocks());
 
-  it('fills an empty list with 10 recent anime that roll off one at a time', async () => {
+  it('fills an empty list with 10 recent games that roll off one at a time', async () => {
     stored(null);
     candidates('1', 'adult', 'broken', ...'23456789'.split(''), '10', '11');
 
@@ -85,11 +86,10 @@ describe('Anime spotlight', () => {
     const list = saved();
     const ids = list.items.map(({ sourceId }) => sourceId);
     expect(ids).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
-    expect(media).toHaveBeenCalledTimes(12);
+    expect(media).toHaveBeenCalledTimes(1);
     expect(prisma.libraryEntry.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
-          mediaType: 'anime',
           isPublic: true,
           isAdult: false,
           user: { isPublic: true },
@@ -111,12 +111,8 @@ describe('Anime spotlight', () => {
 
     expect(spotlight?.sourceId).toMatch(/^a\d$/);
     expect(spotlight).not.toHaveProperty('addedAt');
-    expect(spotlight?.coverImage).toBe(
-      `https://library.boseriko.com/api/anime/${spotlight?.sourceId}/cover`,
-    );
-    expect(spotlight?.bannerImage).toBe(
-      `https://library.boseriko.com/api/anime/${spotlight?.sourceId}/banner`,
-    );
+    expect(spotlight?.coverImage).toBe(`${spotlight?.sourceId}.webp`);
+    expect(spotlight?.bannerImage).toBe(`${spotlight?.sourceId}-banner.webp`);
     expect(prisma.libraryEntry.findMany).not.toHaveBeenCalled();
     expect(media).not.toHaveBeenCalled();
     expect(prisma.setting.upsert).not.toHaveBeenCalled();
@@ -140,7 +136,7 @@ describe('Anime spotlight', () => {
       }),
     );
     expect(media).toHaveBeenCalledTimes(1);
-    expect(media).toHaveBeenCalledWith('anime', 'new', false);
+    expect(media).toHaveBeenCalledWith(prisma, ['new', 'old']);
     const list = saved();
     const ids = list.items.map(({ sourceId }) => sourceId);
     expect(ids).toHaveLength(10);
@@ -151,7 +147,7 @@ describe('Anime spotlight', () => {
     expect(list.items.find((i) => i.sourceId === 'new')?.addedAt).toBe(NOW);
   });
 
-  it('brings a retired anime back only when nothing else is available', async () => {
+  it('brings a retired game back only when nothing else is available', async () => {
     const items = [
       ...Array.from({ length: 9 }, (_, i) => item(`a${i}`, NOW - HOUR)),
       item('old', NOW - DAY),

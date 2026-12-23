@@ -44,8 +44,6 @@ export type FriendshipStatus = (typeof FriendshipStatus)[keyof typeof Friendship
 
 
 export const MediaType = {
-  anime: 'anime',
-  manga: 'manga',
   game: 'game'
 } as const
 
@@ -85,7 +83,6 @@ export const NotificationType = {
   forum_quote: 'forum_quote',
   repost: 'repost',
   quote: 'quote',
-  episode_aired: 'episode_aired',
   game_released: 'game_released',
   game_date: 'game_date'
 } as const

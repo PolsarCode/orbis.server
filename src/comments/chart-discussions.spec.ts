@@ -48,6 +48,8 @@ describe('Chart discussions', () => {
       findFirst: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
+      updateMany: jest.fn(),
+      findUniqueOrThrow: jest.fn(),
       delete: jest.fn(),
     },
     like: {
@@ -65,7 +67,8 @@ describe('Chart discussions', () => {
     membership: { findMany: jest.fn() },
     user: { findUnique: jest.fn(), findMany: jest.fn() },
     hashtag: { upsert: jest.fn() },
-    hashtagUsage: { createMany: jest.fn() },
+    hashtagUsage: { createMany: jest.fn(), deleteMany: jest.fn() },
+    editVersion: { create: jest.fn() },
     $transaction: jest.fn(),
   };
   const notifications = { notify: jest.fn() };
@@ -83,7 +86,7 @@ describe('Chart discussions', () => {
     );
     prisma.chartDiscussion.findUnique.mockResolvedValue({ id: 5 });
     prisma.chartDiscussion.findUniqueOrThrow.mockResolvedValue({
-      mediaType: 'anime',
+      mediaType: 'game',
       week: '2026-W46',
     });
     prisma.chartDiscussion.findMany.mockResolvedValue([]);
@@ -207,6 +210,47 @@ describe('Chart discussions', () => {
     ]);
   });
 
+  it('saves hashtags in chart comments when posting and editing', async () => {
+    const use = (hashtagId: number, commentId: number) => ({
+      hashtagId,
+      commentId,
+      targetPostId: null,
+      targetActivityId: null,
+      authorId: 1,
+      createdAt: new Date('2026-11-10T00:00:00Z'),
+    });
+
+    await service.create(1, {
+      type: 'chart',
+      id: 5,
+      content: '<p>#Hades</p>',
+    });
+
+    expect(prisma.hashtagUsage.createMany).toHaveBeenLastCalledWith({
+      data: [use(5, 11)],
+      skipDuplicates: true,
+    });
+
+    prisma.comment.findUnique.mockResolvedValue({
+      ...comment(11, 1),
+      authorId: 1,
+      commentableType: 'chart',
+      commentableId: 5,
+    });
+    prisma.comment.updateMany.mockResolvedValue({ count: 1 });
+    prisma.comment.findUniqueOrThrow.mockResolvedValue(comment(11, 1));
+    prisma.editVersion.create.mockResolvedValue({});
+
+    await service.update(1, 11, { content: '<p>#Celeste</p>' });
+
+    expect(prisma.hashtagUsage.deleteMany).toHaveBeenCalledWith({
+      where: { commentId: 11 },
+    });
+    expect(prisma.hashtagUsage.createMany).toHaveBeenLastCalledWith({
+      data: [use(7, 11)],
+    });
+  });
+
   it('won’t take a reply to a comment from another thread', async () => {
     prisma.comment.findUnique.mockResolvedValue({
       commentableType: 'post',
@@ -283,7 +327,7 @@ describe('Chart discussions', () => {
       },
     ]);
     prisma.chartDiscussion.findMany.mockResolvedValue([
-      { id: 5, mediaType: 'manga', week: '2026-W46' },
+      { id: 5, mediaType: 'game', week: '2026-W46' },
     ]);
 
     const items = await service.findForTags(1, [11]);
@@ -302,7 +346,7 @@ describe('Chart discussions', () => {
           community: null,
           media: null,
           wallUser: null,
-          chart: { type: 'manga', week: '2026-W46' },
+          chart: { type: 'game', week: '2026-W46' },
         },
       },
     ]);

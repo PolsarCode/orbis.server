@@ -17,8 +17,6 @@ type Row = {
   webhookId: string;
   webhookToken: string;
   isForum: boolean;
-  sendAnime: boolean;
-  sendManga: boolean;
   sendGames: boolean;
   message: string | null;
   lostAt: Date | null;
@@ -43,9 +41,7 @@ function connection(overrides: Partial<Row> = {}): Row {
     webhookId: `hook-${communityId}`,
     webhookToken: `token-${communityId}`,
     isForum: false,
-    sendAnime: true,
-    sendManga: false,
-    sendGames: false,
+    sendGames: true,
     message: null,
     lostAt: null,
     createdAt: new Date('2026-11-01T00:00:00Z'),
@@ -251,29 +247,22 @@ describe('Posting weekly charts to Discord', () => {
   });
 
   it('posts each turned-on chart once per community and week, even across runs', async () => {
-    rows = [
-      connection({ communityId: 7 }),
-      connection({ communityId: 8, sendManga: true }),
-    ];
+    rows = [connection({ communityId: 7 }), connection({ communityId: 8 })];
 
     await service.run();
     await service.run();
 
-    expect(library.chart).toHaveBeenCalledWith(0, 'anime');
-    expect(library.chart).toHaveBeenCalledWith(0, 'manga');
-    expect(library.chart).not.toHaveBeenCalledWith(0, 'game');
+    expect(library.chart).toHaveBeenCalledWith(0, 'game');
     expect(imageCalls().map(([url]) => url)).toEqual([
-      'https://orbis.test/charts/anime/image?week=2026-W46',
-      'https://orbis.test/charts/manga/image?week=2026-W46',
+      'https://orbis.test/charts/game/image?week=2026-W46',
     ]);
     expect(discordCalls().map(([url]) => url)).toEqual([
       'https://discord.com/api/v10/webhooks/hook-7/token-7?wait=true&with_components=true',
       'https://discord.com/api/v10/webhooks/hook-8/token-8?wait=true&with_components=true',
     ]);
     expect([...posts.entries()]).toEqual([
-      ['7:anime:2026-W46', { messageId: '900' }],
-      ['8:anime:2026-W46', { messageId: '900' }],
-      ['8:manga:2026-W46', { messageId: '900' }],
+      ['7:game:2026-W46', { messageId: '900' }],
+      ['8:game:2026-W46', { messageId: '900' }],
     ]);
   });
 
@@ -285,7 +274,7 @@ describe('Posting weekly charts to Discord', () => {
     const { body, file } = payload();
     expect(body).toMatchObject({
       content:
-        '@everyone New chart is out!\n\n[Join the discussion](https://orbis.test/c/loc)',
+        '@everyone New chart is out!\n\n[Join the discussion](https://orbis.test/c/y6h)',
       allowed_mentions: { parse: ['everyone'] },
       flags: 4,
       username: 'Hidden Leaf Village',
@@ -293,14 +282,14 @@ describe('Posting weekly charts to Discord', () => {
       attachments: [
         {
           id: 0,
-          filename: 'orbis-anime-chart-2026-11-09.png',
-          description: 'Anime chart · Nov 9 – Nov 15, 2026',
+          filename: 'orbis-game-chart-2026-11-09.png',
+          description: 'Games chart · Nov 9 – Nov 15, 2026',
         },
       ],
     });
     expect(body).not.toHaveProperty('thread_name');
     expect(body).not.toHaveProperty('embeds');
-    expect(file.name).toBe('orbis-anime-chart-2026-11-09.png');
+    expect(file.name).toBe('orbis-game-chart-2026-11-09.png');
     expect(file.type).toBe('image/png');
     expect(await file.text()).toBe('png-bytes');
   });
@@ -316,13 +305,13 @@ describe('Posting weekly charts to Discord', () => {
     await service.run();
 
     expect(payload().body.content).toBe(
-      '@here The Anime chart for week 46 of 2026 is out: Nov 9 – Nov 15, 2026 (from Nov 9, 2026) {other}\n\n[Join the discussion](https://orbis.test/c/loc)',
+      '@here The Games chart for week 46 of 2026 is out: Nov 9 – Nov 15, 2026 (from Nov 9, 2026) {other}\n\n[Join the discussion](https://orbis.test/c/y6h)',
     );
     expect(payload().body.allowed_mentions).toEqual({ parse: ['everyone'] });
   });
 
   it('links to the right chart and leaves out an empty message', async () => {
-    rows = [connection({ sendAnime: false, sendGames: true })];
+    rows = [connection()];
 
     await service.run();
 
@@ -332,48 +321,9 @@ describe('Posting weekly charts to Discord', () => {
     expect(payload().file.name).toBe('orbis-game-chart-2026-11-09.png');
   });
 
-  it('puts every turned-on chart in one post and lists them in {type}', async () => {
-    rows = [
-      connection({
-        sendManga: true,
-        sendGames: true,
-        message: 'Hello, @everyone! Trending {type} of {dates} is here!',
-      }),
-    ];
-
-    await service.run();
-
-    expect(discordCalls()).toHaveLength(1);
-    const { body } = payload();
-    expect(body.content).toBe(
-      'Hello, @everyone! Trending Anime, Manga and Games of Nov 9 – Nov 15, 2026 is here!\n\n' +
-        'Join the discussion: ' +
-        '[Anime](https://orbis.test/c/loc) · ' +
-        '[Manga](https://orbis.test/c/775) · ' +
-        '[Games](https://orbis.test/c/y6h)',
-    );
-    expect(
-      body.attachments.map(({ filename }: { filename: string }) => filename),
-    ).toEqual([
-      'orbis-anime-chart-2026-11-09.png',
-      'orbis-manga-chart-2026-11-09.png',
-      'orbis-game-chart-2026-11-09.png',
-    ]);
-    const form = discordCalls()[0][1].body as FormData;
-    expect((form.get('files[2]') as File).name).toBe(
-      'orbis-game-chart-2026-11-09.png',
-    );
-    expect([...posts.values()]).toEqual([
-      { messageId: '900' },
-      { messageId: '900' },
-      { messageId: '900' },
-    ]);
-  });
-
   it('lists two charts with “and”', async () => {
     rows = [
       connection({
-        sendManga: true,
         isForum: true,
         message: 'Trending {type}',
       }),
@@ -381,23 +331,8 @@ describe('Posting weekly charts to Discord', () => {
 
     await service.run();
 
-    expect(payload().body.content).toMatch(/^Trending Anime and Manga\n\n/);
-    expect(payload().body.thread_name).toBe(
-      'Anime and Manga · Nov 9 – Nov 15, 2026',
-    );
-  });
-
-  it('sends a chart turned on later that day as its own post', async () => {
-    rows = [connection({ message: 'Trending {type}' })];
-    await service.run();
-
-    rows[0].sendManga = true;
-    await service.run();
-    await service.run();
-
-    expect(discordCalls()).toHaveLength(2);
-    expect(payload(1).body.content).toMatch(/^Trending Manga\n\n/);
-    expect(payload(1).body.attachments).toHaveLength(1);
+    expect(payload().body.content).toMatch(/^Trending Games\n\n/);
+    expect(payload().body.thread_name).toBe('Games · Nov 9 – Nov 15, 2026');
   });
 
   it('starts a titled post in forum channels', async () => {
@@ -405,7 +340,7 @@ describe('Posting weekly charts to Discord', () => {
 
     await service.run();
 
-    expect(payload().body.thread_name).toBe('Anime · Nov 9 – Nov 15, 2026');
+    expect(payload().body.thread_name).toBe('Games · Nov 9 – Nov 15, 2026');
   });
 
   it('switches to forum posts when Discord asks for a title', async () => {
@@ -419,8 +354,8 @@ describe('Posting weekly charts to Discord', () => {
       where: { communityId: 7, webhookId: 'hook-7' },
       data: { isForum: true },
     });
-    expect(payload(1).body.thread_name).toBe('Anime · Nov 9 – Nov 15, 2026');
-    expect(posts.get('7:anime:2026-W46')).toEqual({ messageId: '900' });
+    expect(payload(1).body.thread_name).toBe('Games · Nov 9 – Nov 15, 2026');
+    expect(posts.get('7:game:2026-W46')).toEqual({ messageId: '900' });
   });
 
   it('skips lost connections and charts nobody turned on', async () => {
@@ -456,7 +391,7 @@ describe('Posting weekly charts to Discord', () => {
 
     expect(discordCalls()).toHaveLength(2);
     expect(imageCalls()).toHaveLength(1);
-    expect(posts.get('7:anime:2026-W46')).toEqual({ messageId: '900' });
+    expect(posts.get('7:game:2026-W46')).toEqual({ messageId: '900' });
   });
 
   it('never posts twice when Discord doesn’t answer in time', async () => {
@@ -468,7 +403,7 @@ describe('Posting weekly charts to Discord', () => {
     await service.run();
 
     expect(discordCalls()).toHaveLength(1);
-    expect(posts.get('7:anime:2026-W46')).toEqual({ messageId: null });
+    expect(posts.get('7:game:2026-W46')).toEqual({ messageId: null });
   });
 
   it('doesn’t keep retrying a post Discord refuses', async () => {
@@ -509,34 +444,28 @@ describe('Posting weekly charts to Discord', () => {
     expect(discordCalls()).toHaveLength(1);
   });
 
-  it('waits for every chart in a post to load, and still sends the others', async () => {
-    rows = [
-      connection({ communityId: 7, sendManga: true }),
-      connection({ communityId: 8, sendAnime: false, sendManga: true }),
-    ];
+  it('waits for the chart to load, then posts it on a later run', async () => {
+    rows = [connection({ communityId: 7 }), connection({ communityId: 8 })];
     library.chart.mockImplementationOnce(async () => {
-      throw new Error('Library unavailable');
+      throw new Error('IGDB unavailable');
     });
 
     await service.run();
 
-    expect(discordCalls().map(([url]) => url)).toEqual([
-      'https://discord.com/api/v10/webhooks/hook-8/token-8?wait=true&with_components=true',
-    ]);
-    expect([...posts.keys()]).toEqual(['8:manga:2026-W46']);
+    expect(discordCalls()).toHaveLength(0);
+    expect(posts.size).toBe(0);
 
     await service.run();
 
     expect(discordCalls()).toHaveLength(2);
-    expect(payload(1).body.attachments).toHaveLength(2);
-    expect(posts.size).toBe(3);
+    expect(posts.size).toBe(2);
   });
 
   it('leaves a chart another server already claimed', async () => {
     prisma.discordChartChannel.findMany.mockImplementationOnce(
       async ({ where }: { where: Where }) => {
         const found = rows.filter((row) => matches(row, where));
-        posts.set('7:anime:2026-W46', { messageId: null });
+        posts.set('7:game:2026-W46', { messageId: null });
         return found;
       },
     );
@@ -544,7 +473,7 @@ describe('Posting weekly charts to Discord', () => {
     await service.run();
 
     expect(discordCalls()).toHaveLength(0);
-    expect(posts.get('7:anime:2026-W46')).toEqual({ messageId: null });
+    expect(posts.get('7:game:2026-W46')).toEqual({ messageId: null });
   });
 
   it('does nothing while another server is posting', async () => {
@@ -567,23 +496,20 @@ describe('Posting weekly charts to Discord', () => {
 
       expect(communities.assertCanManage).toHaveBeenCalledWith(1, 7);
       expect(imageCalls().map(([url]) => url)).toEqual([
-        'https://orbis.test/charts/anime/image?week=2026-W46',
         'https://orbis.test/charts/game/image?week=2026-W46',
       ]);
       expect(discordCalls()).toHaveLength(1);
       expect(payload(0).body.content).toBe(
-        'Testing the Anime and Games chart\n\nJoin the discussion: ' +
-          '[Anime](https://orbis.test/c/loc) · ' +
-          '[Games](https://orbis.test/c/y6h)',
+        'Testing the Games chart\n\n[Join the discussion](https://orbis.test/c/y6h)',
       );
-      expect(payload(0).body.attachments).toHaveLength(2);
+      expect(payload(0).body.attachments).toHaveLength(1);
       expect(posts.size).toBe(0);
 
       jest.spyOn(Date, 'now').mockReturnValue(STARTS_AT + 8 * HOUR);
       await service.run();
 
       expect(discordCalls()).toHaveLength(2);
-      expect(posts.size).toBe(2);
+      expect(posts.size).toBe(1);
     });
 
     it('sends the message being edited without saving it', async () => {
@@ -593,7 +519,7 @@ describe('Posting weekly charts to Discord', () => {
       await service.sendNow(1, 7, '');
 
       expect(payload(0).body.content).toMatch(
-        /^Draft for the Anime chart\n\n\[Join the discussion\]\(https:/,
+        /^Draft for the Games chart\n\n\[Join the discussion\]\(https:/,
       );
       expect(payload(1).body.content).toMatch(
         /^\[Join the discussion\]\(https:/,
@@ -602,7 +528,7 @@ describe('Posting weekly charts to Discord', () => {
     });
 
     it('explains when nothing can be sent', async () => {
-      rows = [connection({ sendAnime: false })];
+      rows = [connection({ sendGames: false })];
       await expect(service.sendNow(1, 7)).rejects.toThrow(
         new BadRequestException('Turn on at least one chart first'),
       );

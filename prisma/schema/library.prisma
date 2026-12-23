@@ -1,6 +1,4 @@
 enum MediaType {
-  anime
-  manga
   game
 }
 
@@ -22,8 +20,6 @@ model LibraryEntry {
   coverImage String?
   year       Int?
   status     LibraryStatus     @default(planned)
-  progress   Int               @default(0)
-  total      Int?
   isPublic   Boolean           @default(true)
   isAdult    Boolean           @default(false)
   steamAppId String?
@@ -40,8 +36,6 @@ model LibraryActivity {
   id                   Int            @id @default(autoincrement())
   entryId              Int
   status               LibraryStatus
-  progressFrom         Int?
-  progressTo           Int?
   commentCount         Int            @default(0)
   likeCount            Int            @default(0)
   createdAt            DateTime       @default(now())

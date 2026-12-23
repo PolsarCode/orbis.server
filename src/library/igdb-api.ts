@@ -1,7 +1,7 @@
 import { TwitchAppToken, twitchCredentials } from '../common/twitch-app-token';
 import { DAY } from '../common/throttle';
 import { IgdbQueue } from './igdb-queue';
-import type { Media, MediaList, SteamMatch } from './library-api';
+import type { Media, MediaList, SteamMatch } from './media';
 
 const API_URL = 'https://api.igdb.com/v4';
 export const IGDB_IMAGE_URL = 'https://images.igdb.com/igdb/image/upload';

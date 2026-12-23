@@ -42,8 +42,6 @@ export type DiscordChartChannelMinAggregateOutputType = {
   guildName: string | null
   channelId: string | null
   isForum: boolean | null
-  sendAnime: boolean | null
-  sendManga: boolean | null
   sendGames: boolean | null
   message: string | null
   lostAt: Date | null
@@ -58,8 +56,6 @@ export type DiscordChartChannelMaxAggregateOutputType = {
   guildName: string | null
   channelId: string | null
   isForum: boolean | null
-  sendAnime: boolean | null
-  sendManga: boolean | null
   sendGames: boolean | null
   message: string | null
   lostAt: Date | null
@@ -74,8 +70,6 @@ export type DiscordChartChannelCountAggregateOutputType = {
   guildName: number
   channelId: number
   isForum: number
-  sendAnime: number
-  sendManga: number
   sendGames: number
   message: number
   lostAt: number
@@ -100,8 +94,6 @@ export type DiscordChartChannelMinAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendAnime?: true
-  sendManga?: true
   sendGames?: true
   message?: true
   lostAt?: true
@@ -116,8 +108,6 @@ export type DiscordChartChannelMaxAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendAnime?: true
-  sendManga?: true
   sendGames?: true
   message?: true
   lostAt?: true
@@ -132,8 +122,6 @@ export type DiscordChartChannelCountAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendAnime?: true
-  sendManga?: true
   sendGames?: true
   message?: true
   lostAt?: true
@@ -235,8 +223,6 @@ export type DiscordChartChannelGroupByOutputType = {
   guildName: string | null
   channelId: string
   isForum: boolean
-  sendAnime: boolean
-  sendManga: boolean
   sendGames: boolean
   message: string | null
   lostAt: Date | null
@@ -274,8 +260,6 @@ export type DiscordChartChannelWhereInput = {
   guildName?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendAnime?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendManga?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   sendGames?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableFilter<"DiscordChartChannel"> | Date | string | null
@@ -291,8 +275,6 @@ export type DiscordChartChannelOrderByWithRelationInput = {
   guildName?: Prisma.SortOrderInput | Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendAnime?: Prisma.SortOrder
-  sendManga?: Prisma.SortOrder
   sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   lostAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -311,8 +293,6 @@ export type DiscordChartChannelWhereUniqueInput = Prisma.AtLeast<{
   guildName?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendAnime?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendManga?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   sendGames?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableFilter<"DiscordChartChannel"> | Date | string | null
@@ -328,8 +308,6 @@ export type DiscordChartChannelOrderByWithAggregationInput = {
   guildName?: Prisma.SortOrderInput | Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendAnime?: Prisma.SortOrder
-  sendManga?: Prisma.SortOrder
   sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   lostAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -352,8 +330,6 @@ export type DiscordChartChannelScalarWhereWithAggregatesInput = {
   guildName?: Prisma.StringNullableWithAggregatesFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringWithAggregatesFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
-  sendAnime?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
-  sendManga?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
   sendGames?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableWithAggregatesFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DiscordChartChannel"> | Date | string | null
@@ -367,8 +343,6 @@ export type DiscordChartChannelCreateInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
@@ -384,8 +358,6 @@ export type DiscordChartChannelUncheckedCreateInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
@@ -399,8 +371,6 @@ export type DiscordChartChannelUpdateInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,8 +386,6 @@ export type DiscordChartChannelUncheckedUpdateInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -432,8 +400,6 @@ export type DiscordChartChannelCreateManyInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
@@ -447,8 +413,6 @@ export type DiscordChartChannelUpdateManyMutationInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -463,8 +427,6 @@ export type DiscordChartChannelUncheckedUpdateManyInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -484,8 +446,6 @@ export type DiscordChartChannelCountOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendAnime?: Prisma.SortOrder
-  sendManga?: Prisma.SortOrder
   sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
@@ -504,8 +464,6 @@ export type DiscordChartChannelMaxOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendAnime?: Prisma.SortOrder
-  sendManga?: Prisma.SortOrder
   sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
@@ -520,8 +478,6 @@ export type DiscordChartChannelMinOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendAnime?: Prisma.SortOrder
-  sendManga?: Prisma.SortOrder
   sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
@@ -571,8 +527,6 @@ export type DiscordChartChannelCreateWithoutCommunityInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
@@ -586,8 +540,6 @@ export type DiscordChartChannelUncheckedCreateWithoutCommunityInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
@@ -617,8 +569,6 @@ export type DiscordChartChannelUpdateWithoutCommunityInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -632,8 +582,6 @@ export type DiscordChartChannelUncheckedUpdateWithoutCommunityInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendAnime?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendManga?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -650,8 +598,6 @@ export type DiscordChartChannelSelect<ExtArgs extends runtime.Types.Extensions.I
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: boolean
   lostAt?: boolean
@@ -667,8 +613,6 @@ export type DiscordChartChannelSelectCreateManyAndReturn<ExtArgs extends runtime
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: boolean
   lostAt?: boolean
@@ -684,8 +628,6 @@ export type DiscordChartChannelSelectUpdateManyAndReturn<ExtArgs extends runtime
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: boolean
   lostAt?: boolean
@@ -701,15 +643,13 @@ export type DiscordChartChannelSelectScalar = {
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendAnime?: boolean
-  sendManga?: boolean
   sendGames?: boolean
   message?: boolean
   lostAt?: boolean
   createdAt?: boolean
 }
 
-export type DiscordChartChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "webhookId" | "webhookToken" | "guildId" | "guildName" | "channelId" | "isForum" | "sendAnime" | "sendManga" | "sendGames" | "message" | "lostAt" | "createdAt", ExtArgs["result"]["discordChartChannel"]>
+export type DiscordChartChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "webhookId" | "webhookToken" | "guildId" | "guildName" | "channelId" | "isForum" | "sendGames" | "message" | "lostAt" | "createdAt", ExtArgs["result"]["discordChartChannel"]>
 export type DiscordChartChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
 }
@@ -733,8 +673,6 @@ export type $DiscordChartChannelPayload<ExtArgs extends runtime.Types.Extensions
     guildName: string | null
     channelId: string
     isForum: boolean
-    sendAnime: boolean
-    sendManga: boolean
     sendGames: boolean
     message: string | null
     lostAt: Date | null
@@ -1170,8 +1108,6 @@ export interface DiscordChartChannelFieldRefs {
   readonly guildName: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly channelId: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly isForum: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
-  readonly sendAnime: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
-  readonly sendManga: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
   readonly sendGames: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
   readonly message: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly lostAt: Prisma.FieldRef<"DiscordChartChannel", 'DateTime'>

@@ -1,4 +1,4 @@
-import type { LibraryStatus, MediaType } from '../../prisma/generated/client';
+import type { LibraryStatus } from '../../prisma/generated/client';
 import { HOUR } from '../common/throttle';
 
 export const SUGGESTION_LIMIT = 10;
@@ -74,12 +74,6 @@ export function rankCandidates({ mutual, communities, titles }: Signals) {
   );
 }
 
-const verbs: Record<MediaType, string> = {
-  anime: 'watching',
-  manga: 'reading',
-  game: 'playing',
-};
-
 export function mutualReason(count: number) {
   return count === 1 ? '1 mutual friend' : `${count} mutual friends`;
 }
@@ -90,14 +84,12 @@ export function communityReason(name: string) {
 
 export function titleReason({
   title,
-  mediaType,
   status,
 }: {
   title: string;
-  mediaType: MediaType;
   status: LibraryStatus;
 }) {
   return status === 'completed'
     ? `Also finished ${title}`
-    : `Also ${verbs[mediaType]} ${title}`;
+    : `Also playing ${title}`;
 }

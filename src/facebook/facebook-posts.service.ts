@@ -41,7 +41,6 @@ import {
   isSeasonKind,
   mostAddedCaption,
   postingStarted,
-  rotation,
   Season,
   seasonCaption,
   seasonFor,
@@ -76,10 +75,10 @@ const MIN_SEASON = 4;
 const MIN_COMING = 3;
 
 const NOTHING_TO_POST: Record<FacebookPostKind, string> = {
-  cover: 'This week’s charts aren’t all ready yet',
+  cover: 'This week’s chart isn’t ready yet',
   spotlight:
     'Everything on this week’s chart with a synopsis and an image has been in the spotlight lately',
-  debate: `This week’s charts don’t have ${MIN_COMMENTS} comments yet`,
+  debate: `This week’s chart doesn’t have ${MIN_COMMENTS} comments yet`,
   'most-added': `Nothing has been added to libraries ${MIN_ADDED} times this week yet`,
   hashtags: `Fewer than ${MIN_TAGS} hashtags were used this week`,
   community: `No community has gained ${MIN_GAINED} members this week, apart from ones featured lately`,
@@ -272,7 +271,7 @@ export class FacebookPostsService extends FacebookPostingJob {
       }));
     }
     if (scheduled && !weeklyDue(kind, now)) return [];
-    const { week } = await this.charts.current(MediaType.anime);
+    const { week } = await this.charts.current(MediaType.game);
     return [{ period: week, pick: () => this.weekly(kind, week, now) }];
   }
 
@@ -285,7 +284,7 @@ export class FacebookPostsService extends FacebookPostingJob {
       case 'debate':
         return this.debate(week);
       case 'most-added':
-        return this.mostAdded(week, startOfDay(now));
+        return this.mostAdded(startOfDay(now));
       case 'hashtags':
         return this.hashtags(startOfDay(now));
       case 'community':
@@ -296,20 +295,18 @@ export class FacebookPostsService extends FacebookPostingJob {
   }
 
   private async cover(week: string): Promise<Target | null> {
-    const charts = await Promise.all(
-      CHART_TYPES.map((type) => this.charts.current(type)),
-    );
-    if (charts.some((chart) => chart.week !== week)) return null;
+    const chart = await this.charts.current(MediaType.game);
+    if (chart.week !== week) return null;
     return {
       subject: null,
-      label: `Trending · ${weekRange(charts[0])}`,
+      label: `Trending · ${weekRange(chart)}`,
       image: facebookImage('cover', { week }),
       message: '',
     };
   }
 
   private async spotlight(week: string, now: Date): Promise<Target | null> {
-    const [type] = rotation(week);
+    const type = MediaType.game;
     const [chart, recent] = await Promise.all([
       this.charts.current(type),
       this.recentSubjects('spotlight', SPOTLIGHT_WEEKS, now),
@@ -336,17 +333,12 @@ export class FacebookPostsService extends FacebookPostingJob {
   }
 
   private async debate(week: string): Promise<Target | null> {
-    const discussions = await this.prisma.chartDiscussion.findMany({
-      where: { week },
-      select: { mediaType: true, commentCount: true },
+    const type = MediaType.game;
+    const discussion = await this.prisma.chartDiscussion.findUnique({
+      where: { mediaType_week: { mediaType: type, week } },
+      select: { commentCount: true },
     });
-    const comments = (type: MediaType) =>
-      discussions.find(({ mediaType }) => mediaType === type)?.commentCount ??
-      0;
-    const type = CHART_TYPES.reduce((best, type) =>
-      comments(type) > comments(best) ? type : best,
-    );
-    const count = comments(type);
+    const count = discussion?.commentCount ?? 0;
     if (count < MIN_COMMENTS) return null;
     return {
       type,
@@ -357,22 +349,20 @@ export class FacebookPostsService extends FacebookPostingJob {
     };
   }
 
-  private async mostAdded(week: string, until: Date): Promise<Target | null> {
-    for (const type of rotation(week)) {
-      const { items } = await this.library.mostAdded(type, until);
-      if (items.length < MIN_ADDED) continue;
-      return {
+  private async mostAdded(until: Date): Promise<Target | null> {
+    const type = MediaType.game;
+    const { items } = await this.library.mostAdded(type, until);
+    if (items.length < MIN_ADDED) return null;
+    return {
+      type,
+      subject: null,
+      label: `Most added ${typeLabel(type)}`,
+      image: facebookImage(`most-added/${type}`, { until: dayKey(until) }),
+      message: mostAddedCaption(
         type,
-        subject: null,
-        label: `Most added ${typeLabel(type)}`,
-        image: facebookImage(`most-added/${type}`, { until: dayKey(until) }),
-        message: mostAddedCaption(
-          type,
-          items.slice(0, MIN_ADDED).map(({ media }) => media.title),
-        ),
-      };
-    }
-    return null;
+        items.slice(0, MIN_ADDED).map(({ media }) => media.title),
+      ),
+    };
   }
 
   private async hashtags(until: Date): Promise<Target | null> {
@@ -441,9 +431,7 @@ export class FacebookPostsService extends FacebookPostingJob {
       label: `${season.title} ${typeLabel(type)}`,
       image: facebookImage(`season/${type}`, { season: season.id }),
       message:
-        kind === 'season'
-          ? seasonCaption(type, season)
-          : comingCaption(type, season),
+        kind === 'season' ? seasonCaption(season) : comingCaption(type, season),
     };
   }
 

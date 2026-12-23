@@ -697,7 +697,7 @@ export class CommentsService {
         where: { id: target.id },
         select: { mediaType: true, week: true },
       });
-      return chartPath(chart.mediaType, chart.week);
+      return chartPath(chart.week);
     }
     const profileOwner =
       target.wallUserId ?? (target.type === 'activity' ? target.ownerId : null);

@@ -1,14 +1,14 @@
 import { validate } from 'class-validator';
 import { LibraryService } from './library.service';
-import { loadMedia } from './games';
-import { type Media } from './library-api';
+import { loadGame } from './games';
+import { type Media } from './media';
 import { AddLibraryEntryDto } from './dto/add-library-entry.dto';
 import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 
 jest.mock('./games', () => ({
   ...jest.requireActual('./games'),
-  loadMedia: jest.fn(),
+  loadGame: jest.fn(),
 }));
 
 const discordChannel = {
@@ -17,134 +17,72 @@ const discordChannel = {
 } as unknown as DiscordChannelService;
 
 const media: Media = {
-  id: 'anime:1',
-  type: 'ANIME',
+  id: 'GAME_1',
+  type: 'GAME',
   sourceId: '1',
-  title: 'Cowboy Bebop',
+  title: 'Hollow Knight',
   coverImage: null,
-  year: 1998,
+  year: 2017,
   score: null,
-  details: { episodes: 26 },
 };
 
-describe('Adding library progress', () => {
-  const create = jest.fn();
-  const findUser = jest.fn();
-  const findSteamGame = jest.fn().mockResolvedValue(null);
+describe('Adding and updating titles', () => {
+  const prisma = {
+    libraryEntry: {
+      create: jest.fn(({ data }) => Promise.resolve({ id: 7, ...data })),
+      findFirst: jest.fn(),
+      update: jest.fn(({ data }) => Promise.resolve({ id: 7, ...data })),
+    },
+    user: { findUnique: jest.fn().mockResolvedValue({ showNsfw: false }) },
+    steamGame: { findFirst: jest.fn().mockResolvedValue(null) },
+  };
   const service = new LibraryService(
-    {
-      libraryEntry: { create },
-      user: { findUnique: findUser },
-      steamGame: { findFirst: findSteamGame },
-    } as unknown as PrismaService,
+    prisma as unknown as PrismaService,
     discordChannel,
   );
+
   beforeEach(() => {
     jest.clearAllMocks();
-    findUser.mockResolvedValue({ showNsfw: false });
-    jest.mocked(loadMedia).mockResolvedValue(media);
-    create.mockImplementation(({ data }) =>
-      Promise.resolve({ id: 7, ...data }),
+    jest.mocked(loadGame).mockResolvedValue(media);
+  });
+
+  it('adds a game as planned and public unless told otherwise', async () => {
+    expect(await service.add(1, { type: 'game', sourceId: '1' })).toMatchObject(
+      { status: 'planned', isPublic: true },
     );
+    expect(
+      await service.add(1, {
+        type: 'game',
+        sourceId: '1',
+        status: 'current',
+        isPublic: false,
+      }),
+    ).toMatchObject({ status: 'current', isPublic: false });
   });
 
-  it('stores the initial episode count with the entry', async () => {
-    const result = await service.add(1, {
-      type: 'anime',
+  it('logs an update only when the status changes', async () => {
+    prisma.libraryEntry.findFirst.mockResolvedValue({
+      status: 'planned',
+      isPublic: true,
+    });
+
+    await service.update(1, 7, { status: 'planned' });
+    await service.update(1, 7, { status: 'current' });
+
+    const [[same], [changed]] = prisma.libraryEntry.update.mock.calls;
+    expect(same.data).not.toHaveProperty('activities');
+    expect(changed.data.activities).toEqual({ create: { status: 'current' } });
+  });
+
+  it.each(['anime', 'manga'])('refuses to add %s', async (type) => {
+    const dto = Object.assign(new AddLibraryEntryDto(), {
+      type,
       sourceId: '1',
-      status: 'current',
-      progress: 5,
-      isPublic: false,
     });
-    expect(result).toMatchObject({
-      progress: 5,
-      total: 26,
-      status: 'current',
-      isPublic: false,
-    });
-    expect(create).toHaveBeenCalledTimes(1);
+    expect((await validate(dto)).map(({ property }) => property)).toEqual([
+      'type',
+    ]);
   });
-
-  it('stores chapter progress when the manga total is unknown', async () => {
-    jest.mocked(loadMedia).mockResolvedValue({
-      ...media,
-      type: 'MANGA',
-      details: { chapters: null },
-    });
-    expect(
-      await service.add(1, { type: 'manga', sourceId: '1', progress: 120 }),
-    ).toMatchObject({ progress: 120, total: null });
-  });
-
-  it('keeps existing defaults for clients that omit progress', async () => {
-    expect(
-      await service.add(1, { type: 'anime', sourceId: '1' }),
-    ).toMatchObject({ progress: 0, status: 'planned', isPublic: true });
-  });
-
-  it('caps progress at the known total', async () => {
-    expect(
-      await service.add(1, { type: 'anime', sourceId: '1', progress: 100 }),
-    ).toMatchObject({ progress: 26 });
-  });
-
-  it('fills the known total for completed titles', async () => {
-    expect(
-      await service.add(1, {
-        type: 'anime',
-        sourceId: '1',
-        status: 'completed',
-        progress: 5,
-      }),
-    ).toMatchObject({ progress: 26 });
-  });
-
-  it('allows an entered count for completed titles without a known total', async () => {
-    jest.mocked(loadMedia).mockResolvedValue({ ...media, details: {} });
-    expect(
-      await service.add(1, {
-        type: 'anime',
-        sourceId: '1',
-        status: 'completed',
-        progress: 12,
-      }),
-    ).toMatchObject({ progress: 12, total: null });
-  });
-
-  it('keeps games at zero progress', async () => {
-    jest
-      .mocked(loadMedia)
-      .mockResolvedValue({ ...media, type: 'GAME', details: {} });
-    expect(
-      await service.add(1, { type: 'game', sourceId: '1', progress: 10 }),
-    ).toMatchObject({ progress: 0, total: null });
-  });
-
-  it.each([-1, 1.5, 100001, '5'])(
-    'rejects invalid progress %s',
-    async (progress) => {
-      const dto = Object.assign(new AddLibraryEntryDto(), {
-        type: 'anime',
-        sourceId: '1',
-        progress,
-      });
-      expect(
-        (await validate(dto)).some(({ property }) => property === 'progress'),
-      ).toBe(true);
-    },
-  );
-
-  it.each([0, 5, 100000, undefined])(
-    'accepts valid progress %s',
-    async (progress) => {
-      const dto = Object.assign(new AddLibraryEntryDto(), {
-        type: 'anime',
-        sourceId: '1',
-        progress,
-      });
-      expect(await validate(dto)).toHaveLength(0);
-    },
-  );
 });
 
 describe('Listing the library', () => {
@@ -183,43 +121,13 @@ describe('Listing the library', () => {
     );
   });
 
-  it('shows covers through the library’s fixed cover links', async () => {
+  it('returns the saved cover', async () => {
     findUser.mockResolvedValue({ showNsfw: true });
     findMany.mockResolvedValueOnce([
-      {
-        id: 1,
-        mediaType: 'manga',
-        sourceId: '215524',
-        coverImage: 'https://old-storage/cover-1.webp',
-        isAdult: false,
-        steamAppId: null,
-      },
-      {
-        id: 2,
-        mediaType: 'anime',
-        sourceId: '9',
-        coverImage: 'https://old-storage/cover-2.webp',
-        isAdult: true,
-        steamAppId: null,
-      },
-      {
-        id: 3,
-        mediaType: 'game',
-        sourceId: '4',
-        coverImage: null,
-        isAdult: false,
-        steamAppId: null,
-      },
+      { id: 1, sourceId: '4', coverImage: 'cover.jpg', steamAppId: null },
     ]);
 
-    const entries = await service.list(1);
-
-    expect(entries.map(({ coverImage }) => coverImage)).toEqual([
-      'https://library.boseriko.com/api/manga/215524/cover',
-      'https://library.boseriko.com/api/anime/9/cover?adult=true',
-      null,
-    ]);
-    expect(entries[0]).not.toHaveProperty('isAdult');
+    expect((await service.list(1))[0].coverImage).toBe('cover.jpg');
   });
 });
 
@@ -243,7 +151,7 @@ describe('Adding 18+ titles', () => {
 
   it('links a game you own on Steam and shows your playtime', async () => {
     findUser.mockResolvedValue({ showNsfw: false });
-    jest.mocked(loadMedia).mockResolvedValue({
+    jest.mocked(loadGame).mockResolvedValue({
       ...media,
       id: 'GAME_14593',
       type: 'GAME',
@@ -280,31 +188,20 @@ describe('Adding 18+ titles', () => {
 
   it('asks for 18+ titles and remembers them when NSFW is on', async () => {
     findUser.mockResolvedValue({ showNsfw: true });
-    jest.mocked(loadMedia).mockResolvedValue({ ...media, isAdult: true });
+    jest.mocked(loadGame).mockResolvedValue({ ...media, isAdult: true });
 
-    const entry = await service.add(1, { type: 'anime', sourceId: '1' });
+    await service.add(1, { type: 'game', sourceId: '1' });
 
-    expect(loadMedia).toHaveBeenCalledWith(
-      expect.anything(),
-      'anime',
-      '1',
-      true,
-    );
+    expect(loadGame).toHaveBeenCalledWith(expect.anything(), '1', true);
     expect(create.mock.calls[0][0].data.isAdult).toBe(true);
-    expect(entry).not.toHaveProperty('isAdult');
   });
 
   it('keeps 18+ titles out when NSFW is off', async () => {
     findUser.mockResolvedValue({ showNsfw: false });
-    jest.mocked(loadMedia).mockResolvedValue(media);
+    jest.mocked(loadGame).mockResolvedValue(media);
 
-    await service.add(1, { type: 'anime', sourceId: '1' });
+    await service.add(1, { type: 'game', sourceId: '1' });
 
-    expect(loadMedia).toHaveBeenCalledWith(
-      expect.anything(),
-      'anime',
-      '1',
-      false,
-    );
+    expect(loadGame).toHaveBeenCalledWith(expect.anything(), '1', false);
   });
 });

@@ -1214,22 +1214,22 @@ const titlePosts: {
   comments?: SeedComment[];
 }[] = [
   {
-    title: 'frieren',
+    title: 'witcher',
     author: 'admin',
     ago: hours(6),
     content:
-      '<p>Rewatching for the third time and the flashbacks still get me. Himmel was right about everything.</p>',
+      '<p>Replaying it for the third time and the Bloody Baron still gets me. Geralt was right about everything.</p>',
     comments: [
       {
         author: 'anya',
         ago: hours(5),
-        content: '<p>Anya cried at the flower field. Anya is not ashamed.</p>',
+        content: '<p>Anya cried at the ending. Anya is not ashamed.</p>',
       },
       {
         author: 'gojo',
         ago: hours(4),
         content:
-          '<p>Strong mage, terrible at small talk. I relate to exactly half of that.</p>',
+          '<p>Strong swordsman, terrible at small talk. I relate to exactly half of that.</p>',
         replies: [
           {
             author: 'admin',
@@ -1245,12 +1245,12 @@ const titlePosts: {
     author: 'luffy',
     ago: hours(20),
     content:
-      '<p>Best story ever written. Also the food. Mostly the food. 🍖</p>',
+      '<p>Best adventure ever made. Also the cooking. Mostly the cooking. 🍖</p>',
     comments: [
       {
         author: 'zoro',
         ago: hours(19),
-        content: '<p>You only read the chapters with meat in them.</p>',
+        content: '<p>You only play the parts with meat in them.</p>',
       },
       {
         author: 'nami',
@@ -1264,7 +1264,7 @@ const titlePosts: {
     author: 'nami',
     ago: days(2),
     content:
-      '<p>Rereading arc by arc and charting every island along the way. 🗺️</p>',
+      '<p>Replaying area by area and charting every island along the way. 🗺️</p>',
   },
   {
     title: 'eldenRing',
@@ -1761,11 +1761,11 @@ async function createNotifications() {
       },
     }),
     prisma.chartDiscussion.findMany({
-      select: { id: true, mediaType: true, week: true },
+      select: { id: true, week: true },
     }),
   ]);
   const chartLinks = new Map(
-    charts.map((chart) => [chart.id, chartPath(chart.mediaType, chart.week)]),
+    charts.map((chart) => [chart.id, chartPath(chart.week)]),
   );
   const activityOwners = new Map(
     activities.map((activity) => [activity.id, activity.entry.user]),
@@ -2027,12 +2027,7 @@ async function createNotifications() {
   }
 
   const releases = await prisma.libraryEntry.findMany({
-    where: {
-      OR: [
-        { mediaType: 'anime', status: 'current' },
-        { mediaType: 'game', status: 'planned' },
-      ],
-    },
+    where: { status: 'planned' },
     orderBy: { id: 'asc' },
     select: {
       id: true,
@@ -2041,7 +2036,6 @@ async function createNotifications() {
       sourceId: true,
       title: true,
       coverImage: true,
-      progress: true,
     },
   });
   const notices: { entryId: number; kind: NotificationType; key: string }[] =
@@ -2051,23 +2045,17 @@ async function createNotifications() {
       Date.now() - ((index % 4) + 1) * 5 * 60 * 60 * 1000,
     );
     const release =
-      entry.mediaType === 'anime'
+      index % 2 === 0
         ? {
-            type: 'episode_aired' as const,
-            key: String(entry.progress + 1),
-            message: `Episode ${entry.progress + 1} of ${entry.title} is out`,
+            type: 'game_released' as const,
+            key: createdAt.toISOString().slice(0, 10),
+            message: `${entry.title} is out now`,
           }
-        : index % 2 === 0
-          ? {
-              type: 'game_released' as const,
-              key: createdAt.toISOString().slice(0, 10),
-              message: `${entry.title} is out now`,
-            }
-          : {
-              type: 'game_date' as const,
-              key: 'announced:2027-03-04T00:00:00.000Z',
-              message: `${entry.title} comes out on Mar 4, 2027`,
-            };
+        : {
+            type: 'game_date' as const,
+            key: 'announced:2027-03-04T00:00:00.000Z',
+            message: `${entry.title} comes out on Mar 4, 2027`,
+          };
     notices.push({ entryId: entry.id, kind: release.type, key: release.key });
     notifications.push({
       userId: entry.userId,
@@ -2087,85 +2075,61 @@ async function createNotifications() {
 }
 
 const media = {
-  frieren: [
-    'anime',
-    '52991',
-    'Sousou no Frieren',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg',
-    2023,
-    28,
+  witcher: [
+    'game',
+    '1942',
+    'The Witcher 3: Wild Hunt',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg',
+    2015,
   ],
-  bebop: [
-    'anime',
-    '1',
-    'Cowboy Bebop',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png',
-    1998,
-    26,
+  cyberpunk: [
+    'game',
+    '1877',
+    'Cyberpunk 2077',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg',
+    2020,
   ],
   demonSlayer: [
-    'anime',
-    '38000',
-    'Kimetsu no Yaiba',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg',
-    2019,
-    26,
+    'game',
+    '153054',
+    'Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/co3dlc.jpg',
+    2021,
   ],
-  jujutsu: [
-    'anime',
-    '40748',
-    'Jujutsu Kaisen',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg',
+  hades: [
+    'game',
+    '113112',
+    'Hades',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg',
     2020,
-    24,
   ],
-  spyFamily: [
-    'anime',
-    '50265',
-    'SPY×FAMILY',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-Kb6R5nYQfjmP.jpg',
-    2022,
-    12,
+  itTakesTwo: [
+    'game',
+    '135243',
+    'It Takes Two',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg',
+    2021,
   ],
-  titan: [
-    'anime',
-    '16498',
-    'Shingeki no Kyojin',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg',
-    2013,
-    25,
-  ],
-  dbz: [
-    'anime',
-    '813',
-    'Dragon Ball Z',
-    'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx813-ZhnFNOeCU5dQ.png',
-    1989,
-    291,
+  doom: [
+    'game',
+    '103298',
+    'Doom Eternal',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/co3p5n.jpg',
+    2020,
   ],
   onePiece: [
-    'manga',
-    '13',
-    'ONE PIECE',
-    'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30013-BeslEMqiPhlk.jpg',
-    1997,
-    null,
+    'game',
+    '194837',
+    'One Piece Odyssey',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/co5x13.jpg',
+    2023,
   ],
   naruto: [
-    'manga',
-    '11',
-    'NARUTO',
-    'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/nx30011-9yUF1dXWgDOx.jpg',
-    1999,
-    700,
-  ],
-  chainsaw: [
-    'manga',
-    '116778',
-    'Chainsaw Man',
-    'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png',
-    2018,
-    null,
+    'game',
+    '11059',
+    'Naruto Shippuden: Ultimate Ninja Storm 4',
+    'https://images.igdb.com/igdb/image/upload/t_cover_big/co3whm.jpg',
+    2016,
   ],
   persona: [
     'game',
@@ -2173,7 +2137,6 @@ const media = {
     'Persona 5 Strikers',
     'https://images.igdb.com/igdb/image/upload/t_cover_big/co2zoq.jpg',
     2020,
-    null,
   ],
   hollowKnight: [
     'game',
@@ -2181,7 +2144,6 @@ const media = {
     'Hollow Knight',
     'https://images.igdb.com/igdb/image/upload/t_cover_big/cocpbl.jpg',
     2023,
-    null,
   ],
   stardew: [
     'game',
@@ -2189,7 +2151,6 @@ const media = {
     'Stardew Valley',
     'https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg',
     2016,
-    null,
   ],
   eldenRing: [
     'game',
@@ -2197,30 +2158,29 @@ const media = {
     'Elden Ring Nightreign',
     'https://images.igdb.com/igdb/image/upload/t_cover_big/co95gk.jpg',
     2025,
-    null,
   ],
 } as const satisfies Record<
   string,
-  [MediaType, string, string, string, number, number | null]
+  [MediaType, string, string, string, number]
 >;
 
 const library: [UserKey, keyof typeof media, LibraryStatus, boolean, number][] =
   [
-    ['admin', 'frieren', 'completed', true, hours(3)],
+    ['admin', 'witcher', 'completed', true, hours(3)],
     ['admin', 'hollowKnight', 'current', false, days(2)],
     ['admin', 'stardew', 'on_hold', true, days(5)],
     ['naruto', 'naruto', 'completed', true, hours(5)],
     ['naruto', 'demonSlayer', 'current', true, days(3)],
     ['luffy', 'onePiece', 'current', true, hours(8)],
-    ['spike', 'bebop', 'completed', true, hours(14)],
+    ['spike', 'cyberpunk', 'completed', true, hours(14)],
     ['tanjiro', 'demonSlayer', 'completed', true, days(1)],
-    ['gojo', 'jujutsu', 'current', true, hours(20)],
-    ['itadori', 'jujutsu', 'planned', true, days(2)],
-    ['itadori', 'chainsaw', 'dropped', false, days(4)],
-    ['anya', 'spyFamily', 'current', true, hours(2)],
-    ['levi', 'titan', 'completed', true, days(6)],
-    ['mikasa', 'titan', 'planned', true, days(3)],
-    ['goku', 'dbz', 'current', true, hours(30)],
+    ['gojo', 'hades', 'current', true, hours(20)],
+    ['itadori', 'hades', 'planned', true, days(2)],
+    ['itadori', 'cyberpunk', 'dropped', false, days(4)],
+    ['anya', 'itTakesTwo', 'current', true, hours(2)],
+    ['levi', 'doom', 'completed', true, days(6)],
+    ['mikasa', 'doom', 'planned', true, days(3)],
+    ['goku', 'eldenRing', 'current', true, hours(30)],
     ['nami', 'stardew', 'planned', true, days(1)],
     ['vegeta', 'eldenRing', 'dropped', true, hours(12)],
     ['zoro', 'persona', 'current', false, days(2)],
@@ -2233,22 +2193,23 @@ const activityComments: {
 }[] = [
   {
     owner: 'anya',
-    media: 'spyFamily',
+    media: 'itTakesTwo',
     comments: [
       {
         author: 'naruto',
         ago: 60,
-        content: '<p>Spies, peanuts, and a dog. Classic Anya.</p>',
+        content: '<p>Two players, one book, zero patience. Classic Anya.</p>',
       },
       {
         author: 'nami',
         ago: 50,
-        content: '<p>Bond is the real MVP of that show.</p>',
+        content: '<p>The squirrels are the real MVPs of that game.</p>',
         replies: [
           {
             author: 'anya',
             ago: 40,
-            content: '<p>Anya agrees. Bond is best boy. Waku waku!</p>',
+            content:
+              '<p>Anya agrees. Squirrels are elite spies. Waku waku!</p>',
           },
         ],
       },
@@ -2256,12 +2217,12 @@ const activityComments: {
   },
   {
     owner: 'admin',
-    media: 'frieren',
+    media: 'witcher',
     comments: [
       {
         author: 'gojo',
         ago: 150,
-        content: '<p>Took you long enough. Fern supremacy.</p>',
+        content: '<p>Took you long enough. Yennefer supremacy.</p>',
       },
       {
         author: 'naruto',
@@ -2284,7 +2245,7 @@ const activityComments: {
       {
         author: 'zoro',
         ago: hours(7),
-        content: '<p>You’re reading about yourself?</p>',
+        content: '<p>You’re playing as yourself?</p>',
       },
       {
         author: 'nami',
@@ -2295,17 +2256,17 @@ const activityComments: {
   },
   {
     owner: 'gojo',
-    media: 'jujutsu',
+    media: 'hades',
     comments: [
       {
         author: 'itadori',
         ago: hours(18),
-        content: '<p>Sensei, you’re literally in this.</p>',
+        content: '<p>Sensei, you’ve died 40 times already.</p>',
         replies: [
           {
             author: 'gojo',
             ago: hours(17),
-            content: '<p>And I’m the best part. Obviously.</p>',
+            content: '<p>And I looked great doing it. Obviously.</p>',
           },
         ],
       },
@@ -2313,7 +2274,7 @@ const activityComments: {
   },
   {
     owner: 'spike',
-    media: 'bebop',
+    media: 'cyberpunk',
     comments: [
       {
         author: 'goku',
@@ -2329,14 +2290,14 @@ const chartComments: SeedComment[] = [
     author: 'tanjiro',
     ago: 170,
     content:
-      '<p>#Frieren on the chart again this week. Every episode feels like a warm cup of tea.</p>',
+      '<p>#StardewValley on the chart again this week. Every day on the farm feels like a warm cup of tea.</p>',
     likes: ['nezuko', 'sakura', 'anya'],
     replies: [
       {
         author: 'gojo',
         ago: 150,
         content:
-          '<p>Warm tea? It’s an elf outliving everyone she loves. Still the best thing airing, though.</p>',
+          '<p>Warm tea? I passed out in the mines at 2 a.m. Still the best thing on here, though.</p>',
         likes: ['tanjiro'],
       },
     ],
@@ -2344,22 +2305,21 @@ const chartComments: SeedComment[] = [
   {
     author: 'itadori',
     ago: 120,
-    content:
-      '<p>Jujutsu Kaisen climbing after that fight was the right call.</p>',
+    content: '<p>Hades climbing after that last update was the right call.</p>',
     likes: ['gojo', 'naruto'],
   },
   {
     author: 'anya',
     ago: 75,
     content:
-      '<p>Spy x Family deserves a higher spot. Anya demands a recount. Waku waku!</p>',
+      '<p>It Takes Two deserves a higher spot. Anya demands a recount. Waku waku!</p>',
     likes: ['nami', 'naruto', 'sakura', 'tanjiro'],
   },
   {
     author: 'naruto',
     ago: 30,
     content:
-      '<p>Where’s my show? Believe it, it’ll be back on this chart next week!</p>',
+      '<p>Where’s my game? Believe it, it’ll be back on this chart next week!</p>',
   },
 ];
 
@@ -2379,7 +2339,7 @@ function isoWeek(date: Date) {
 
 async function createChartDiscussion() {
   const discussion = await prisma.chartDiscussion.create({
-    data: { mediaType: 'anime', week: isoWeek(new Date()) },
+    data: { mediaType: 'game', week: isoWeek(new Date()) },
   });
   const commentCount = await createComments(
     null,
@@ -3389,22 +3349,7 @@ async function main() {
   console.log('📣 Reports created:', reports.length);
 
   for (const [user, key, status, isPublic, ago] of library) {
-    const [mediaType, sourceId, title, coverImage, year, total] = media[key];
-    const share = {
-      completed: 1,
-      current: 0.45,
-      on_hold: 0.3,
-      dropped: 0.15,
-      planned: 0,
-    }[status];
-    const progress =
-      mediaType === 'game'
-        ? 0
-        : total
-          ? Math.round(total * share)
-          : status === 'planned'
-            ? 0
-            : { current: 1100, dropped: 40, completed: 1, on_hold: 20 }[status];
+    const [mediaType, sourceId, title, coverImage, year] = media[key];
     const history = [...earlierStatuses[status], status];
     const at = (step: number) =>
       minutesAgo(ago + (history.length - 1 - step) * days(3));
@@ -3419,28 +3364,14 @@ async function main() {
         coverImage,
         year,
         status,
-        progress,
-        total,
         isPublic,
         createdAt: at(0),
         updatedAt: at(history.length - 1),
         activities: {
-          create: [
-            ...history.map((step, index) => ({
-              status: step,
-              createdAt: at(index),
-            })),
-            ...(status === 'current' && total && progress > 1
-              ? [
-                  {
-                    status,
-                    progressFrom: Math.max(1, progress - 2),
-                    progressTo: progress,
-                    createdAt: minutesAgo(Math.max(0, ago - 45)),
-                  },
-                ]
-              : []),
-          ],
+          create: history.map((step, index) => ({
+            status: step,
+            createdAt: at(index),
+          })),
         },
       },
     });

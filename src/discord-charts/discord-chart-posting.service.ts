@@ -43,8 +43,6 @@ const CHANNEL_LOST =
   'This channel was disconnected in Discord. Connect it again first';
 
 const SWITCHES = {
-  anime: 'sendAnime',
-  manga: 'sendManga',
   game: 'sendGames',
 } as const satisfies Record<MediaType, string>;
 
@@ -76,7 +74,7 @@ export function fillMessage(
 function discussionLinks(charts: Chart[]) {
   const links = charts.map(({ type, chart }) => ({
     label: CHART_LABELS[type],
-    url: absoluteUrl(chartShortPath(type, chart.week)),
+    url: absoluteUrl(chartShortPath(chart.week)),
   }));
   if (links.length === 1) return `[Join the discussion](${links[0].url})`;
   return `Join the discussion: ${links

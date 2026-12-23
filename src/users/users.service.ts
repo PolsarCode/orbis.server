@@ -8,7 +8,6 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma.service';
 import { nsfwEntries, showsNsfw } from './nsfw';
 import { loadSteamLinks, SteamLink } from '../steam/steam-links';
-import { coverUrl } from '../library/library-api';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdatePreferencesDto } from './dto/update-preferences.dto';
 import { UpdateOnboardingDto } from './dto/update-onboarding.dto';
@@ -101,8 +100,6 @@ export type PublicProfile = {
     coverImage: string | null;
     year: number | null;
     status: LibraryStatus;
-    progress: number;
-    total: number | null;
     steam: SteamLink | null;
   }[];
 };
@@ -521,11 +518,8 @@ export class UsersService {
           sourceId: true,
           title: true,
           coverImage: true,
-          isAdult: true,
           year: true,
           status: true,
-          progress: true,
-          total: true,
           steamAppId: true,
         },
       }),
@@ -567,9 +561,8 @@ export class UsersService {
       }),
       postCount: posts,
       communityCount: memberships.length,
-      library: library.map(({ steamAppId, isAdult, ...entry }) => ({
+      library: library.map(({ steamAppId, ...entry }) => ({
         ...entry,
-        coverImage: coverUrl({ ...entry, isAdult }),
         steam: steamOf(user.id, steamAppId),
       })),
       communities: memberships

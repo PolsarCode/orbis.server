@@ -300,16 +300,14 @@ describe('DiscordChannelService', () => {
         userId: 1,
         isPublic: true,
         isAdult: false,
-        mediaType: 'anime',
-        title: 'Frieren',
+        mediaType: 'game',
+        title: 'Hollow Knight',
         coverImage: null,
         user: person,
         activities: [
           {
             id: 30,
             status: 'current',
-            progressFrom: 3,
-            progressTo: 7,
             createdAt: new Date(),
           },
         ],
@@ -341,13 +339,13 @@ describe('DiscordChannelService', () => {
         username: 'Hokage',
         embeds: [
           expect.objectContaining({
-            description: 'Watched episodes 3–7 of **Frieren**',
+            description: 'Started playing **Hollow Knight**',
           }),
         ],
       });
     });
 
-    it('edits the message when more progress is merged in', async () => {
+    it('edits the message when it was already sent', async () => {
       prisma.libraryEntry.findUnique.mockResolvedValue(entry());
       prisma.discordMessage.findMany.mockResolvedValue([
         {
@@ -412,8 +410,6 @@ describe('DiscordChannelService', () => {
             {
               id: 30,
               status: 'current',
-              progressFrom: 1,
-              progressTo: 2,
               createdAt: new Date('2026-01-01T00:00:00Z'),
             },
           ],

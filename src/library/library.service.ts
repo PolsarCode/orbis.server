@@ -5,37 +5,20 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
-import {
-  LibraryStatus,
-  MediaType,
-  Prisma,
-} from '../../prisma/generated/client';
+import { MediaType, Prisma } from '../../prisma/generated/client';
 import { author } from '../common/author';
 import { isUniqueViolation } from '../common/prisma-errors';
 import { AddLibraryEntryDto } from './dto/add-library-entry.dto';
 import { UpdateLibraryEntryDto } from './dto/update-library-entry.dto';
-import {
-  coverUrl,
-  Chart,
-  getChart,
-  getMedia,
-  getMediaList,
-  getSchedule,
-  getSeason,
-  AiringEpisode,
-  imageUrl,
-  Media,
-  MEDIA_LISTS,
-  Season,
-} from './library-api';
 import { getGameChart } from './game-charts';
 import {
   getGameList,
   getGames,
   getGameSeason,
-  loadMedia,
-  searchTitles,
+  loadGame,
+  searchGames,
 } from './games';
+import { Chart, Media, MEDIA_LISTS, Season } from './media';
 import { GUEST_USER_ID } from '../auth/allow-guest';
 import { nsfwEntries, showsNsfw } from '../users/nsfw';
 import { notSuspended } from '../users/suspension';
@@ -44,8 +27,7 @@ import { loadSteamLinks, SteamLink } from '../steam/steam-links';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 import { windowRange } from '../common/weekly-window';
 
-const PROGRESS_MERGE_WINDOW = 5 * 60 * 1000;
-const SPOTLIGHT_KEY = 'anime-spotlight';
+const SPOTLIGHT_KEY = 'game-spotlight';
 const SPOTLIGHT_SIZE = 10;
 const SPOTLIGHT_CANDIDATES = 40;
 const SPOTLIGHT_LIFETIME_MS = 24 * 60 * 60 * 1000;
@@ -58,7 +40,7 @@ const PAST_CHART_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 const MOST_ADDED = 5;
 
 export type Spotlight = {
-  type: 'anime';
+  type: 'game';
   sourceId: string;
   title: string;
   coverImage: string | null;
@@ -79,15 +61,6 @@ export type MostAdded = {
   }[];
 };
 
-export type CalendarEpisode = {
-  entryId: number;
-  sourceId: string;
-  title: string;
-  coverImage: string | null;
-  episode: number;
-  airsAt: string;
-};
-
 export type CalendarGame = {
   entryId: number;
   sourceId: string;
@@ -99,23 +72,11 @@ export type CalendarGame = {
 
 export type LibraryCalendar = {
   month: string;
-  episodes: CalendarEpisode[];
   games: CalendarGame[];
 };
 
 const MONTH_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])$/;
 const PRECISIONS = ['day', 'month', 'quarter', 'year'] as const;
-
-function scheduledMonth(month: string, now: Date) {
-  const match = MONTH_PATTERN.exec(month);
-  if (!match) throw new BadRequestException('Expected a month like 2026-11');
-  const offset =
-    Number(match[1]) * 12 +
-    Number(match[2]) -
-    1 -
-    (now.getUTCFullYear() * 12 + now.getUTCMonth());
-  return offset >= -1 && offset <= 2;
-}
 
 function releaseOf(media: Media) {
   const date = media.details?.releaseDate;
@@ -156,10 +117,7 @@ const entrySelect = {
   coverImage: true,
   year: true,
   status: true,
-  progress: true,
-  total: true,
   isPublic: true,
-  isAdult: true,
   steamAppId: true,
   createdAt: true,
   updatedAt: true,
@@ -167,31 +125,17 @@ const entrySelect = {
 
 type EntryRow = Prisma.LibraryEntryGetPayload<{ select: typeof entrySelect }>;
 
-export type LibraryEntryView = Omit<EntryRow, 'steamAppId' | 'isAdult'> & {
+export type LibraryEntryView = Omit<EntryRow, 'steamAppId'> & {
   steam: SteamLink | null;
 };
 
-function totalOf(media: Media) {
-  const count =
-    media.details?.[media.type === 'MANGA' ? 'chapters' : 'episodes'];
-  return media.type !== 'GAME' && typeof count === 'number' && count > 0
-    ? count
-    : null;
-}
-
-function withImageUrls({ addedAt, ...spotlight }: StoredSpotlight): Spotlight {
-  return {
-    ...spotlight,
-    coverImage:
-      spotlight.coverImage && imageUrl('anime', spotlight.sourceId, 'cover'),
-    bannerImage:
-      spotlight.bannerImage && imageUrl('anime', spotlight.sourceId, 'banner'),
-  };
+function withoutAge({ addedAt, ...spotlight }: StoredSpotlight): Spotlight {
+  return spotlight;
 }
 
 const toResult = (media: Media) => ({
   id: media.id,
-  type: media.type.toLowerCase() as 'anime' | 'manga' | 'game',
+  type: MediaType.game,
   sourceId: media.sourceId,
   title: media.title,
   coverImage: media.coverImage,
@@ -237,7 +181,6 @@ export class LibraryService {
   private lists = new ExpiringCache<Media[]>();
   private charts = new ExpiringCache<Chart>();
   private seasons = new ExpiringCache<Season>();
-  private schedules = new ExpiringCache<AiringEpisode[]>();
 
   constructor(
     private prisma: PrismaService,
@@ -282,7 +225,6 @@ export class LibraryService {
             sourceId: true,
             title: true,
             coverImage: true,
-            isAdult: true,
             year: true,
             user: author,
           },
@@ -294,19 +236,12 @@ export class LibraryService {
       id: activity.id,
       createdAt: activity.createdAt,
       status: activity.status,
-      progress:
-        activity.progressTo === null
-          ? null
-          : {
-              from: activity.progressFrom ?? activity.progressTo,
-              to: activity.progressTo,
-            },
       author: entry.user,
       media: {
         type: entry.mediaType,
         sourceId: entry.sourceId,
         title: entry.title,
-        coverImage: coverUrl(entry),
+        coverImage: entry.coverImage,
         year: entry.year,
       },
     }));
@@ -319,10 +254,7 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     const items = await this.lists.get(
       `${type}:${name}:${adult}`,
-      () =>
-        type === 'game'
-          ? getGameList(this.prisma, name, adult)
-          : getMediaList(type, name, adult),
+      () => getGameList(this.prisma, name, adult),
       () => LIST_LIFETIME_MS,
     );
     return this.listItems(userId, items);
@@ -336,10 +268,7 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     const found = await this.seasons.get(
       `${type}:${season}:${adult}`,
-      () =>
-        type === 'game'
-          ? getGameSeason(this.prisma, season, adult)
-          : getSeason(type, season, adult),
+      () => getGameSeason(this.prisma, season, adult),
       () => LIST_LIFETIME_MS,
     );
     return {
@@ -387,7 +316,6 @@ export class LibraryService {
               sourceId: true,
               title: true,
               coverImage: true,
-              isAdult: true,
             },
           });
     const bySource = new Map(latest.map((entry) => [entry.sourceId, entry]));
@@ -404,7 +332,7 @@ export class LibraryService {
                   type: entry.mediaType,
                   sourceId,
                   title: entry.title,
-                  coverImage: coverUrl(entry),
+                  coverImage: entry.coverImage,
                 },
                 adds: _count.sourceId,
               },
@@ -422,10 +350,7 @@ export class LibraryService {
     const adult = await showsNsfw(this.prisma, userId);
     return this.charts.get(
       `${type}:${week || 'current'}:${adult}`,
-      () =>
-        type === 'game'
-          ? getGameChart(this.prisma, week, adult)
-          : getChart(type, week, adult),
+      () => getGameChart(this.prisma, week, adult),
       chartLifetime,
     );
   }
@@ -485,12 +410,12 @@ export class LibraryService {
   async spotlight(): Promise<Spotlight | null> {
     const { items } = await this.rollSpotlights(Date.now());
     if (items.length === 0) return null;
-    return withImageUrls(items[Math.floor(Math.random() * items.length)]);
+    return withoutAge(items[Math.floor(Math.random() * items.length)]);
   }
 
   async spotlights(): Promise<Spotlight[]> {
     const { items } = await this.rollSpotlights(Date.now());
-    return items.map(withImageUrls);
+    return items.map(withoutAge);
   }
 
   private async rollSpotlights(now: number): Promise<SpotlightList> {
@@ -559,7 +484,6 @@ export class LibraryService {
   ): Promise<Spotlight[]> {
     const entries = await this.prisma.libraryEntry.findMany({
       where: {
-        mediaType: 'anime',
         isPublic: true,
         isAdult: false,
         user: { isPublic: true },
@@ -568,42 +492,33 @@ export class LibraryService {
       orderBy: { updatedAt: 'desc' },
       distinct: ['sourceId'],
       take: SPOTLIGHT_CANDIDATES,
-      select: { sourceId: true, title: true, coverImage: true },
+      select: { sourceId: true },
     });
     const candidates = [
       ...entries.filter((entry) => !retired.includes(entry.sourceId)),
       ...entries.filter((entry) => retired.includes(entry.sourceId)),
     ];
-    const added: Spotlight[] = [];
-    for (const entry of candidates) {
-      if (added.length === count) break;
-      const spotlight = await this.toSpotlight(entry);
-      if (spotlight) added.push(spotlight);
-    }
-    return added;
-  }
-
-  private async toSpotlight(entry: {
-    sourceId: string;
-    title: string;
-    coverImage: string | null;
-  }): Promise<Spotlight | null> {
-    try {
-      const media = await getMedia('anime', entry.sourceId, false);
-      if (media.isAdult) return null;
-      const coverImage = media.coverImage ?? entry.coverImage;
-      const bannerImage = media.bannerImage ?? null;
-      if (!coverImage && !bannerImage) return null;
-      return {
-        type: 'anime',
-        sourceId: entry.sourceId,
-        title: media.title || entry.title,
-        coverImage,
-        bannerImage,
-      };
-    } catch {
-      return null;
-    }
+    const games = await getGames(
+      this.prisma,
+      candidates.map(({ sourceId }) => sourceId),
+    );
+    return candidates
+      .flatMap(({ sourceId }): Spotlight[] => {
+        const game = games.get(sourceId);
+        if (!game || game.isAdult || (!game.coverImage && !game.bannerImage)) {
+          return [];
+        }
+        return [
+          {
+            type: 'game',
+            sourceId,
+            title: game.title,
+            coverImage: game.coverImage,
+            bannerImage: game.bannerImage ?? null,
+          },
+        ];
+      })
+      .slice(0, count);
   }
 
   async search(userId: number, q?: string) {
@@ -612,26 +527,21 @@ export class LibraryService {
       throw new BadRequestException('Search for 2 to 100 characters');
     }
 
-    const results = await searchTitles(
+    const games = await searchGames(
       query,
       await showsNsfw(this.prisma, userId),
     );
-    const all = [...results.anime, ...results.manga, ...results.game];
     const saved = await this.prisma.libraryEntry.findMany({
-      where: { userId, mediaId: { in: all.map(({ id }) => id) } },
+      where: { userId, mediaId: { in: games.map(({ id }) => id) } },
       select: { mediaId: true },
     });
     const savedIds = new Set(saved.map(({ mediaId }) => mediaId));
-    const mark = (list: Media[]) =>
-      list.map((media) => ({
-        ...toResult(media),
-        inLibrary: savedIds.has(media.id),
-      }));
 
     return {
-      anime: mark(results.anime),
-      manga: mark(results.manga),
-      game: mark(results.game),
+      game: games.map((media) => ({
+        ...toResult(media),
+        inLibrary: savedIds.has(media.id),
+      })),
     };
   }
 
@@ -640,9 +550,8 @@ export class LibraryService {
       throw new NotFoundException('Title not found');
     }
 
-    const media = await loadMedia(
+    const media = await loadGame(
       this.prisma,
-      type,
       sourceId,
       await showsNsfw(this.prisma, userId),
     );
@@ -684,73 +593,30 @@ export class LibraryService {
   }
 
   async calendar(userId: number, month: string): Promise<LibraryCalendar> {
-    const now = new Date(Date.now());
-    const scheduled = scheduledMonth(month, now);
+    if (!MONTH_PATTERN.test(month)) {
+      throw new BadRequestException('Expected a month like 2026-11');
+    }
+    const now = Date.now();
     const adult = await showsNsfw(this.prisma, userId);
-    const entries = await this.prisma.libraryEntry.findMany({
-      where: {
-        userId,
-        ...nsfwEntries(adult),
-        OR: [
-          { mediaType: 'anime', status: 'current' },
-          { mediaType: 'game', status: 'planned' },
-        ],
-      },
+    const games = await this.prisma.libraryEntry.findMany({
+      where: { userId, ...nsfwEntries(adult), status: 'planned' },
       orderBy: { id: 'asc' },
-      select: {
-        id: true,
-        mediaType: true,
-        sourceId: true,
-        title: true,
-        coverImage: true,
-        isAdult: true,
-      },
+      select: { id: true, sourceId: true, title: true, coverImage: true },
     });
-    const anime = entries.filter((entry) => entry.mediaType === 'anime');
-    const games = entries.filter((entry) => entry.mediaType === 'game');
-    const animeIds = anime.map((entry) => entry.sourceId);
+    const profiles = await getGames(
+      this.prisma,
+      games.map((entry) => entry.sourceId),
+    );
 
-    const [airing, profiles] = await Promise.all([
-      scheduled && animeIds.length > 0
-        ? this.schedules.get(
-            `${month}:${adult}:${animeIds.join(',')}`,
-            () => getSchedule(month, animeIds, adult),
-            () => LIST_LIFETIME_MS,
-          )
-        : [],
-      games.length > 0
-        ? getGames(
-            this.prisma,
-            games.map((entry) => entry.sourceId),
-          )
-        : new Map<string, Media>(),
-    ]);
-
-    const animeById = new Map(anime.map((entry) => [entry.sourceId, entry]));
     return {
       month,
-      episodes: airing.flatMap(({ id, episode, airsAt }) => {
-        const entry = animeById.get(id);
-        return entry
-          ? [
-              {
-                entryId: entry.id,
-                sourceId: entry.sourceId,
-                title: entry.title,
-                coverImage: coverUrl(entry),
-                episode,
-                airsAt,
-              },
-            ]
-          : [];
-      }),
       games: games.flatMap((entry) => {
         const profile = profiles.get(entry.sourceId);
         if (!profile) return [];
         const release = releaseOf(profile);
         if (
           release.releaseDate &&
-          releaseEnd(release.releaseDate, release.precision) <= now.getTime()
+          releaseEnd(release.releaseDate, release.precision) <= now
         ) {
           return [];
         }
@@ -759,7 +625,7 @@ export class LibraryService {
             entryId: entry.id,
             sourceId: entry.sourceId,
             title: entry.title,
-            coverImage: coverUrl(entry),
+            coverImage: entry.coverImage,
             ...release,
           },
         ];
@@ -781,35 +647,17 @@ export class LibraryService {
 
   async add(
     userId: number,
-    {
-      type,
-      sourceId,
-      status = 'planned',
-      isPublic = true,
-      progress = 0,
-    }: AddLibraryEntryDto,
+    { type, sourceId, status = 'planned', isPublic = true }: AddLibraryEntryDto,
   ): Promise<LibraryEntryView> {
-    const media = await loadMedia(
+    const media = await loadGame(
       this.prisma,
-      type,
       sourceId,
       await showsNsfw(this.prisma, userId),
     );
-    const total = totalOf(media);
-    const steam =
-      type === 'game'
-        ? await this.prisma.steamGame.findFirst({
-            where: { userId, igdbId: media.sourceId },
-            select: { appId: true },
-          })
-        : null;
-    const initialProgress =
-      type === 'game'
-        ? 0
-        : status === 'completed' && total !== null
-          ? total
-          : Math.min(progress, total ?? progress);
-
+    const steam = await this.prisma.steamGame.findFirst({
+      where: { userId, igdbId: media.sourceId },
+      select: { appId: true },
+    });
     try {
       const entry = await this.prisma.libraryEntry.create({
         data: {
@@ -821,8 +669,6 @@ export class LibraryService {
           coverImage: media.coverImage,
           year: media.year,
           status,
-          progress: initialProgress,
-          total,
           isPublic,
           isAdult: media.isAdult ?? false,
           steamAppId: steam?.appId ?? null,
@@ -843,103 +689,32 @@ export class LibraryService {
   async update(
     userId: number,
     id: number,
-    { status, isPublic, progress }: UpdateLibraryEntryDto,
+    { status, isPublic }: UpdateLibraryEntryDto,
   ): Promise<LibraryEntryView> {
     const entry = await this.prisma.libraryEntry.findFirst({
       where: { id, userId },
-      select: {
-        status: true,
-        progress: true,
-        total: true,
-        mediaType: true,
-        isPublic: true,
-      },
+      select: { status: true, isPublic: true },
     });
     if (!entry) throw new NotFoundException('Library entry not found');
 
-    let nextProgress =
-      progress === undefined
-        ? undefined
-        : Math.min(progress, entry.total ?? progress);
-    let nextStatus = status;
-    if (status === 'completed' && entry.total !== null) {
-      nextProgress = entry.total;
-    } else if (
-      status === undefined &&
-      nextProgress !== undefined &&
-      entry.total !== null &&
-      nextProgress >= entry.total
-    ) {
-      nextStatus = 'completed';
-    } else if (
-      status === undefined &&
-      nextProgress !== undefined &&
-      nextProgress > 0 &&
-      entry.status === 'planned'
-    ) {
-      nextStatus = 'current';
-    }
-
-    const statusChanged =
-      nextStatus !== undefined && nextStatus !== entry.status;
+    const statusChanged = status !== undefined && status !== entry.status;
     const updated = await this.prisma.libraryEntry.update({
       where: { id },
       data: {
-        status: nextStatus,
-        progress: nextProgress,
+        status,
         isPublic,
         ...(statusChanged && {
-          activities: { create: { status: nextStatus } },
+          activities: { create: { status } },
         }),
       },
       select: entrySelect,
     });
 
-    if (entry.mediaType !== 'game' && updated.progress !== entry.progress) {
-      await this.logProgress(
-        id,
-        updated.status,
-        entry.progress,
-        updated.progress,
-      );
-    }
     this.discordChannel.entryChanged(
       id,
       isPublic !== undefined && isPublic !== entry.isPublic,
     );
     return this.toView(userId, updated);
-  }
-
-  private async logProgress(
-    entryId: number,
-    status: LibraryStatus,
-    before: number,
-    after: number,
-  ) {
-    const recent = await this.prisma.libraryActivity.findFirst({
-      where: {
-        entryId,
-        progressTo: { not: null },
-        createdAt: { gte: new Date(Date.now() - PROGRESS_MERGE_WINDOW) },
-      },
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      select: { id: true, progressFrom: true },
-    });
-
-    if (recent) {
-      if (after < recent.progressFrom!) {
-        await this.deleteActivities([recent.id]);
-      } else {
-        await this.prisma.libraryActivity.update({
-          where: { id: recent.id },
-          data: { progressTo: after, status, createdAt: new Date() },
-        });
-      }
-    } else if (after > before) {
-      await this.prisma.libraryActivity.create({
-        data: { entryId, status, progressFrom: before + 1, progressTo: after },
-      });
-    }
   }
 
   async remove(userId: number, id: number) {
@@ -992,9 +767,8 @@ export class LibraryService {
       this.prisma,
       entries.map((entry) => ({ userId, appId: entry.steamAppId })),
     );
-    return entries.map(({ steamAppId, isAdult, ...entry }) => ({
+    return entries.map(({ steamAppId, ...entry }) => ({
       ...entry,
-      coverImage: coverUrl({ ...entry, isAdult }),
       steam: steamOf(userId, steamAppId),
     }));
   }

@@ -4,19 +4,11 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { MediaType, Prisma } from '../../prisma/generated/client';
+import { Prisma } from '../../prisma/generated/client';
 import { DAY, HOUR } from '../common/throttle';
 import { PrismaService } from '../prisma.service';
 import { findIgdbGames, listIgdb, searchIgdb, seasonIgdb } from './igdb-api';
-import {
-  ADULT_CONTENT,
-  getMedia,
-  Media,
-  MediaList,
-  searchMedia,
-  Season,
-  SeasonName,
-} from './library-api';
+import { ADULT_CONTENT, Media, MediaList, Season, SeasonName } from './media';
 
 const logger = new Logger('Games');
 const BATCH = 100;
@@ -92,13 +84,11 @@ export async function getGamesOrFail(prisma: PrismaService, ids: string[]) {
   return games;
 }
 
-export async function loadMedia(
+export async function loadGame(
   prisma: PrismaService,
-  type: MediaType,
   sourceId: string,
   adult: boolean,
 ): Promise<Media> {
-  if (type !== 'game') return getMedia(type, sourceId, adult);
   const { games, failed } = await load(prisma, [sourceId]);
   const media = games.get(sourceId);
   if (!media) {
@@ -110,20 +100,13 @@ export async function loadMedia(
   return media;
 }
 
-export async function searchTitles(q: string, adult: boolean) {
-  const [library, games] = await Promise.allSettled([
-    searchMedia(q, adult),
-    searchIgdb(q, SEARCH_SIZE, adult),
-  ]);
-  if (games.status === 'rejected') {
-    logger.warn(`Game search failed: ${(games.reason as Error).message}`);
-    if (library.status === 'rejected') throw library.reason;
+export async function searchGames(q: string, adult: boolean) {
+  try {
+    return await searchIgdb(q, SEARCH_SIZE, adult);
+  } catch (error) {
+    logger.warn(`Game search failed: ${(error as Error).message}`);
+    throw gamesUnavailable();
   }
-  return {
-    anime: library.status === 'fulfilled' ? library.value.anime : [],
-    manga: library.status === 'fulfilled' ? library.value.manga : [],
-    game: games.status === 'fulfilled' ? games.value : [],
-  };
 }
 
 async function savedList(

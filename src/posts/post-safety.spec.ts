@@ -40,10 +40,9 @@ const activity = (title: string) => ({
   id: 3,
   createdAt: new Date(date.getTime() - 60_000),
   commentCount: 0,
-  progressTo: null,
   status: 'current',
   entry: {
-    mediaType: 'anime',
+    mediaType: 'game',
     sourceId: '1',
     title,
     coverImage: null,

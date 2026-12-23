@@ -28,10 +28,9 @@ const activity = {
   id: 3,
   createdAt: date,
   commentCount: 0,
-  progressTo: null,
   status: 'current',
   entry: {
-    mediaType: 'anime',
+    mediaType: 'game',
     sourceId: '1',
     title: 'Title',
     coverImage: null,
@@ -158,7 +157,7 @@ describe('Feed content filters', () => {
 
   it('filters title-page posts', async () => {
     expect(
-      await service.findForMedia(1, 'anime', '1', undefined, 'post'),
+      await service.findForMedia(1, 'game', '1', undefined, 'post'),
     ).toEqual({ items: [], nextCursor: null });
     expect(prisma.post.findMany).not.toHaveBeenCalled();
   });

@@ -3,10 +3,9 @@ import { GameChart } from '../../prisma/generated/client';
 import { isUniqueViolation } from '../common/prisma-errors';
 import { DAY } from '../common/throttle';
 import { PrismaService } from '../prisma.service';
-import { importGameCharts } from './game-import';
 import { asJson, gamesUnavailable } from './games';
 import { listIgdb } from './igdb-api';
-import { Chart, ChartEntry, Media } from './library-api';
+import { Chart, ChartEntry, Media } from './media';
 
 const logger = new Logger('GameCharts');
 const WEEK = 7 * DAY;
@@ -69,12 +68,8 @@ export function rankGames(items: Media[], earlier: ChartEntry[][]) {
 }
 
 async function buildChart(prisma: PrismaService, week: string, adult: boolean) {
-  const key = { week_adult: { week, adult } };
   let items: Media[];
   try {
-    await importGameCharts(prisma);
-    const imported = await prisma.gameChart.findUnique({ where: key });
-    if (imported) return imported;
     items = await listIgdb('trending', adult);
   } catch (error) {
     logger.warn(`Couldn’t build ${week}: ${(error as Error).message}`);
@@ -97,7 +92,9 @@ async function buildChart(prisma: PrismaService, week: string, adult: boolean) {
     });
   } catch (error) {
     if (!isUniqueViolation(error)) throw error;
-    return prisma.gameChart.findUniqueOrThrow({ where: key });
+    return prisma.gameChart.findUniqueOrThrow({
+      where: { week_adult: { week, adult } },
+    });
   }
 }
 

@@ -1,4 +1,4 @@
-import { IsBoolean, IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsOptional } from 'class-validator';
 import { LibraryStatus } from '../../../prisma/generated/client';
 
 export class UpdateLibraryEntryDto {
@@ -9,10 +9,4 @@ export class UpdateLibraryEntryDto {
   @IsOptional()
   @IsBoolean()
   isPublic?: boolean;
-
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  @Max(100000)
-  progress?: number;
 }

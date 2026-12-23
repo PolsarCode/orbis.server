@@ -49,8 +49,7 @@ import {
   viewableProfiles,
 } from './wall-access';
 import { LikesService } from '../likes/likes.service';
-import { loadMedia } from '../library/games';
-import { coverUrl } from '../library/library-api';
+import { loadGame } from '../library/games';
 import {
   HiddenBecause,
   hiddenFor,
@@ -225,10 +224,9 @@ type RawActivity = {
   likeCount: number;
   author: Author;
   status: LibraryStatus;
-  progress: { from: number; to: number } | null;
   steamAppId: string | null;
   media: {
-    type: 'anime' | 'manga' | 'game';
+    type: MediaType;
     sourceId: string;
     title: string;
     coverImage: string | null;
@@ -485,16 +483,12 @@ function toActivity(
     likeCount: activity.likeCount,
     author: entry.user,
     status: activity.status,
-    progress:
-      activity.progressTo === null
-        ? null
-        : { from: activity.progressFrom!, to: activity.progressTo },
     steamAppId: entry.steamAppId,
     media: {
       type: entry.mediaType,
       sourceId: entry.sourceId,
       title: entry.title,
-      coverImage: coverUrl(entry),
+      coverImage: entry.coverImage,
       year: entry.year,
     },
   };
@@ -1863,9 +1857,8 @@ export class PostsService {
     if (!/^\d{1,12}$/.test(mediaSourceId)) {
       throw new NotFoundException('Title not found');
     }
-    const media = await loadMedia(
+    const media = await loadGame(
       this.prisma,
-      mediaType,
       mediaSourceId,
       await showsNsfw(this.prisma, authorId),
     );

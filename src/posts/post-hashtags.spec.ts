@@ -5,7 +5,7 @@ import { LikesService } from '../likes/likes.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 import { publicPosts } from '../tags/public-content';
 import { visibleThreads } from '../forum/forum-helpers';
-import { getMedia } from '../library/library-api';
+import { loadGame } from '../library/games';
 
 jest.mock('../common/rich-text', () => ({
   sanitizeRichText: (html: string) => ({
@@ -17,9 +17,8 @@ jest.mock('./wall-access', () => ({
   ...jest.requireActual('./wall-access'),
   requireWallAccess: jest.fn(),
 }));
-jest.mock('../library/library-api', () => ({
-  ...jest.requireActual('../library/library-api'),
-  getMedia: jest.fn().mockResolvedValue({}),
+jest.mock('../library/games', () => ({
+  loadGame: jest.fn().mockResolvedValue({}),
 }));
 
 const person = { id: 1, username: 'frieren', name: null, avatarUrl: null };
@@ -116,7 +115,7 @@ describe('Hashtags in posts', () => {
 
     await service.create(5, 1, { content: '<p>#Frieren is #frieren</p>' });
     await service.createOnWall('himmel', 1, { content: '<p>#Mimic</p>' });
-    await service.createOnMedia('anime', '52991', 1, {
+    await service.createOnMedia('game', '52991', 1, {
       content: '<p>#Fern</p>',
     });
 
@@ -142,12 +141,12 @@ describe('Hashtags in posts', () => {
 
   it('marks title-page posts on 18+ titles so tag pages can leave them out', async () => {
     const { prisma, service } = setup();
-    (getMedia as jest.Mock).mockResolvedValueOnce({ isAdult: true });
+    (loadGame as jest.Mock).mockResolvedValueOnce({ isAdult: true });
 
-    await service.createOnMedia('anime', '52991', 1, {
+    await service.createOnMedia('game', '52991', 1, {
       content: '<p>#Fern</p>',
     });
-    await service.createOnMedia('anime', '52991', 1, {
+    await service.createOnMedia('game', '52991', 1, {
       content: '<p>#Fern</p>',
     });
 

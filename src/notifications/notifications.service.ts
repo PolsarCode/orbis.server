@@ -23,7 +23,7 @@ const filters: Record<string, NotificationType[]> = {
   ],
   friends: ['friend_request', 'friend_accepted'],
   reports: ['report_status', 'report_assigned', 'report_comment'],
-  catalog: ['episode_aired', 'game_released', 'game_date'],
+  catalog: ['game_released', 'game_date'],
 };
 
 const MODERATION: NotificationType[] = filters.reports;

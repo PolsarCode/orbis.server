@@ -14,7 +14,7 @@ import {
   NotificationsService,
 } from '../notifications/notifications.service';
 import { getGames } from './games';
-import { coverUrl, getSchedule, Media } from './library-api';
+import { Media } from './media';
 
 const NOTICE_MS = 15 * MINUTE;
 const NOTICE_LOCK = 727_012_056;
@@ -28,8 +28,6 @@ const entrySelect = {
   sourceId: true,
   title: true,
   coverImage: true,
-  isAdult: true,
-  progress: true,
   createdAt: true,
 } as const;
 
@@ -39,24 +37,10 @@ type NoticeEntry = Prisma.LibraryEntryGetPayload<{
 
 type Candidate = {
   entry: NoticeEntry;
-  kind: 'episode_aired' | 'game_released' | 'game_date';
+  kind: 'game_released' | 'game_date';
   key: string;
   message: string;
 };
-
-const pad = (value: number) => String(value).padStart(2, '0');
-const monthOf = (date: Date) =>
-  `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}`;
-
-function scheduleMonths(now: Date) {
-  const months = [monthOf(now)];
-  if (now.getUTCDate() <= 2) {
-    months.unshift(
-      monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1))),
-    );
-  }
-  return months;
-}
 
 function releaseOf(media: Media) {
   const date = media.details?.releaseDate;
@@ -112,55 +96,14 @@ export class LibraryNoticesService implements OnModuleInit, OnModuleDestroy {
 
   async check() {
     const now = new Date(Date.now());
-    const [episodes, games] = await Promise.all([
-      this.episodes(now),
-      this.releases(now),
-    ]);
-    await this.send([...episodes, ...games]);
-  }
-
-  private entries(mediaType: 'anime' | 'game') {
-    return this.prisma.libraryEntry.findMany({
-      where: {
-        mediaType,
-        status: mediaType === 'anime' ? 'current' : 'planned',
-        user: notSuspended(),
-      },
-      select: entrySelect,
-    });
-  }
-
-  private async episodes(now: Date): Promise<Candidate[]> {
-    const entries = await this.entries('anime');
-    if (entries.length === 0) return [];
-    const ids = [...new Set(entries.map((entry) => entry.sourceId))];
-    const schedules = await Promise.all(
-      scheduleMonths(now).map((month) => getSchedule(month, ids, true)),
-    );
-    const aired = schedules.flat().filter(({ airsAt }) => {
-      const time = Date.parse(airsAt);
-      return time <= now.getTime() && time > now.getTime() - RECENT_MS;
-    });
-
-    return entries.flatMap((entry) =>
-      aired
-        .filter(
-          ({ id, episode, airsAt }) =>
-            id === entry.sourceId &&
-            episode > entry.progress &&
-            Date.parse(airsAt) > entry.createdAt.getTime(),
-        )
-        .map(({ episode }) => ({
-          entry,
-          kind: 'episode_aired' as const,
-          key: String(episode),
-          message: `Episode ${episode} of ${entry.title} is out`,
-        })),
-    );
+    await this.send(await this.releases(now));
   }
 
   private async releases(now: Date): Promise<Candidate[]> {
-    const entries = await this.entries('game');
+    const entries = await this.prisma.libraryEntry.findMany({
+      where: { status: 'planned', user: notSuspended() },
+      select: entrySelect,
+    });
     if (entries.length === 0) return [];
     const ids = [...new Set(entries.map((entry) => entry.sourceId))];
     const profiles = await getGames(this.prisma, ids);
@@ -252,7 +195,7 @@ export class LibraryNoticesService implements OnModuleInit, OnModuleDestroy {
         type: kind,
         message,
         link: `/library/${entry.mediaType}/${entry.sourceId}`,
-        imageUrl: coverUrl(entry),
+        imageUrl: entry.coverImage,
       }));
     if (notifications.length > 0) {
       await this.notifications.notify(notifications);

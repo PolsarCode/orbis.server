@@ -9,18 +9,13 @@ import {
   getGameList,
   getGames,
   getGameSeason,
-  loadMedia,
-  searchTitles,
+  loadGame,
+  searchGames,
 } from './games';
 import { findIgdbGames, listIgdb, searchIgdb, seasonIgdb } from './igdb-api';
-import { getMedia, Media, searchMedia } from './library-api';
+import { Media } from './media';
 
 jest.mock('./igdb-api');
-jest.mock('./library-api', () => ({
-  ...jest.requireActual('./library-api'),
-  getMedia: jest.fn(),
-  searchMedia: jest.fn(),
-}));
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -84,12 +79,12 @@ describe('Saved games', () => {
 
   it('keeps a released game for 30 days', async () => {
     find.mockResolvedValue([game('1')]);
-    await loadMedia(prisma, 'game', '1', false);
+    await loadGame(prisma, '1', false);
     now += 29 * DAY;
-    await loadMedia(prisma, 'game', '1', false);
+    await loadGame(prisma, '1', false);
     expect(find).toHaveBeenCalledTimes(1);
     now += 2 * DAY;
-    await loadMedia(prisma, 'game', '1', false);
+    await loadGame(prisma, '1', false);
     expect(find).toHaveBeenCalledTimes(2);
   });
 
@@ -97,52 +92,45 @@ describe('Saved games', () => {
     'checks a game releasing on %s again after 6 hours',
     async (date) => {
       find.mockResolvedValue([game('1', date)]);
-      await loadMedia(prisma, 'game', '1', false);
+      await loadGame(prisma, '1', false);
       now += 5 * HOUR;
-      await loadMedia(prisma, 'game', '1', false);
+      await loadGame(prisma, '1', false);
       expect(find).toHaveBeenCalledTimes(1);
       now += 2 * HOUR;
-      await loadMedia(prisma, 'game', '1', false);
+      await loadGame(prisma, '1', false);
       expect(find).toHaveBeenCalledTimes(2);
     },
   );
 
   it('uses the saved game while IGDB is down', async () => {
     find.mockResolvedValueOnce([game('1')]);
-    await loadMedia(prisma, 'game', '1', false);
+    await loadGame(prisma, '1', false);
     now += 40 * DAY;
     find.mockRejectedValue(new Error('Down'));
-    expect((await loadMedia(prisma, 'game', '1', false)).title).toBe('Game 1');
-    await expect(loadMedia(prisma, 'game', '2', false)).rejects.toBeInstanceOf(
+    expect((await loadGame(prisma, '1', false)).title).toBe('Game 1');
+    await expect(loadGame(prisma, '2', false)).rejects.toBeInstanceOf(
       BadGatewayException,
     );
   });
 
   it('reports missing games and never sends a malformed id', async () => {
     find.mockResolvedValue([]);
-    await expect(
-      loadMedia(prisma, 'game', '404', false),
-    ).rejects.toBeInstanceOf(NotFoundException);
+    await expect(loadGame(prisma, '404', false)).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
     find.mockClear();
     await expect(
-      loadMedia(prisma, 'game', '1); fields *', false),
+      loadGame(prisma, '1); fields *', false),
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(find).not.toHaveBeenCalled();
   });
 
   it('hides 18+ games from people who don’t show NSFW', async () => {
     find.mockResolvedValue([game('1', null, { isAdult: true })]);
-    await expect(loadMedia(prisma, 'game', '1', false)).rejects.toBeInstanceOf(
+    await expect(loadGame(prisma, '1', false)).rejects.toBeInstanceOf(
       ForbiddenException,
     );
-    expect((await loadMedia(prisma, 'game', '1', true)).isAdult).toBe(true);
-  });
-
-  it('still asks the library for anime', async () => {
-    jest.mocked(getMedia).mockResolvedValue(game('9'));
-    await loadMedia(prisma, 'anime', '9', true);
-    expect(getMedia).toHaveBeenCalledWith('anime', '9', true);
-    expect(find).not.toHaveBeenCalled();
+    expect((await loadGame(prisma, '1', true)).isAdult).toBe(true);
   });
 
   it('loads many games in batches', async () => {
@@ -183,23 +171,14 @@ describe('Saved games', () => {
     ).rejects.toBeInstanceOf(NotFoundException);
   });
 
-  it('searches with whichever source still works', async () => {
-    const found = { anime: [game('9')], manga: [], game: [game('8')] };
-    jest.mocked(searchMedia).mockResolvedValue(found);
+  it('searches IGDB and explains when it’s down', async () => {
     jest.mocked(searchIgdb).mockResolvedValueOnce([game('1')]);
-    expect(await searchTitles('x', false)).toEqual({
-      ...found,
-      game: [game('1')],
-    });
+    expect(await searchGames('x', true)).toEqual([game('1')]);
+    expect(searchIgdb).toHaveBeenCalledWith('x', 6, true);
 
     jest.mocked(searchIgdb).mockRejectedValueOnce(new Error('Down'));
-    expect((await searchTitles('x', false)).game).toEqual([]);
-
-    jest.mocked(searchMedia).mockRejectedValue(new Error('Down'));
-    jest.mocked(searchIgdb).mockResolvedValueOnce([game('1')]);
-    expect((await searchTitles('x', false)).game).toHaveLength(1);
-
-    jest.mocked(searchIgdb).mockRejectedValueOnce(new Error('Down'));
-    await expect(searchTitles('x', false)).rejects.toThrow('Down');
+    await expect(searchGames('x', false)).rejects.toBeInstanceOf(
+      BadGatewayException,
+    );
   });
 });

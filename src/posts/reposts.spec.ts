@@ -72,10 +72,8 @@ const activity = (id: number, fields: object = {}) => ({
   commentCount: 0,
   likeCount: 0,
   status: 'current',
-  progressFrom: null,
-  progressTo: null,
   entry: {
-    mediaType: 'anime',
+    mediaType: 'game',
     sourceId: '1',
     title: 'Frieren',
     coverImage: null,
@@ -616,7 +614,7 @@ describe('Quoting', () => {
     const body = { content: '<p>Look</p>', quote: { type: 'post', id: 7 } };
 
     await expect(
-      service.createOnMedia('anime', '42', 1, body as CreatePostDto),
+      service.createOnMedia('game', '42', 1, body as CreatePostDto),
     ).rejects.toThrow(new BadRequestException('You can’t quote here'));
     await expect(service.update(1, 9, body as CreatePostDto)).rejects.toThrow(
       new BadRequestException('You can’t quote here'),
@@ -653,10 +651,10 @@ describe('Quote embeds', () => {
     const { prisma, service } = setup();
     routePosts(prisma, {
       listed: [post(9, { isQuote: true, quotePostId: 7 })],
-      quoted: [post(7, { mediaType: 'anime', mediaSourceId: '42' })],
+      quoted: [post(7, { mediaType: 'game', mediaSourceId: '42' })],
     });
     prisma.libraryEntry.findMany.mockResolvedValue([
-      { mediaType: 'anime', sourceId: '42', title: 'Frieren' },
+      { mediaType: 'game', sourceId: '42', title: 'Frieren' },
     ]);
 
     const [item] = await service.findByIds(1, [9]);
@@ -666,7 +664,7 @@ describe('Quote embeds', () => {
       type: 'post',
       post: {
         id: 7,
-        media: { type: 'anime', sourceId: '42', title: 'Frieren' },
+        media: { type: 'game', sourceId: '42', title: 'Frieren' },
       },
     });
     const quotedQuery = prisma.post.findMany.mock.calls

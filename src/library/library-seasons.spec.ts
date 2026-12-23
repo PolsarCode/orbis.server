@@ -1,4 +1,5 @@
 import { BadGatewayException, NotFoundException } from '@nestjs/common';
+import { getGameSeason } from './games';
 import { LibraryService } from './library.service';
 import { LibraryController } from './library.controller';
 import { ALLOW_GUEST } from '../auth/allow-guest';
@@ -6,12 +7,14 @@ import { PrismaService } from '../prisma.service';
 import { DiscordChannelService } from '../discord-channel/discord-channel.service';
 import { MediaType } from '../../prisma/generated/client';
 
+jest.mock('./games', () => ({ getGameSeason: jest.fn() }));
+
 const HOUR = 60 * 60 * 1000;
 
 function media(sourceId: string) {
   return {
-    id: `ANIME_${sourceId}`,
-    type: 'ANIME',
+    id: `GAME_${sourceId}`,
+    type: 'GAME',
     sourceId,
     title: `Title ${sourceId}`,
     coverImage: `${sourceId}.webp`,
@@ -19,12 +22,12 @@ function media(sourceId: string) {
     score: 8.1,
     status: 'NOT_YET_RELEASED',
     genres: ['Fantasy'],
-    details: { episodes: 12 },
+    details: { platforms: ['PC'] },
   };
 }
 
 const winter = {
-  type: 'ANIME',
+  type: 'GAME',
   season: 'winter',
   year: 2027,
   startsAt: '2027-01-01T00:00:00.000Z',
@@ -38,27 +41,26 @@ describe('Seasonal lists', () => {
     user: { findUnique: jest.fn() },
     libraryEntry: { findMany: jest.fn() },
   };
-  let fetchMock: jest.SpyInstance;
+  const fetchMock = jest.mocked(getGameSeason);
   let library: LibraryService;
   let now: number;
 
   function respond(status: number, body: unknown = {}) {
-    fetchMock.mockResolvedValueOnce({
-      status,
-      ok: status >= 200 && status < 300,
-      json: async () => body,
-    } as Response);
+    if (status === 200) fetchMock.mockResolvedValueOnce(body as never);
+    else {
+      fetchMock.mockRejectedValueOnce(
+        status === 404
+          ? new NotFoundException('Season not found')
+          : new BadGatewayException(),
+      );
+    }
   }
-
-  const requested = () => String(fetchMock.mock.calls.at(-1)?.[0]);
 
   beforeEach(() => {
     jest.clearAllMocks();
     now = Date.parse('2026-11-11T12:00:00.000Z');
     jest.spyOn(Date, 'now').mockImplementation(() => now);
-    fetchMock = jest
-      .spyOn(global, 'fetch')
-      .mockRejectedValue(new Error('No response queued'));
+    fetchMock.mockReset().mockRejectedValue(new Error('No response queued'));
     library = new LibraryService(
       prisma as unknown as PrismaService,
       {} as DiscordChannelService,
@@ -69,30 +71,28 @@ describe('Seasonal lists', () => {
 
   afterEach(() => jest.restoreAllMocks());
 
-  it('asks the library for the season, with 18+ titles only for people who show NSFW', async () => {
+  it('loads the season, with 18+ titles only for people who show NSFW', async () => {
     respond(200, winter);
-    await library.season(0, MediaType.anime, '2027-winter');
-    expect(requested()).toMatch(/\/api\/seasons\/anime\/2027-winter$/);
+    await library.season(0, MediaType.game, '2027-winter');
+    expect(fetchMock).toHaveBeenLastCalledWith(prisma, '2027-winter', false);
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
 
     prisma.user.findUnique.mockResolvedValue({ showNsfw: true });
     respond(200, winter);
-    await library.season(6, MediaType.manga, '2026-fall');
-    expect(requested()).toMatch(
-      /\/api\/seasons\/manga\/2026-fall\?adult=true$/,
-    );
+    await library.season(6, MediaType.game, '2026-fall');
+    expect(fetchMock).toHaveBeenLastCalledWith(prisma, '2026-fall', true);
   });
 
   it('returns the season with each title shaped like a list item', async () => {
     respond(200, winter);
     prisma.libraryEntry.findMany.mockResolvedValue([
-      { id: 9, mediaId: 'ANIME_2', status: 'planned', isPublic: true },
+      { id: 9, mediaId: 'GAME_2', status: 'planned', isPublic: true },
     ]);
 
-    const result = await library.season(5, MediaType.anime, '2027-winter');
+    const result = await library.season(5, MediaType.game, '2027-winter');
 
     expect(result).toMatchObject({
-      type: 'anime',
+      type: 'game',
       season: 'winter',
       year: 2027,
       startsAt: winter.startsAt,
@@ -100,7 +100,7 @@ describe('Seasonal lists', () => {
     });
     expect(result).not.toHaveProperty('updatedAt');
     expect(result.items[0]).toMatchObject({
-      type: 'anime',
+      type: 'game',
       sourceId: '1',
       genres: ['Fantasy'],
       releaseStatus: 'NOT_YET_RELEASED',
@@ -113,7 +113,7 @@ describe('Seasonal lists', () => {
     });
   });
 
-  it('refuses a malformed season without asking the library', async () => {
+  it('refuses a malformed season without loading anything', async () => {
     for (const season of [
       'winter',
       '2027-autumn',
@@ -121,54 +121,54 @@ describe('Seasonal lists', () => {
       '2027-Winter',
       '2027-winter?adult=true',
     ]) {
-      await expect(library.season(5, MediaType.anime, season)).rejects.toThrow(
+      await expect(library.season(5, MediaType.game, season)).rejects.toThrow(
         new NotFoundException('Season not found'),
       );
     }
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('reports a season the library doesn’t serve as not found', async () => {
+  it('reports a season that isn’t available as not found', async () => {
     respond(404, { error: 'Not found' });
 
     await expect(
-      library.season(5, MediaType.anime, '2020-winter'),
+      library.season(5, MediaType.game, '2020-winter'),
     ).rejects.toThrow(new NotFoundException('Season not found'));
   });
 
-  it('keeps each season for an hour, apart per type and 18+ setting', async () => {
+  it('keeps each season for an hour, apart per season and 18+ setting', async () => {
     respond(200, winter);
-    await library.season(5, MediaType.anime, '2027-winter');
+    await library.season(5, MediaType.game, '2027-winter');
     now += HOUR / 2;
-    await library.season(5, MediaType.anime, '2027-winter');
+    await library.season(5, MediaType.game, '2027-winter');
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     respond(200, winter);
-    await library.season(5, MediaType.manga, '2027-winter');
+    await library.season(5, MediaType.game, '2026-fall');
     prisma.user.findUnique.mockResolvedValue({ showNsfw: true });
     respond(200, winter);
-    await library.season(5, MediaType.anime, '2027-winter');
+    await library.season(5, MediaType.game, '2027-winter');
     expect(fetchMock).toHaveBeenCalledTimes(3);
 
     prisma.user.findUnique.mockResolvedValue({ showNsfw: false });
     now += HOUR;
     respond(200, winter);
-    await library.season(5, MediaType.anime, '2027-winter');
+    await library.season(5, MediaType.game, '2027-winter');
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 
-  it('keeps showing the last copy while the library is down', async () => {
+  it('keeps showing the last copy while IGDB is down', async () => {
     respond(200, winter);
-    await library.season(5, MediaType.anime, '2027-winter');
+    await library.season(5, MediaType.game, '2027-winter');
     now += 2 * HOUR;
     respond(502);
 
-    const result = await library.season(5, MediaType.anime, '2027-winter');
+    const result = await library.season(5, MediaType.game, '2027-winter');
     expect(result.items).toHaveLength(2);
 
     respond(502);
     await expect(
-      library.season(5, MediaType.manga, '2027-winter'),
+      library.season(5, MediaType.game, '2026-fall'),
     ).rejects.toBeInstanceOf(BadGatewayException);
   });
 

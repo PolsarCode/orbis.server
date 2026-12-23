@@ -6,7 +6,7 @@ import {
   steamApiKey,
 } from '../steam/steam-api';
 import { matchSteamGames } from './igdb-api';
-import { SteamMatch } from './library-api';
+import { SteamMatch } from './media';
 import { showsNsfw } from '../users/nsfw';
 import { LibraryService } from './library.service';
 

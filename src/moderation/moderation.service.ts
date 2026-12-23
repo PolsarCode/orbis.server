@@ -154,7 +154,7 @@ export class ModerationService {
           where: { id: comment.commentableId },
           select: { mediaType: true, week: true },
         });
-        if (chart) link = chartPath(chart.mediaType, chart.week);
+        if (chart) link = chartPath(chart.week);
       }
       return {
         title: 'Comment',

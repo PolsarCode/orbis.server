@@ -12,7 +12,6 @@ enum NotificationType {
   forum_quote
   repost
   quote
-  episode_aired
   game_released
   game_date
 }

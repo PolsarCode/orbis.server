@@ -12,8 +12,6 @@ const IMAGE_TIMEOUT_MS = 30_000;
 export const CHART_TYPES = Object.values(MediaType);
 
 export const CHART_LABELS: Record<MediaType, string> = {
-  anime: 'Anime',
-  manga: 'Manga',
   game: 'Games',
 };
 

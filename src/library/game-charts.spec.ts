@@ -2,12 +2,10 @@ import { BadGatewayException, Logger, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../../prisma/generated/client';
 import { PrismaService } from '../prisma.service';
 import { getGameChart, isoWeek, rankGames } from './game-charts';
-import { importGameCharts } from './game-import';
 import { listIgdb } from './igdb-api';
-import { ChartEntry, Media } from './library-api';
+import { ChartEntry, Media } from './media';
 
 jest.mock('./igdb-api');
-jest.mock('./game-import', () => ({ importGameCharts: jest.fn() }));
 
 const media = (id: string) => ({ id, title: id }) as Media;
 const entry = (id: string, rank: number, weeksOnChart = 1) =>
@@ -23,7 +21,6 @@ describe('Weekly game charts', () => {
   };
   let rows: Row[];
   const trending = jest.mocked(listIgdb);
-  const imported = jest.mocked(importGameCharts);
   const find = (key: { week: string; adult: boolean }) =>
     rows.find((row) => row.week === key.week && row.adult === key.adult);
   const gameChart = {
@@ -66,7 +63,6 @@ describe('Weekly game charts', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     rows = [];
-    imported.mockResolvedValue(undefined);
     trending.mockResolvedValue([media('b'), media('a'), media('c')]);
     jest
       .spyOn(Date, 'now')
@@ -136,19 +132,9 @@ describe('Weekly game charts', () => {
     expect(one.entries).toEqual(two.entries);
   });
 
-  it('uses an imported chart instead of building its own', async () => {
-    imported.mockImplementationOnce(async () => {
-      save('2026-W52', [entry('imported', 1)]);
-    });
-    const chart = await getGameChart(prisma, undefined, false);
-    expect(chart.entries[0].media.id).toBe('imported');
-    expect(trending).not.toHaveBeenCalled();
-  });
-
-  it('saves nothing when the import or IGDB fails, or IGDB is empty', async () => {
-    imported.mockRejectedValueOnce(new Error('Down'));
+  it('saves nothing when IGDB fails or is empty', async () => {
     trending.mockRejectedValueOnce(new Error('Down')).mockResolvedValueOnce([]);
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
       await expect(
         getGameChart(prisma, undefined, false),
       ).rejects.toBeInstanceOf(BadGatewayException);

@@ -191,31 +191,28 @@ describe('Discord messages', () => {
     );
   });
 
-  it('describes library progress with the cover', () => {
+  it('describes a library update with the cover', () => {
     const message = activityMessage(
       {
         id: 30,
         status: 'current',
-        progressFrom: 3,
-        progressTo: 7,
         createdAt,
         author,
         media: {
-          type: 'anime',
-          title: 'Frieren',
-          coverImage: 'https://img.anili.st/frieren.jpg',
+          title: 'Hollow Knight',
+          coverImage: 'https://images.test/cover.jpg',
         },
       },
       community,
     );
 
     expect(message.body.embeds[0]).toMatchObject({
-      description: 'Watched episodes 3–7 of **Frieren**',
-      thumbnail: { url: 'https://img.anili.st/frieren.jpg' },
+      description: 'Started playing **Hollow Knight**',
+      thumbnail: { url: 'https://images.test/cover.jpg' },
       url: 'https://orbis.test/communities/7?activity=30',
     });
     expect(message.threadName).toBe(
-      'Naruto Uzumaki watched episodes 3–7 of Frieren',
+      'Naruto Uzumaki started playing Hollow Knight',
     );
   });
 
@@ -224,17 +221,15 @@ describe('Discord messages', () => {
       {
         id: 31,
         status: 'on_hold',
-        progressFrom: null,
-        progressTo: null,
         createdAt,
         author,
-        media: { type: 'manga', title: 'Berserk', coverImage: null },
+        media: { title: 'Hades', coverImage: null },
       },
       community,
     );
 
     expect(message.body.embeds[0]).toMatchObject({
-      description: 'Put **Berserk** on hold',
+      description: 'Put **Hades** on hold',
     });
   });
 

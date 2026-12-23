@@ -30,16 +30,12 @@ export type LibraryEntryAvgAggregateOutputType = {
   id: number | null
   userId: number | null
   year: number | null
-  progress: number | null
-  total: number | null
 }
 
 export type LibraryEntrySumAggregateOutputType = {
   id: number | null
   userId: number | null
   year: number | null
-  progress: number | null
-  total: number | null
 }
 
 export type LibraryEntryMinAggregateOutputType = {
@@ -52,8 +48,6 @@ export type LibraryEntryMinAggregateOutputType = {
   coverImage: string | null
   year: number | null
   status: $Enums.LibraryStatus | null
-  progress: number | null
-  total: number | null
   isPublic: boolean | null
   isAdult: boolean | null
   steamAppId: string | null
@@ -71,8 +65,6 @@ export type LibraryEntryMaxAggregateOutputType = {
   coverImage: string | null
   year: number | null
   status: $Enums.LibraryStatus | null
-  progress: number | null
-  total: number | null
   isPublic: boolean | null
   isAdult: boolean | null
   steamAppId: string | null
@@ -90,8 +82,6 @@ export type LibraryEntryCountAggregateOutputType = {
   coverImage: number
   year: number
   status: number
-  progress: number
-  total: number
   isPublic: number
   isAdult: number
   steamAppId: number
@@ -105,16 +95,12 @@ export type LibraryEntryAvgAggregateInputType = {
   id?: true
   userId?: true
   year?: true
-  progress?: true
-  total?: true
 }
 
 export type LibraryEntrySumAggregateInputType = {
   id?: true
   userId?: true
   year?: true
-  progress?: true
-  total?: true
 }
 
 export type LibraryEntryMinAggregateInputType = {
@@ -127,8 +113,6 @@ export type LibraryEntryMinAggregateInputType = {
   coverImage?: true
   year?: true
   status?: true
-  progress?: true
-  total?: true
   isPublic?: true
   isAdult?: true
   steamAppId?: true
@@ -146,8 +130,6 @@ export type LibraryEntryMaxAggregateInputType = {
   coverImage?: true
   year?: true
   status?: true
-  progress?: true
-  total?: true
   isPublic?: true
   isAdult?: true
   steamAppId?: true
@@ -165,8 +147,6 @@ export type LibraryEntryCountAggregateInputType = {
   coverImage?: true
   year?: true
   status?: true
-  progress?: true
-  total?: true
   isPublic?: true
   isAdult?: true
   steamAppId?: true
@@ -271,8 +251,6 @@ export type LibraryEntryGroupByOutputType = {
   coverImage: string | null
   year: number | null
   status: $Enums.LibraryStatus
-  progress: number
-  total: number | null
   isPublic: boolean
   isAdult: boolean
   steamAppId: string | null
@@ -313,8 +291,6 @@ export type LibraryEntryWhereInput = {
   coverImage?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
   year?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   status?: Prisma.EnumLibraryStatusFilter<"LibraryEntry"> | $Enums.LibraryStatus
-  progress?: Prisma.IntFilter<"LibraryEntry"> | number
-  total?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   isPublic?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   isAdult?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   steamAppId?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
@@ -335,8 +311,6 @@ export type LibraryEntryOrderByWithRelationInput = {
   coverImage?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isAdult?: Prisma.SortOrder
   steamAppId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -361,8 +335,6 @@ export type LibraryEntryWhereUniqueInput = Prisma.AtLeast<{
   coverImage?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
   year?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   status?: Prisma.EnumLibraryStatusFilter<"LibraryEntry"> | $Enums.LibraryStatus
-  progress?: Prisma.IntFilter<"LibraryEntry"> | number
-  total?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   isPublic?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   isAdult?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   steamAppId?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
@@ -383,8 +355,6 @@ export type LibraryEntryOrderByWithAggregationInput = {
   coverImage?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isAdult?: Prisma.SortOrder
   steamAppId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -410,8 +380,6 @@ export type LibraryEntryScalarWhereWithAggregatesInput = {
   coverImage?: Prisma.StringNullableWithAggregatesFilter<"LibraryEntry"> | string | null
   year?: Prisma.IntNullableWithAggregatesFilter<"LibraryEntry"> | number | null
   status?: Prisma.EnumLibraryStatusWithAggregatesFilter<"LibraryEntry"> | $Enums.LibraryStatus
-  progress?: Prisma.IntWithAggregatesFilter<"LibraryEntry"> | number
-  total?: Prisma.IntNullableWithAggregatesFilter<"LibraryEntry"> | number | null
   isPublic?: Prisma.BoolWithAggregatesFilter<"LibraryEntry"> | boolean
   isAdult?: Prisma.BoolWithAggregatesFilter<"LibraryEntry"> | boolean
   steamAppId?: Prisma.StringNullableWithAggregatesFilter<"LibraryEntry"> | string | null
@@ -427,8 +395,6 @@ export type LibraryEntryCreateInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -449,8 +415,6 @@ export type LibraryEntryUncheckedCreateInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -468,8 +432,6 @@ export type LibraryEntryUpdateInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -490,8 +452,6 @@ export type LibraryEntryUncheckedUpdateInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -511,8 +471,6 @@ export type LibraryEntryCreateManyInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -528,8 +486,6 @@ export type LibraryEntryUpdateManyMutationInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -547,8 +503,6 @@ export type LibraryEntryUncheckedUpdateManyInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,8 +525,6 @@ export type LibraryEntryCountOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isAdult?: Prisma.SortOrder
   steamAppId?: Prisma.SortOrder
@@ -584,8 +536,6 @@ export type LibraryEntryAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   year?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrder
 }
 
 export type LibraryEntryMaxOrderByAggregateInput = {
@@ -598,8 +548,6 @@ export type LibraryEntryMaxOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isAdult?: Prisma.SortOrder
   steamAppId?: Prisma.SortOrder
@@ -617,8 +565,6 @@ export type LibraryEntryMinOrderByAggregateInput = {
   coverImage?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isAdult?: Prisma.SortOrder
   steamAppId?: Prisma.SortOrder
@@ -630,8 +576,6 @@ export type LibraryEntrySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   year?: Prisma.SortOrder
-  progress?: Prisma.SortOrder
-  total?: Prisma.SortOrder
 }
 
 export type LibraryEntryScalarRelationFilter = {
@@ -731,8 +675,6 @@ export type LibraryEntryCreateWithoutActivitiesInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -752,8 +694,6 @@ export type LibraryEntryUncheckedCreateWithoutActivitiesInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -786,8 +726,6 @@ export type LibraryEntryUpdateWithoutActivitiesInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -807,8 +745,6 @@ export type LibraryEntryUncheckedUpdateWithoutActivitiesInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -825,8 +761,6 @@ export type LibraryEntryCreateWithoutNoticesInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -846,8 +780,6 @@ export type LibraryEntryUncheckedCreateWithoutNoticesInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -880,8 +812,6 @@ export type LibraryEntryUpdateWithoutNoticesInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -901,8 +831,6 @@ export type LibraryEntryUncheckedUpdateWithoutNoticesInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -919,8 +847,6 @@ export type LibraryEntryCreateWithoutUserInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -939,8 +865,6 @@ export type LibraryEntryUncheckedCreateWithoutUserInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -989,8 +913,6 @@ export type LibraryEntryScalarWhereInput = {
   coverImage?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
   year?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   status?: Prisma.EnumLibraryStatusFilter<"LibraryEntry"> | $Enums.LibraryStatus
-  progress?: Prisma.IntFilter<"LibraryEntry"> | number
-  total?: Prisma.IntNullableFilter<"LibraryEntry"> | number | null
   isPublic?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   isAdult?: Prisma.BoolFilter<"LibraryEntry"> | boolean
   steamAppId?: Prisma.StringNullableFilter<"LibraryEntry"> | string | null
@@ -1007,8 +929,6 @@ export type LibraryEntryCreateManyUserInput = {
   coverImage?: string | null
   year?: number | null
   status?: $Enums.LibraryStatus
-  progress?: number
-  total?: number | null
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: string | null
@@ -1024,8 +944,6 @@ export type LibraryEntryUpdateWithoutUserInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1044,8 +962,6 @@ export type LibraryEntryUncheckedUpdateWithoutUserInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1064,8 +980,6 @@ export type LibraryEntryUncheckedUpdateManyWithoutUserInput = {
   coverImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progress?: Prisma.IntFieldUpdateOperationsInput | number
-  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAdult?: Prisma.BoolFieldUpdateOperationsInput | boolean
   steamAppId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1123,8 +1037,6 @@ export type LibraryEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   coverImage?: boolean
   year?: boolean
   status?: boolean
-  progress?: boolean
-  total?: boolean
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: boolean
@@ -1146,8 +1058,6 @@ export type LibraryEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   coverImage?: boolean
   year?: boolean
   status?: boolean
-  progress?: boolean
-  total?: boolean
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: boolean
@@ -1166,8 +1076,6 @@ export type LibraryEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   coverImage?: boolean
   year?: boolean
   status?: boolean
-  progress?: boolean
-  total?: boolean
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: boolean
@@ -1186,8 +1094,6 @@ export type LibraryEntrySelectScalar = {
   coverImage?: boolean
   year?: boolean
   status?: boolean
-  progress?: boolean
-  total?: boolean
   isPublic?: boolean
   isAdult?: boolean
   steamAppId?: boolean
@@ -1195,7 +1101,7 @@ export type LibraryEntrySelectScalar = {
   updatedAt?: boolean
 }
 
-export type LibraryEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "mediaId" | "mediaType" | "sourceId" | "title" | "coverImage" | "year" | "status" | "progress" | "total" | "isPublic" | "isAdult" | "steamAppId" | "createdAt" | "updatedAt", ExtArgs["result"]["libraryEntry"]>
+export type LibraryEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "mediaId" | "mediaType" | "sourceId" | "title" | "coverImage" | "year" | "status" | "isPublic" | "isAdult" | "steamAppId" | "createdAt" | "updatedAt", ExtArgs["result"]["libraryEntry"]>
 export type LibraryEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   activities?: boolean | Prisma.LibraryEntry$activitiesArgs<ExtArgs>
@@ -1226,8 +1132,6 @@ export type $LibraryEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     coverImage: string | null
     year: number | null
     status: $Enums.LibraryStatus
-    progress: number
-    total: number | null
     isPublic: boolean
     isAdult: boolean
     steamAppId: string | null
@@ -1668,8 +1572,6 @@ export interface LibraryEntryFieldRefs {
   readonly coverImage: Prisma.FieldRef<"LibraryEntry", 'String'>
   readonly year: Prisma.FieldRef<"LibraryEntry", 'Int'>
   readonly status: Prisma.FieldRef<"LibraryEntry", 'LibraryStatus'>
-  readonly progress: Prisma.FieldRef<"LibraryEntry", 'Int'>
-  readonly total: Prisma.FieldRef<"LibraryEntry", 'Int'>
   readonly isPublic: Prisma.FieldRef<"LibraryEntry", 'Boolean'>
   readonly isAdult: Prisma.FieldRef<"LibraryEntry", 'Boolean'>
   readonly steamAppId: Prisma.FieldRef<"LibraryEntry", 'String'>

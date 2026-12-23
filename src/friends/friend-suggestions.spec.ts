@@ -59,18 +59,16 @@ function prismaFor(slots: object = fullSlots) {
     libraryEntry: {
       findMany: jest.fn(({ where }) =>
         typeof where.userId === 'number'
-          ? [{ mediaId: 'anime:1' }, { mediaId: 'anime:2' }]
+          ? [{ mediaId: 'GAME_1' }, { mediaId: 'GAME_2' }]
           : [
               {
                 userId: 10,
                 title: 'Sousou no Frieren',
-                mediaType: 'anime',
                 status: 'completed',
               },
               {
                 userId: 10,
                 title: 'Steins;Gate',
-                mediaType: 'anime',
                 status: 'current',
               },
             ],
@@ -121,12 +119,12 @@ describe('Friend suggestions', () => {
   });
 
   it('describes a shared title by what they’re doing with it', () => {
-    expect(
-      titleReason({ title: 'Berserk', mediaType: 'manga', status: 'current' }),
-    ).toBe('Also reading Berserk');
-    expect(
-      titleReason({ title: 'Hades', mediaType: 'game', status: 'completed' }),
-    ).toBe('Also finished Hades');
+    expect(titleReason({ title: 'Celeste', status: 'current' })).toBe(
+      'Also playing Celeste',
+    );
+    expect(titleReason({ title: 'Hades', status: 'completed' })).toBe(
+      'Also finished Hades',
+    );
   });
 
   it('suggests people with a reason each, best match first', async () => {
@@ -138,7 +136,7 @@ describe('Friend suggestions', () => {
       { userId: 6, reason: '2 mutual friends' },
       { userId: 7, reason: '1 mutual friend' },
       { userId: 8, reason: 'In Seasonal Anime Club' },
-      { userId: 10, reason: 'Also watching Steins;Gate' },
+      { userId: 10, reason: 'Also playing Steins;Gate' },
     ]);
     expect(suggestions[0].mutualFriends.map(({ userId }) => userId)).toEqual([
       2, 3,

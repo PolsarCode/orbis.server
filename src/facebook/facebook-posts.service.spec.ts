@@ -120,8 +120,16 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       ),
     },
     chartDiscussion: {
-      findMany: jest.fn(async ({ where }: { where: { week: string } }) =>
-        discussions.filter(({ week }) => week === where.week),
+      findUnique: jest.fn(
+        async ({
+          where: { mediaType_week: key },
+        }: {
+          where: { mediaType_week: { mediaType: string; week: string } };
+        }) =>
+          discussions.find(
+            ({ mediaType, week }) =>
+              mediaType === key.mediaType && week === key.week,
+          ) ?? null,
       ),
     },
     facebookPost: {
@@ -321,14 +329,12 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
     settings.clear();
     photoCount = 0;
     discussions = [];
-    weeks = { anime: '2026-W46', manga: '2026-W46', game: '2026-W46' };
+    weeks = { game: '2026-W46' };
     entries = {
-      anime: [{ rank: 1, media: media('anime', '1') }],
-      manga: [{ rank: 1, media: media('manga', '11') }],
-      game: [{ rank: 1, media: media('game', '21') }],
+      game: [{ rank: 1, media: media('game', '11') }],
     };
-    seasonSizes = { anime: 5, manga: 5, game: 5 };
-    addedSizes = { anime: 3, manga: 3, game: 3 };
+    seasonSizes = { game: 5 };
+    addedSizes = { game: 3 };
     tagCount = 3;
     tipAnswer = () =>
       json(200, {
@@ -415,7 +421,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
     'on %s posts only the %s post, once, from 04:00 UTC',
     async (day, kind) => {
       turnOn(...WEEKLY);
-      discussions = [{ mediaType: 'anime', week: '2026-W46', commentCount: 3 }];
+      discussions = [{ mediaType: 'game', week: '2026-W46', commentCount: 3 }];
 
       at(`${day}T03:59:59.999Z`);
       await service.run();
@@ -508,25 +514,19 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       ).toBe(false);
     });
 
-    it('waits for all three charts', async () => {
+    it('waits for this week’s chart', async () => {
       const chart = library.chart.getMockImplementation()!;
-      library.chart.mockImplementation(async (user: number, type: string) => {
-        if (type === 'manga') throw new Error('Library unavailable');
-        return chart(user, type);
+      library.chart.mockImplementation(async () => {
+        throw new Error('IGDB unavailable');
       });
 
       await service.run();
 
       expect(fetchMock).not.toHaveBeenCalled();
 
-      library.chart.mockImplementation(chart);
-      weeks.game = '2026-W45';
-      await service.run();
-
-      expect(fetchMock).not.toHaveBeenCalled();
       expect(posts.size).toBe(0);
 
-      weeks.game = '2026-W46';
+      library.chart.mockImplementation(chart);
       await service.run();
 
       expect(coverCalls()).toHaveLength(1);
@@ -586,20 +586,20 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
     });
 
     it('picks the highest-ranked title with a synopsis and an image that wasn’t in the spotlight for 26 weeks', async () => {
-      entries.manga = [
-        { rank: 4, media: media('manga', '104', { synopsis: 'Fourth.' }) },
-        { rank: 1, media: media('manga', '101', { synopsis: '  ' }) },
+      entries.game = [
+        { rank: 4, media: media('game', '104', { synopsis: 'Fourth.' }) },
+        { rank: 1, media: media('game', '101', { synopsis: '  ' }) },
         {
           rank: 2,
-          media: media('manga', '102', { coverImage: null, bannerImage: null }),
+          media: media('game', '102', { coverImage: null, bannerImage: null }),
         },
-        { rank: 3, media: media('manga', '103') },
-        { rank: 5, media: media('manga', '105') },
+        { rank: 3, media: media('game', '103') },
+        { rank: 5, media: media('game', '105') },
       ];
       addPost({
         kind: 'spotlight',
         period: '2026-W36',
-        subject: 'manga:103',
+        subject: 'game:103',
         createdAt: new Date(
           Date.parse('2026-11-10T05:00:00.000Z') - 10 * WEEK_MS,
         ),
@@ -607,7 +607,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       addPost({
         kind: 'spotlight',
         period: '2026-W19',
-        subject: 'manga:104',
+        subject: 'game:104',
         createdAt: new Date(
           Date.parse('2026-11-10T05:00:00.000Z') - 27 * WEEK_MS,
         ),
@@ -615,29 +615,27 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
 
       await service.run();
 
-      expect(library.chart).toHaveBeenCalledWith(0, 'manga');
-      expect(imageUrls()).toEqual([
-        `${WEB}/facebook/spotlight/manga/104/image`,
-      ]);
+      expect(library.chart).toHaveBeenCalledWith(0, 'game');
+      expect(imageUrls()).toEqual([`${WEB}/facebook/spotlight/game/104/image`]);
       expect(messages()).toEqual([
-        'Manga spotlight: Title 104\n\nFourth.\n\n' +
-          'See it on Orbis: https://orbis.test/library/manga/104',
+        'Games spotlight: Title 104\n\nFourth.\n\n' +
+          'See it on Orbis: https://orbis.test/library/game/104',
       ]);
       expect((photoForm().get('source') as File).name).toBe(
         'orbis-spotlight-2026-W46.png',
       );
       expect(posts.get('spotlight|2026-W46')).toMatchObject({
-        subject: 'manga:104',
+        subject: 'game:104',
         label: 'Title 104',
         postId: '321_901',
       });
     });
 
     it('trims a long synopsis at a word', async () => {
-      entries.manga = [
+      entries.game = [
         {
           rank: 1,
-          media: media('manga', '101', {
+          media: media('game', '101', {
             synopsis: `${'word '.repeat(30)}\n\n${'word '.repeat(30)}`,
           }),
         },
@@ -646,23 +644,8 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       await service.run();
 
       expect(messages()[0]).toBe(
-        `Manga spotlight: Title 101\n\n${Array(44).fill('word').join(' ')}…\n\n` +
-          'See it on Orbis: https://orbis.test/library/manga/101',
-      );
-    });
-
-    it.each([
-      ['2026-W45', 'anime'],
-      ['2026-W46', 'manga'],
-      ['2026-W47', 'game'],
-    ])('in %s spotlights %s', async (week, type) => {
-      weeks.anime = week;
-
-      await service.run();
-
-      expect(library.chart).toHaveBeenLastCalledWith(0, type);
-      expect(posts.get(`spotlight|${week}`)?.subject).toMatch(
-        new RegExp(`^${type}:`),
+        `Games spotlight: Title 101\n\n${Array(44).fill('word').join(' ')}…\n\n` +
+          'See it on Orbis: https://orbis.test/library/game/101',
       );
     });
 
@@ -670,7 +653,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       addPost({
         kind: 'spotlight',
         period: '2026-W40',
-        subject: 'manga:11',
+        subject: 'game:11',
         createdAt: new Date('2026-10-01T05:00:00.000Z'),
       });
 
@@ -687,53 +670,35 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       at('2026-11-11T04:00:00.000Z');
     });
 
-    it('posts the chart with the most comments this week, choosing anime, then manga on a tie', async () => {
+    it('posts this week’s games chart with its comment count', async () => {
       discussions = [
-        { mediaType: 'anime', week: '2026-W46', commentCount: 2 },
-        { mediaType: 'manga', week: '2026-W46', commentCount: 5 },
         { mediaType: 'game', week: '2026-W46', commentCount: 5 },
-        { mediaType: 'anime', week: '2026-W45', commentCount: 50 },
+        { mediaType: 'game', week: '2026-W45', commentCount: 50 },
       ];
 
       await service.run();
 
       expect(imageUrls()).toEqual([
-        `${WEB}/facebook/debate/manga/image?week=2026-W46`,
+        `${WEB}/facebook/debate/game/image?week=2026-W46`,
       ]);
       expect(messages()).toEqual([
-        '5 comments on this week’s manga chart so far. Does #1 deserve it?\n\n' +
-          'Join the debate: https://orbis.test/c/775',
+        '5 comments on this week’s games chart so far. Does #1 deserve it?\n\n' +
+          'Join the debate: https://orbis.test/c/y6h',
       ]);
       expect(posts.get('debate|2026-W46')).toMatchObject({
-        label: 'Manga chart · 5 comments',
+        label: 'Games chart · 5 comments',
         postId: '321_901',
       });
     });
 
-    it('prefers anime when it ties for the most comments', async () => {
-      discussions = [
-        { mediaType: 'anime', week: '2026-W46', commentCount: 4 },
-        { mediaType: 'game', week: '2026-W46', commentCount: 4 },
-      ];
-
-      await service.run();
-
-      expect(imageUrls()).toEqual([
-        `${WEB}/facebook/debate/anime/image?week=2026-W46`,
-      ]);
-    });
-
     it('waits for 3 comments', async () => {
-      discussions = [
-        { mediaType: 'anime', week: '2026-W46', commentCount: 2 },
-        { mediaType: 'manga', week: '2026-W46', commentCount: 2 },
-      ];
+      discussions = [{ mediaType: 'game', week: '2026-W46', commentCount: 2 }];
 
       await service.run();
 
       expect(photoCalls()).toHaveLength(0);
 
-      discussions[1].commentCount = 3;
+      discussions[0].commentCount = 3;
       await service.run();
 
       expect(photoCalls()).toHaveLength(1);
@@ -801,43 +766,26 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       at('2026-11-12T09:00:00.000Z');
     });
 
-    it('starts with this week’s type and moves on to the next one with 3 titles', async () => {
-      addedSizes.manga = 2;
+    it('lists the 3 most added games', async () => {
       addedSizes.game = 5;
 
       await service.run();
 
       const until = new Date('2026-11-12T00:00:00.000Z');
-      expect(library.mostAdded.mock.calls).toEqual([
-        ['manga', until],
-        ['game', until],
-      ]);
+      expect(library.mostAdded.mock.calls).toEqual([['game', until]]);
       expect(imageUrls()).toEqual([
         `${WEB}/facebook/most-added/game/image?until=2026-11-12`,
       ]);
       expect(messages()).toEqual([
         'The most added games on Orbis this week:\n' +
           '1. game hit 1\n2. game hit 2\n3. game hit 3\n\n' +
-          'Keep track of yours: https://orbis.test/library?tab=discover&type=game',
+          'Keep track of yours: https://orbis.test/library?tab=discover',
       ]);
       expect(posts.get('most-added|2026-W46')?.label).toBe('Most added games');
     });
 
-    it('wraps around to anime', async () => {
-      addedSizes = { anime: 3, manga: 0, game: 1 };
-
-      await service.run();
-
-      expect(messages()[0]).toMatch(
-        /Keep track of yours: https:\/\/orbis\.test\/library\?tab=discover$/,
-      );
-      expect(imageUrls()).toEqual([
-        `${WEB}/facebook/most-added/anime/image?until=2026-11-12`,
-      ]);
-    });
-
-    it('skips the week when no type has 3 titles', async () => {
-      addedSizes = { anime: 2, manga: 2, game: 2 };
+    it('skips the week with fewer than 3 games', async () => {
+      addedSizes = { game: 2 };
 
       await service.run();
 
@@ -1012,28 +960,22 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
 
   describe('seasons', () => {
     it.each([
-      ['2026-10-01T04:00:00.000Z', ['anime']],
-      ['2026-10-02T12:00:00.000Z', ['manga']],
+      ['2026-10-03T04:00:00.000Z', ['game']],
       ['2026-10-03T23:59:00.000Z', ['game']],
-      ['2027-01-01T04:00:00.000Z', ['anime']],
-      ['2027-04-02T04:00:00.000Z', ['manga']],
-      ['2027-07-03T04:00:00.000Z', ['game']],
-      ['2026-10-01T03:59:00.000Z', []],
+      ['2027-01-03T04:00:00.000Z', ['game']],
+      ['2026-10-03T03:59:00.000Z', []],
+      ['2026-10-01T04:00:00.000Z', []],
       ['2026-10-04T04:00:00.000Z', []],
-      ['2026-09-30T04:00:00.000Z', []],
     ])('on %s the new season is due for %p', (iso, types) => {
       expect(seasonTypesDue('season', new Date(iso))).toEqual(types);
     });
 
     it.each([
-      ['2026-12-18T04:00:00.000Z', ['anime']],
       ['2026-12-19T04:00:00.000Z', ['game']],
-      ['2026-12-20T04:00:00.000Z', ['manga']],
-      ['2027-03-18T04:00:00.000Z', ['anime']],
-      ['2027-09-17T04:00:00.000Z', ['anime']],
-      ['2026-12-18T03:00:00.000Z', []],
-      ['2026-12-17T04:00:00.000Z', []],
-      ['2026-12-21T04:00:00.000Z', []],
+      ['2027-03-19T04:00:00.000Z', ['game']],
+      ['2026-12-19T03:00:00.000Z', []],
+      ['2026-12-18T04:00:00.000Z', []],
+      ['2026-12-20T04:00:00.000Z', []],
     ])('on %s the coming season is due for %p', (iso, types) => {
       expect(seasonTypesDue('coming', new Date(iso))).toEqual(types);
     });
@@ -1047,7 +989,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       expect(seasonFor(kind, new Date(iso))).toMatchObject({ id, title });
     });
 
-    it('posts each type on its own day of the new season', async () => {
+    it('posts games on the third day of the new season', async () => {
       turnOn('season');
 
       for (const day of ['01', '02', '03', '04']) {
@@ -1055,42 +997,30 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
         await service.run();
       }
 
-      expect(library.season.mock.calls).toEqual([
-        [0, 'anime', '2026-fall'],
-        [0, 'manga', '2026-fall'],
-        [0, 'game', '2026-fall'],
-      ]);
+      expect(library.season.mock.calls).toEqual([[0, 'game', '2026-fall']]);
       expect(imageUrls()).toEqual([
-        `${WEB}/facebook/season/anime/image?season=2026-fall`,
-        `${WEB}/facebook/season/manga/image?season=2026-fall`,
         `${WEB}/facebook/season/game/image?season=2026-fall`,
       ]);
       expect(messages()).toEqual([
-        'Fall 2026 anime is here! The most popular new shows this season.\n\n' +
-          'Find them on Orbis: https://orbis.test/library?tab=discover',
-        'Fall 2026 manga is here! The most popular new manga this season.\n\n' +
-          'Find them on Orbis: https://orbis.test/library?tab=discover&type=manga',
         'Fall 2026 games are here! The most popular games out this season.\n\n' +
-          'Find them on Orbis: https://orbis.test/library?tab=discover&type=game',
+          'Find them on Orbis: https://orbis.test/library?tab=discover',
       ]);
       expect(rows().map(({ period, label }) => [period, label])).toEqual([
-        ['2026-fall:anime', 'Fall 2026 anime'],
-        ['2026-fall:manga', 'Fall 2026 manga'],
         ['2026-fall:game', 'Fall 2026 games'],
       ]);
       expect((photoForm().get('source') as File).name).toBe(
-        'orbis-season-2026-fall-anime.png',
+        'orbis-season-2026-fall-game.png',
       );
     });
 
     it('skips a new season with fewer than 4 titles', async () => {
       turnOn('season');
-      seasonSizes.anime = 3;
-      at('2027-01-01T04:00:00.000Z');
+      seasonSizes.game = 3;
+      at('2027-01-03T04:00:00.000Z');
 
       await service.run();
 
-      expect(library.season).toHaveBeenCalledWith(0, 'anime', '2027-winter');
+      expect(library.season).toHaveBeenCalledWith(0, 'game', '2027-winter');
       expect(photoCalls()).toHaveLength(0);
     });
 
@@ -1102,31 +1032,23 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
         await service.run();
       }
 
-      expect(periods()).toEqual([
-        'coming|2027-winter:anime',
-        'coming|2027-winter:game',
-        'coming|2027-winter:manga',
-      ]);
+      expect(periods()).toEqual(['coming|2027-winter:game']);
       expect(imageUrls()[0]).toBe(
-        `${WEB}/facebook/season/anime/image?season=2027-winter`,
+        `${WEB}/facebook/season/game/image?season=2027-winter`,
       );
       expect(messages()).toEqual([
-        'Coming in Winter 2027: the anime everyone’s waiting for.\n\n' +
-          'Get ready on Orbis: https://orbis.test/library?tab=discover',
         'Coming in Winter 2027: the games everyone’s waiting for.\n\n' +
-          'Get ready on Orbis: https://orbis.test/library?tab=discover&type=game',
-        'Coming in Winter 2027: the manga everyone’s waiting for.\n\n' +
-          'Get ready on Orbis: https://orbis.test/library?tab=discover&type=manga',
+          'Get ready on Orbis: https://orbis.test/library?tab=discover',
       ]);
-      expect(posts.get('coming|2027-winter:anime')?.label).toBe(
-        'Winter 2027 anime',
+      expect(posts.get('coming|2027-winter:game')?.label).toBe(
+        'Winter 2027 games',
       );
     });
 
     it('skips a coming season with fewer than 3 titles', async () => {
       turnOn('coming');
-      seasonSizes.anime = 2;
-      at('2026-12-18T04:00:00.000Z');
+      seasonSizes.game = 2;
+      at('2026-12-19T04:00:00.000Z');
 
       await service.run();
 
@@ -1152,7 +1074,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
         postIds: ['321_901'],
       });
       expect(posts.get('spotlight|2026-W46')).toMatchObject({
-        subject: 'manga:11',
+        subject: 'game:11',
         postId: '321_901',
       });
 
@@ -1163,14 +1085,14 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
     });
 
     it('posts something new when this week’s post already went out', async () => {
-      entries.manga = [
-        { rank: 1, media: media('manga', '11') },
-        { rank: 2, media: media('manga', '12') },
+      entries.game = [
+        { rank: 1, media: media('game', '11') },
+        { rank: 2, media: media('game', '12') },
       ];
       addPost({
         kind: 'spotlight',
         period: '2026-W46',
-        subject: 'manga:11',
+        subject: 'game:11',
         createdAt: new Date('2026-11-10T04:00:00.000Z'),
       });
       at('2026-11-10T10:00:00.000Z');
@@ -1178,7 +1100,7 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       await service.sendNow('spotlight');
 
       expect(posts.get('spotlight|2026-W46')).toMatchObject({
-        subject: 'manga:12',
+        subject: 'game:12',
         label: 'Title 12',
         postId: '321_901',
         createdAt: new Date('2026-11-10T10:00:00.000Z'),
@@ -1196,34 +1118,26 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       expect(posts.get('cover|2026-W46')?.postId).toBe('photo-1');
     });
 
-    it('posts every type with enough titles this season', async () => {
-      seasonSizes.manga = 3;
+    it('posts this season’s games', async () => {
       at('2026-11-11T10:00:00.000Z');
 
       await expect(service.sendNow('season')).resolves.toEqual({
-        postIds: ['321_901', '321_902'],
+        postIds: ['321_901'],
       });
-      expect(periods()).toEqual([
-        'season|2026-fall:anime',
-        'season|2026-fall:game',
-      ]);
+      expect(periods()).toEqual(['season|2026-fall:game']);
     });
 
     it('posts next season for what’s coming', async () => {
       at('2026-11-11T10:00:00.000Z');
 
       await expect(service.sendNow('coming')).resolves.toEqual({
-        postIds: ['321_901', '321_902', '321_903'],
+        postIds: ['321_901'],
       });
-      expect(periods()).toEqual([
-        'coming|2027-winter:anime',
-        'coming|2027-winter:manga',
-        'coming|2027-winter:game',
-      ]);
+      expect(periods()).toEqual(['coming|2027-winter:game']);
     });
 
     it.each([
-      ['debate', 'This week’s charts don’t have 3 comments yet'],
+      ['debate', 'This week’s chart doesn’t have 3 comments yet'],
       ['hashtags', 'Fewer than 3 hashtags were used this week'],
     ] as const)(
       'explains when there’s no %s to post',
@@ -1238,8 +1152,8 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
       },
     );
 
-    it('says when no season type has enough titles', async () => {
-      seasonSizes = { anime: 3, manga: 1, game: 0 };
+    it('says when the season doesn’t have enough titles', async () => {
+      seasonSizes = { game: 3 };
       at('2026-11-11T10:00:00.000Z');
 
       await expect(service.sendNow('season')).rejects.toThrow(
@@ -1260,20 +1174,6 @@ describe('Posting weekly and seasonal posts to Facebook', () => {
         new BadGatewayException('Facebook said: (#200) Permissions error'),
       );
       expect(posts.size).toBe(0);
-    });
-
-    it('says which types went out before something failed', async () => {
-      failing(
-        (url) => url === `${GRAPH}/photos` && photoCount >= 1,
-        () => refused,
-      );
-      at('2026-11-11T10:00:00.000Z');
-
-      await expect(service.sendNow('season')).rejects.toThrow(
-        new BadGatewayException(
-          'Posted Anime, then Facebook said: (#200) Permissions error',
-        ),
-      );
     });
 
     it('keeps an unclear post so the scheduled one doesn’t go out too', async () => {

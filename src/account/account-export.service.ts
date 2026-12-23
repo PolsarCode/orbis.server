@@ -147,8 +147,6 @@ export class AccountExportService {
           title: true,
           year: true,
           status: true,
-          progress: true,
-          total: true,
           isPublic: true,
           createdAt: true,
           updatedAt: true,
@@ -156,8 +154,6 @@ export class AccountExportService {
             orderBy: { createdAt: 'asc' },
             select: {
               status: true,
-              progressFrom: true,
-              progressTo: true,
               createdAt: true,
             },
           },

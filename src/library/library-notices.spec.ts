@@ -12,19 +12,16 @@ const NOW = Date.parse('2026-11-14T12:00:00.000Z');
 
 function entry(
   id: number,
-  mediaType: 'anime' | 'game',
   sourceId: string,
-  extra: Partial<{ progress: number; createdAt: Date; userId: number }> = {},
+  extra: Partial<{ createdAt: Date; userId: number }> = {},
 ) {
   return {
     id,
     userId: 4,
-    mediaType,
+    mediaType: 'game',
     sourceId,
     title: `Title ${sourceId}`,
     coverImage: `${sourceId}.webp`,
-    isAdult: false,
-    progress: 0,
     createdAt: new Date('2026-10-01T00:00:00.000Z'),
     ...extra,
   };
@@ -48,18 +45,14 @@ function game(
 }
 
 describe('Catalog release notifications', () => {
-  let anime: ReturnType<typeof entry>[];
   let games: ReturnType<typeof entry>[];
   let notices: { entryId: number; kind: string; key: string }[];
   let lastSeen: { entryId: number; key: string }[];
-  let responses: Map<string, unknown>;
   let profiles: Map<string, unknown>;
   const notify = jest.fn();
   const prisma = {
     libraryEntry: {
-      findMany: jest.fn(({ where }) =>
-        Promise.resolve(where.mediaType === 'anime' ? anime : games),
-      ),
+      findMany: jest.fn(() => Promise.resolve(games)),
     },
     libraryNotice: {
       findMany: jest.fn(() => Promise.resolve(lastSeen)),
@@ -91,23 +84,12 @@ describe('Catalog release notifications', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    anime = [];
     games = [];
     notices = [];
     lastSeen = [];
-    responses = new Map();
     profiles = new Map();
     (getGames as jest.Mock).mockImplementation(async () => profiles);
     jest.spyOn(Date, 'now').mockImplementation(() => NOW);
-    jest.spyOn(global, 'fetch').mockImplementation(async (url) => {
-      const path = new URL(String(url)).pathname;
-      const body = responses.get(path);
-      return {
-        status: body === undefined ? 404 : 200,
-        ok: body !== undefined,
-        json: async () => body,
-      } as Response;
-    });
     service = new LibraryNoticesService(
       prisma as unknown as PrismaService,
       { notify } as unknown as NotificationsService,
@@ -116,53 +98,8 @@ describe('Catalog release notifications', () => {
 
   afterEach(() => jest.restoreAllMocks());
 
-  it('tells watchers about a new episode once, with the cover and title link', async () => {
-    anime = [entry(1, 'anime', '21', { progress: 5 })];
-    responses.set('/api/schedule', {
-      episodes: [
-        { id: '21', episode: 5, airsAt: '2026-11-13T00:00:00.000Z' },
-        { id: '21', episode: 6, airsAt: '2026-11-14T10:00:00.000Z' },
-        { id: '21', episode: 7, airsAt: '2026-11-21T10:00:00.000Z' },
-      ],
-    });
-
-    await service.check();
-    await service.check();
-
-    expect(notify).toHaveBeenCalledTimes(1);
-    expect(notify.mock.calls[0][0]).toEqual([
-      {
-        userId: 4,
-        actorId: null,
-        type: 'episode_aired',
-        message: 'Episode 6 of Title 21 is out',
-        link: '/library/anime/21',
-        imageUrl: expect.stringMatching(/\/api\/anime\/21\/cover$/),
-      },
-    ]);
-  });
-
-  it('skips episodes older than two days or from before the title was added', async () => {
-    anime = [
-      entry(1, 'anime', '21'),
-      entry(2, 'anime', '22', {
-        createdAt: new Date('2026-11-14T11:00:00.000Z'),
-      }),
-    ];
-    responses.set('/api/schedule', {
-      episodes: [
-        { id: '21', episode: 1, airsAt: '2026-11-11T00:00:00.000Z' },
-        { id: '22', episode: 1, airsAt: '2026-11-14T10:00:00.000Z' },
-      ],
-    });
-
-    await service.check();
-
-    expect(sent()).toEqual([]);
-  });
-
   it('remembers a game’s first known date without telling anyone', async () => {
-    games = [entry(1, 'game', '10')];
+    games = [entry(1, '10')];
     profiles.set('10', game('10', '2027-03-04T00:00:00.000Z', 'day'));
 
     await service.check();
@@ -180,7 +117,7 @@ describe('Catalog release notifications', () => {
   });
 
   it('announces when a planned game gets an exact date', async () => {
-    games = [entry(1, 'game', '10')];
+    games = [entry(1, '10')];
     lastSeen = [{ entryId: 1, key: 'quarter:2027-01-01T00:00:00.000Z' }];
     profiles.set('10', game('10', '2027-03-04T00:00:00.000Z', 'day'));
 
@@ -193,8 +130,8 @@ describe('Catalog release notifications', () => {
 
   it('tells planners when a game comes out', async () => {
     games = [
-      entry(1, 'game', '10'),
-      entry(2, 'game', '11', {
+      entry(1, '10'),
+      entry(2, '11', {
         createdAt: new Date('2026-11-14T08:00:00.000Z'),
       }),
     ];
@@ -210,8 +147,8 @@ describe('Catalog release notifications', () => {
     expect(sent()).toEqual([['game_released', 'Title 10 is out now']]);
   });
 
-  it('skips games the library can’t load', async () => {
-    games = [entry(1, 'game', '404')];
+  it('skips games IGDB can’t load', async () => {
+    games = [entry(1, '404')];
 
     await service.check();
 

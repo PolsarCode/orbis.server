@@ -44,26 +44,8 @@ const WEEKDAYS: Record<WeeklyKind, number> = {
   community: 6,
 };
 
-const DAYS_AFTER_START: Record<MediaType, number> = {
-  anime: 0,
-  manga: 1,
-  game: 2,
-};
-
-const DAYS_BEFORE_START: Record<MediaType, number> = {
-  anime: 14,
-  game: 13,
-  manga: 12,
-};
-
-const SEASON_LINES: Record<MediaType, (season: string) => string> = {
-  anime: (season) =>
-    `${season} anime is here! The most popular new shows this season.`,
-  manga: (season) =>
-    `${season} manga is here! The most popular new manga this season.`,
-  game: (season) =>
-    `${season} games are here! The most popular games out this season.`,
-};
+const DAYS_AFTER_START = 2;
+const DAYS_BEFORE_START = 13;
 
 export function isFacebookPostKind(value: string): value is FacebookPostKind {
   return (FACEBOOK_POST_KINDS as readonly string[]).includes(value);
@@ -96,18 +78,9 @@ export function seasonTypesDue(kind: SeasonKind, now: Date): MediaType[] {
   if (!postingStarted(now)) return [];
   const days =
     (startOfDay(now).getTime() - seasonFor(kind, now).startsAt.getTime()) / DAY;
-  return CHART_TYPES.filter((type) =>
-    kind === 'season'
-      ? days === DAYS_AFTER_START[type]
-      : -days === DAYS_BEFORE_START[type],
-  );
-}
-
-export function rotation(week: string) {
-  const start = Number(week.slice(6));
-  return CHART_TYPES.map(
-    (_type, index) => CHART_TYPES[(start + index) % CHART_TYPES.length],
-  );
+  const due =
+    kind === 'season' ? days === DAYS_AFTER_START : -days === DAYS_BEFORE_START;
+  return due ? CHART_TYPES : [];
 }
 
 export function facebookImage(path: string, params?: Record<string, string>) {
@@ -118,10 +91,8 @@ export function typeLabel(type: MediaType) {
   return CHART_LABELS[type].toLowerCase();
 }
 
-export function discoverLink(type: MediaType) {
-  const params = new URLSearchParams({ tab: 'discover' });
-  if (type !== MediaType.anime) params.set('type', type);
-  return `${webUrl()}/library?${params}`;
+export function discoverLink() {
+  return `${webUrl()}/library?tab=discover`;
 }
 
 export function excerpt(text: string) {
@@ -141,12 +112,12 @@ export function spotlightCaption(
 }
 
 export function debateCaption(type: MediaType, week: string, comments: number) {
-  return `${comments.toLocaleString('en-US')} comments on this week’s ${typeLabel(type)} chart so far. Does #1 deserve it?\n\nJoin the debate: ${webUrl()}${chartShortPath(type, week)}`;
+  return `${comments.toLocaleString('en-US')} comments on this week’s ${typeLabel(type)} chart so far. Does #1 deserve it?\n\nJoin the debate: ${webUrl()}${chartShortPath(week)}`;
 }
 
 export function mostAddedCaption(type: MediaType, titles: string[]) {
   const lines = titles.map((title, index) => `${index + 1}. ${title}`);
-  return `The most added ${typeLabel(type)} on Orbis this week:\n${lines.join('\n')}\n\nKeep track of yours: ${discoverLink(type)}`;
+  return `The most added ${typeLabel(type)} on Orbis this week:\n${lines.join('\n')}\n\nKeep track of yours: ${discoverLink()}`;
 }
 
 export function hashtagsCaption(tags: { name: string; display: string }[]) {
@@ -169,10 +140,10 @@ export function tipCaption(tip: Tip) {
   return `Tip of the week: ${tip.title}\n\n${tip.body}\n\n${webUrl()}${tip.href ?? ''}`;
 }
 
-export function seasonCaption(type: MediaType, season: Season) {
-  return `${SEASON_LINES[type](season.title)}\n\nFind them on Orbis: ${discoverLink(type)}`;
+export function seasonCaption(season: Season) {
+  return `${season.title} games are here! The most popular games out this season.\n\nFind them on Orbis: ${discoverLink()}`;
 }
 
 export function comingCaption(type: MediaType, season: Season) {
-  return `Coming in ${season.title}: the ${typeLabel(type)} everyone’s waiting for.\n\nGet ready on Orbis: ${discoverLink(type)}`;
+  return `Coming in ${season.title}: the ${typeLabel(type)} everyone’s waiting for.\n\nGet ready on Orbis: ${discoverLink()}`;
 }

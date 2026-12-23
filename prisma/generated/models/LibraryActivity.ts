@@ -29,8 +29,6 @@ export type AggregateLibraryActivity = {
 export type LibraryActivityAvgAggregateOutputType = {
   id: number | null
   entryId: number | null
-  progressFrom: number | null
-  progressTo: number | null
   commentCount: number | null
   likeCount: number | null
 }
@@ -38,8 +36,6 @@ export type LibraryActivityAvgAggregateOutputType = {
 export type LibraryActivitySumAggregateOutputType = {
   id: number | null
   entryId: number | null
-  progressFrom: number | null
-  progressTo: number | null
   commentCount: number | null
   likeCount: number | null
 }
@@ -48,8 +44,6 @@ export type LibraryActivityMinAggregateOutputType = {
   id: number | null
   entryId: number | null
   status: $Enums.LibraryStatus | null
-  progressFrom: number | null
-  progressTo: number | null
   commentCount: number | null
   likeCount: number | null
   createdAt: Date | null
@@ -59,8 +53,6 @@ export type LibraryActivityMaxAggregateOutputType = {
   id: number | null
   entryId: number | null
   status: $Enums.LibraryStatus | null
-  progressFrom: number | null
-  progressTo: number | null
   commentCount: number | null
   likeCount: number | null
   createdAt: Date | null
@@ -70,8 +62,6 @@ export type LibraryActivityCountAggregateOutputType = {
   id: number
   entryId: number
   status: number
-  progressFrom: number
-  progressTo: number
   commentCount: number
   likeCount: number
   createdAt: number
@@ -82,8 +72,6 @@ export type LibraryActivityCountAggregateOutputType = {
 export type LibraryActivityAvgAggregateInputType = {
   id?: true
   entryId?: true
-  progressFrom?: true
-  progressTo?: true
   commentCount?: true
   likeCount?: true
 }
@@ -91,8 +79,6 @@ export type LibraryActivityAvgAggregateInputType = {
 export type LibraryActivitySumAggregateInputType = {
   id?: true
   entryId?: true
-  progressFrom?: true
-  progressTo?: true
   commentCount?: true
   likeCount?: true
 }
@@ -101,8 +87,6 @@ export type LibraryActivityMinAggregateInputType = {
   id?: true
   entryId?: true
   status?: true
-  progressFrom?: true
-  progressTo?: true
   commentCount?: true
   likeCount?: true
   createdAt?: true
@@ -112,8 +96,6 @@ export type LibraryActivityMaxAggregateInputType = {
   id?: true
   entryId?: true
   status?: true
-  progressFrom?: true
-  progressTo?: true
   commentCount?: true
   likeCount?: true
   createdAt?: true
@@ -123,8 +105,6 @@ export type LibraryActivityCountAggregateInputType = {
   id?: true
   entryId?: true
   status?: true
-  progressFrom?: true
-  progressTo?: true
   commentCount?: true
   likeCount?: true
   createdAt?: true
@@ -221,8 +201,6 @@ export type LibraryActivityGroupByOutputType = {
   id: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom: number | null
-  progressTo: number | null
   commentCount: number
   likeCount: number
   createdAt: Date
@@ -255,8 +233,6 @@ export type LibraryActivityWhereInput = {
   id?: Prisma.IntFilter<"LibraryActivity"> | number
   entryId?: Prisma.IntFilter<"LibraryActivity"> | number
   status?: Prisma.EnumLibraryStatusFilter<"LibraryActivity"> | $Enums.LibraryStatus
-  progressFrom?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
-  progressTo?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
   commentCount?: Prisma.IntFilter<"LibraryActivity"> | number
   likeCount?: Prisma.IntFilter<"LibraryActivity"> | number
   createdAt?: Prisma.DateTimeFilter<"LibraryActivity"> | Date | string
@@ -270,8 +246,6 @@ export type LibraryActivityOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrderInput | Prisma.SortOrder
-  progressTo?: Prisma.SortOrderInput | Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -288,8 +262,6 @@ export type LibraryActivityWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.LibraryActivityWhereInput | Prisma.LibraryActivityWhereInput[]
   entryId?: Prisma.IntFilter<"LibraryActivity"> | number
   status?: Prisma.EnumLibraryStatusFilter<"LibraryActivity"> | $Enums.LibraryStatus
-  progressFrom?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
-  progressTo?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
   commentCount?: Prisma.IntFilter<"LibraryActivity"> | number
   likeCount?: Prisma.IntFilter<"LibraryActivity"> | number
   createdAt?: Prisma.DateTimeFilter<"LibraryActivity"> | Date | string
@@ -303,8 +275,6 @@ export type LibraryActivityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrderInput | Prisma.SortOrder
-  progressTo?: Prisma.SortOrderInput | Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -322,8 +292,6 @@ export type LibraryActivityScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"LibraryActivity"> | number
   entryId?: Prisma.IntWithAggregatesFilter<"LibraryActivity"> | number
   status?: Prisma.EnumLibraryStatusWithAggregatesFilter<"LibraryActivity"> | $Enums.LibraryStatus
-  progressFrom?: Prisma.IntNullableWithAggregatesFilter<"LibraryActivity"> | number | null
-  progressTo?: Prisma.IntNullableWithAggregatesFilter<"LibraryActivity"> | number | null
   commentCount?: Prisma.IntWithAggregatesFilter<"LibraryActivity"> | number
   likeCount?: Prisma.IntWithAggregatesFilter<"LibraryActivity"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LibraryActivity"> | Date | string
@@ -331,8 +299,6 @@ export type LibraryActivityScalarWhereWithAggregatesInput = {
 
 export type LibraryActivityCreateInput = {
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -346,8 +312,6 @@ export type LibraryActivityUncheckedCreateInput = {
   id?: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -358,8 +322,6 @@ export type LibraryActivityUncheckedCreateInput = {
 
 export type LibraryActivityUpdateInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,8 +335,6 @@ export type LibraryActivityUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -387,8 +347,6 @@ export type LibraryActivityCreateManyInput = {
   id?: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -396,8 +354,6 @@ export type LibraryActivityCreateManyInput = {
 
 export type LibraryActivityUpdateManyMutationInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,8 +363,6 @@ export type LibraryActivityUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -433,8 +387,6 @@ export type LibraryActivityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrder
-  progressTo?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -443,8 +395,6 @@ export type LibraryActivityCountOrderByAggregateInput = {
 export type LibraryActivityAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrder
-  progressTo?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
 }
@@ -453,8 +403,6 @@ export type LibraryActivityMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrder
-  progressTo?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -464,8 +412,6 @@ export type LibraryActivityMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrder
-  progressTo?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -474,8 +420,6 @@ export type LibraryActivityMinOrderByAggregateInput = {
 export type LibraryActivitySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
-  progressFrom?: Prisma.SortOrder
-  progressTo?: Prisma.SortOrder
   commentCount?: Prisma.SortOrder
   likeCount?: Prisma.SortOrder
 }
@@ -572,8 +516,6 @@ export type LibraryActivityUncheckedUpdateManyWithoutEntryNestedInput = {
 
 export type LibraryActivityCreateWithoutQuotesInput = {
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -586,8 +528,6 @@ export type LibraryActivityUncheckedCreateWithoutQuotesInput = {
   id?: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -613,8 +553,6 @@ export type LibraryActivityUpdateToOneWithWhereWithoutQuotesInput = {
 
 export type LibraryActivityUpdateWithoutQuotesInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -627,8 +565,6 @@ export type LibraryActivityUncheckedUpdateWithoutQuotesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,8 +574,6 @@ export type LibraryActivityUncheckedUpdateWithoutQuotesInput = {
 
 export type LibraryActivityCreateWithoutRepostsInput = {
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -652,8 +586,6 @@ export type LibraryActivityUncheckedCreateWithoutRepostsInput = {
   id?: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -679,8 +611,6 @@ export type LibraryActivityUpdateToOneWithWhereWithoutRepostsInput = {
 
 export type LibraryActivityUpdateWithoutRepostsInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -693,8 +623,6 @@ export type LibraryActivityUncheckedUpdateWithoutRepostsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -704,8 +632,6 @@ export type LibraryActivityUncheckedUpdateWithoutRepostsInput = {
 
 export type LibraryActivityCreateWithoutCommentHashtagUsagesInput = {
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -718,8 +644,6 @@ export type LibraryActivityUncheckedCreateWithoutCommentHashtagUsagesInput = {
   id?: number
   entryId: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -745,8 +669,6 @@ export type LibraryActivityUpdateToOneWithWhereWithoutCommentHashtagUsagesInput 
 
 export type LibraryActivityUpdateWithoutCommentHashtagUsagesInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -759,8 +681,6 @@ export type LibraryActivityUncheckedUpdateWithoutCommentHashtagUsagesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -770,8 +690,6 @@ export type LibraryActivityUncheckedUpdateWithoutCommentHashtagUsagesInput = {
 
 export type LibraryActivityCreateWithoutEntryInput = {
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -783,8 +701,6 @@ export type LibraryActivityCreateWithoutEntryInput = {
 export type LibraryActivityUncheckedCreateWithoutEntryInput = {
   id?: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -826,8 +742,6 @@ export type LibraryActivityScalarWhereInput = {
   id?: Prisma.IntFilter<"LibraryActivity"> | number
   entryId?: Prisma.IntFilter<"LibraryActivity"> | number
   status?: Prisma.EnumLibraryStatusFilter<"LibraryActivity"> | $Enums.LibraryStatus
-  progressFrom?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
-  progressTo?: Prisma.IntNullableFilter<"LibraryActivity"> | number | null
   commentCount?: Prisma.IntFilter<"LibraryActivity"> | number
   likeCount?: Prisma.IntFilter<"LibraryActivity"> | number
   createdAt?: Prisma.DateTimeFilter<"LibraryActivity"> | Date | string
@@ -836,8 +750,6 @@ export type LibraryActivityScalarWhereInput = {
 export type LibraryActivityCreateManyEntryInput = {
   id?: number
   status: $Enums.LibraryStatus
-  progressFrom?: number | null
-  progressTo?: number | null
   commentCount?: number
   likeCount?: number
   createdAt?: Date | string
@@ -845,8 +757,6 @@ export type LibraryActivityCreateManyEntryInput = {
 
 export type LibraryActivityUpdateWithoutEntryInput = {
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -858,8 +768,6 @@ export type LibraryActivityUpdateWithoutEntryInput = {
 export type LibraryActivityUncheckedUpdateWithoutEntryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -871,8 +779,6 @@ export type LibraryActivityUncheckedUpdateWithoutEntryInput = {
 export type LibraryActivityUncheckedUpdateManyWithoutEntryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  progressFrom?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  progressTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   likeCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -931,8 +837,6 @@ export type LibraryActivitySelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   entryId?: boolean
   status?: boolean
-  progressFrom?: boolean
-  progressTo?: boolean
   commentCount?: boolean
   likeCount?: boolean
   createdAt?: boolean
@@ -947,8 +851,6 @@ export type LibraryActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   entryId?: boolean
   status?: boolean
-  progressFrom?: boolean
-  progressTo?: boolean
   commentCount?: boolean
   likeCount?: boolean
   createdAt?: boolean
@@ -959,8 +861,6 @@ export type LibraryActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   entryId?: boolean
   status?: boolean
-  progressFrom?: boolean
-  progressTo?: boolean
   commentCount?: boolean
   likeCount?: boolean
   createdAt?: boolean
@@ -971,14 +871,12 @@ export type LibraryActivitySelectScalar = {
   id?: boolean
   entryId?: boolean
   status?: boolean
-  progressFrom?: boolean
-  progressTo?: boolean
   commentCount?: boolean
   likeCount?: boolean
   createdAt?: boolean
 }
 
-export type LibraryActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryId" | "status" | "progressFrom" | "progressTo" | "commentCount" | "likeCount" | "createdAt", ExtArgs["result"]["libraryActivity"]>
+export type LibraryActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryId" | "status" | "commentCount" | "likeCount" | "createdAt", ExtArgs["result"]["libraryActivity"]>
 export type LibraryActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entry?: boolean | Prisma.LibraryEntryDefaultArgs<ExtArgs>
   commentHashtagUsages?: boolean | Prisma.LibraryActivity$commentHashtagUsagesArgs<ExtArgs>
@@ -1005,8 +903,6 @@ export type $LibraryActivityPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: number
     entryId: number
     status: $Enums.LibraryStatus
-    progressFrom: number | null
-    progressTo: number | null
     commentCount: number
     likeCount: number
     createdAt: Date
@@ -1440,8 +1336,6 @@ export interface LibraryActivityFieldRefs {
   readonly id: Prisma.FieldRef<"LibraryActivity", 'Int'>
   readonly entryId: Prisma.FieldRef<"LibraryActivity", 'Int'>
   readonly status: Prisma.FieldRef<"LibraryActivity", 'LibraryStatus'>
-  readonly progressFrom: Prisma.FieldRef<"LibraryActivity", 'Int'>
-  readonly progressTo: Prisma.FieldRef<"LibraryActivity", 'Int'>
   readonly commentCount: Prisma.FieldRef<"LibraryActivity", 'Int'>
   readonly likeCount: Prisma.FieldRef<"LibraryActivity", 'Int'>
   readonly createdAt: Prisma.FieldRef<"LibraryActivity", 'DateTime'>

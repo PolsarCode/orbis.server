@@ -14,7 +14,7 @@ describe('Public library updates', () => {
   const createdAt = new Date('2026-11-01T08:00:00Z');
   const user = { id: 3, username: 'nami', name: 'Nami', avatarUrl: null };
   const entry = {
-    mediaType: 'anime',
+    mediaType: 'game',
     sourceId: '21',
     title: 'ONE PIECE',
     coverImage: 'one-piece.webp',
@@ -42,22 +42,18 @@ describe('Public library updates', () => {
     expect(where.entry.user).toHaveProperty('OR');
   });
 
-  it('returns who did what, with progress when episodes or chapters changed', async () => {
+  it('returns who did what', async () => {
     prisma.libraryActivity.findMany.mockResolvedValue([
       {
         id: 7,
         createdAt,
         status: 'current',
-        progressFrom: 3,
-        progressTo: 5,
         entry,
       },
       {
         id: 6,
         createdAt,
         status: 'completed',
-        progressFrom: null,
-        progressTo: null,
         entry,
       },
     ]);
@@ -68,27 +64,25 @@ describe('Public library updates', () => {
       id: 7,
       createdAt,
       status: 'current',
-      progress: { from: 3, to: 5 },
       author: user,
       media: {
-        type: 'anime',
+        type: 'game',
         sourceId: '21',
         title: 'ONE PIECE',
-        coverImage: 'https://library.boseriko.com/api/anime/21/cover',
+        coverImage: 'one-piece.webp',
         year: 1999,
       },
     });
-    expect(updates[1].progress).toBeNull();
   });
 
   it('lists public, non-18+ titles once each, newest first, for the sitemap', async () => {
     const updatedAt = new Date('2026-11-10T00:00:00Z');
     prisma.libraryEntry.groupBy.mockResolvedValue([
-      { mediaType: 'anime', sourceId: '21', _max: { updatedAt } },
+      { mediaType: 'game', sourceId: '21', _max: { updatedAt } },
     ]);
 
     await expect(library.publicTitles()).resolves.toEqual([
-      { type: 'anime', sourceId: '21', updatedAt },
+      { type: 'game', sourceId: '21', updatedAt },
     ]);
     const [{ by, where, orderBy }] = prisma.libraryEntry.groupBy.mock
       .calls[0] as [

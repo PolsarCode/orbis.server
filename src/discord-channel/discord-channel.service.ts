@@ -9,7 +9,6 @@ import { CommentableType } from '../../prisma/generated/client';
 import { author } from '../common/author';
 import { CommunitiesService } from '../communities/communities.service';
 import { loadNicknames } from '../communities/nicknames';
-import { coverUrl } from '../library/library-api';
 import { PrismaService } from '../prisma.service';
 import {
   activityMessage,
@@ -356,8 +355,6 @@ export class DiscordChannelService implements OnModuleDestroy {
           select: {
             id: true,
             status: true,
-            progressFrom: true,
-            progressTo: true,
             createdAt: true,
           },
         },
@@ -412,9 +409,8 @@ export class DiscordChannelService implements OnModuleDestroy {
             ...activity,
             author: { ...entry.user, nickname },
             media: {
-              type: entry.mediaType,
               title: entry.title,
-              coverImage: coverUrl(entry),
+              coverImage: entry.coverImage,
             },
           },
           channel.community,

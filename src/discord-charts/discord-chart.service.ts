@@ -18,8 +18,6 @@ import {
 import { PrismaService } from '../prisma.service';
 
 export type DiscordChartSettings = {
-  sendAnime?: boolean;
-  sendManga?: boolean;
   sendGames?: boolean;
   message?: string | null;
 };
@@ -34,8 +32,6 @@ const viewSelect = {
   guildName: true,
   channelId: true,
   isForum: true,
-  sendAnime: true,
-  sendManga: true,
   sendGames: true,
   message: true,
   lostAt: true,
@@ -53,8 +49,6 @@ export const chartChannelSelect = {
 
 export const sendingSelect = {
   ...chartChannelSelect,
-  sendAnime: true,
-  sendManga: true,
   sendGames: true,
   lostAt: true,
 } as const;

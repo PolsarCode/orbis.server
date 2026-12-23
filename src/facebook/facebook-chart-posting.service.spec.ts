@@ -166,20 +166,16 @@ describe('Posting weekly charts to Facebook', () => {
     await service.run();
     await service.run();
 
-    expect(photoCalls()).toHaveLength(3);
-    const forms = [0, 1, 2].map(photoForm);
+    expect(photoCalls()).toHaveLength(1);
+    const forms = [0].map(photoForm);
     expect(forms.map((form) => (form.get('source') as File).name)).toEqual([
-      'orbis-anime-chart-2026-11-09.png',
-      'orbis-manga-chart-2026-11-09.png',
       'orbis-game-chart-2026-11-09.png',
     ]);
     expect(forms[0].get('access_token')).toBe('page-token');
     expect(forms[0].get('published')).toBeNull();
     expect(await (forms[0].get('source') as File).text()).toBe('png-bytes');
     expect([...posts.entries()]).toEqual([
-      ['anime:2026-W46', { postId: '321_901' }],
-      ['manga:2026-W46', { postId: '321_902' }],
-      ['game:2026-W46', { postId: '321_903' }],
+      ['game:2026-W46', { postId: '321_901' }],
     ]);
     expect(
       fetchMock.mock.calls.some(([url]) => String(url).includes('page-token')),
@@ -189,11 +185,7 @@ describe('Posting weekly charts to Facebook', () => {
   it('captions each post with its chart and a link to its discussion', async () => {
     await service.run();
 
-    expect([0, 1, 2].map((index) => photoForm(index).get('message'))).toEqual([
-      'Trending Anime of Nov 9 – Nov 15, 2026 on Orbis!\n\n' +
-        'Join the discussion: https://orbis.test/c/loc',
-      'Trending Manga of Nov 9 – Nov 15, 2026 on Orbis!\n\n' +
-        'Join the discussion: https://orbis.test/c/775',
+    expect([photoForm(0).get('message')]).toEqual([
       'Trending Games of Nov 9 – Nov 15, 2026 on Orbis!\n\n' +
         'Join the discussion: https://orbis.test/c/y6h',
     ]);
@@ -218,35 +210,16 @@ describe('Posting weekly charts to Facebook', () => {
     expect(prisma.facebookChartPost.create).not.toHaveBeenCalled();
   });
 
-  it('posts the charts that are ready and the rest on a later run', async () => {
-    library.chart.mockImplementationOnce(async () => {
-      throw new Error('Library unavailable');
+  it('skips a chart that hasn’t moved to the new week yet', async () => {
+    library.chart.mockResolvedValue({
+      ...chart('game'),
+      week: '2026-W45',
+      startsAt: '2026-11-02T00:00:00.000Z',
     });
 
     await service.run();
 
-    expect([...posts.keys()]).toEqual(['manga:2026-W46', 'game:2026-W46']);
-
-    await service.run();
-
-    expect(photoCalls()).toHaveLength(3);
-    expect(posts.get('anime:2026-W46')).toEqual({ postId: '321_903' });
-  });
-
-  it('skips a chart that hasn’t moved to the new week yet', async () => {
-    library.chart.mockImplementation(async (_user: number, type: string) =>
-      type === 'anime'
-        ? {
-            ...chart(type),
-            week: '2026-W45',
-            startsAt: '2026-11-02T00:00:00.000Z',
-          }
-        : chart(type),
-    );
-
-    await service.run();
-
-    expect([...posts.keys()]).toEqual(['manga:2026-W46', 'game:2026-W46']);
+    expect(posts.size).toBe(0);
   });
 
   it('tries again on the next run when Facebook refuses', async () => {
@@ -261,8 +234,8 @@ describe('Posting weekly charts to Facebook', () => {
     fetchMock.mockImplementation(answer);
     await service.run();
 
-    expect(photoCalls()).toHaveLength(6);
-    expect(posts.get('anime:2026-W46')).toEqual({ postId: '321_901' });
+    expect(photoCalls()).toHaveLength(2);
+    expect(posts.get('game:2026-W46')).toEqual({ postId: '321_901' });
   });
 
   it.each([
@@ -292,12 +265,8 @@ describe('Posting weekly charts to Facebook', () => {
     await service.run();
     await service.run();
 
-    expect(photoCalls()).toHaveLength(3);
-    expect([...posts.values()]).toEqual([
-      { postId: null },
-      { postId: null },
-      { postId: null },
-    ]);
+    expect(photoCalls()).toHaveLength(1);
+    expect([...posts.values()]).toEqual([{ postId: null }]);
   });
 
   it('leaves a chart another server already claimed', async () => {
@@ -305,8 +274,8 @@ describe('Posting weekly charts to Facebook', () => {
 
     await service.run();
 
-    expect(photoCalls()).toHaveLength(2);
-    expect(posts.has('anime:2026-W46')).toBe(false);
+    expect(photoCalls()).toHaveLength(0);
+    expect(posts.has('game:2026-W46')).toBe(false);
   });
 
   it('skips Monday’s posts while they’re switched off, but can still post right away', async () => {
@@ -319,7 +288,7 @@ describe('Posting weekly charts to Facebook', () => {
     expect(prisma.facebookChartPost.create).not.toHaveBeenCalled();
 
     await expect(service.sendNow()).resolves.toEqual({
-      postIds: ['321_901', '321_902', '321_903'],
+      postIds: ['321_901'],
     });
   });
 
@@ -333,18 +302,18 @@ describe('Posting weekly charts to Facebook', () => {
   });
 
   describe('posting right away', () => {
-    it('posts this week’s three charts without using up Monday’s posts', async () => {
+    it('posts this week’s chart without using up Monday’s posts', async () => {
       jest.spyOn(Date, 'now').mockReturnValue(STARTS_AT + 3 * 24 * HOUR);
 
       await expect(service.sendNow()).resolves.toEqual({
-        postIds: ['321_901', '321_902', '321_903'],
+        postIds: ['321_901'],
       });
       expect(posts.size).toBe(0);
 
       jest.spyOn(Date, 'now').mockReturnValue(STARTS_AT + 8 * HOUR);
       await service.run();
 
-      expect(photoCalls()).toHaveLength(6);
+      expect(photoCalls()).toHaveLength(2);
     });
 
     it('passes on what Facebook said when it refuses', async () => {
@@ -356,18 +325,6 @@ describe('Posting weekly charts to Facebook', () => {
         new BadGatewayException('Facebook said: (#200) Permissions error'),
       );
       expect(photoCalls()).toHaveLength(1);
-    });
-
-    it('says which charts went out before something failed', async () => {
-      fetchMock.mockImplementation(async (url: string) =>
-        url === `${GRAPH}/photos` && photoCount >= 1 ? refused : answer(url),
-      );
-
-      await expect(service.sendNow()).rejects.toThrow(
-        new BadGatewayException(
-          'Posted Anime, then Facebook said: (#200) Permissions error',
-        ),
-      );
     });
 
     it('says to check the Page when Facebook doesn’t answer clearly', async () => {
@@ -389,7 +346,7 @@ describe('Posting weekly charts to Facebook', () => {
 
       await expect(service.sendNow()).rejects.toThrow(
         new BadGatewayException(
-          'Couldn’t make the Anime chart image. Try again in a moment',
+          'Couldn’t make the Games chart image. Try again in a moment',
         ),
       );
       expect(photoCalls()).toHaveLength(0);

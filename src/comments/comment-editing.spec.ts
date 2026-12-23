@@ -349,7 +349,7 @@ describe('Editing and deleting comments', () => {
     prisma.post.findMany.mockResolvedValue([
       {
         id: 7,
-        mediaType: 'anime',
+        mediaType: 'game',
         mediaSourceId: '52991',
         author: owner,
         community,
@@ -374,7 +374,7 @@ describe('Editing and deleting comments', () => {
           id: 7,
           author: { ...owner, nickname: null },
           community,
-          media: { type: 'anime', sourceId: '52991' },
+          media: { type: 'game', sourceId: '52991' },
           wallUser: null,
           chart: null,
         },

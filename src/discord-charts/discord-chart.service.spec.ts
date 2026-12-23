@@ -26,9 +26,7 @@ const view = {
   guildName: 'Konoha',
   channelId: '66',
   isForum: false,
-  sendAnime: true,
-  sendManga: false,
-  sendGames: false,
+  sendGames: true,
   message: null,
   lostAt: null,
   createdAt: new Date('2026-11-01T00:00:00Z'),
@@ -225,12 +223,12 @@ describe('Weekly charts in a Discord channel', () => {
 
     it('turns charts on and trims the message', async () => {
       await expect(
-        controller.update(1, 7, { sendManga: true, message: '  Hype!  ' }),
+        controller.update(1, 7, { sendGames: true, message: '  Hype!  ' }),
       ).resolves.toEqual({ channel: view });
 
       expect(prisma.discordChartChannel.updateMany).toHaveBeenCalledWith({
         where: { communityId: 7 },
-        data: { sendManga: true, message: 'Hype!' },
+        data: { sendGames: true, message: 'Hype!' },
       });
     });
 
@@ -253,7 +251,7 @@ describe('Weekly charts in a Discord channel', () => {
       prisma.discordChartChannel.updateMany.mockResolvedValue({ count: 0 });
 
       await expect(
-        controller.update(1, 7, { sendAnime: true }),
+        controller.update(1, 7, { sendGames: true }),
       ).rejects.toBeInstanceOf(NotFoundException);
     });
 
@@ -291,7 +289,7 @@ describe('Weekly charts in a Discord channel', () => {
         ForbiddenException,
       );
       await expect(
-        controller.update(2, 7, { sendAnime: true }),
+        controller.update(2, 7, { sendGames: true }),
       ).rejects.toBeInstanceOf(ForbiddenException);
       await expect(controller.disconnect(2, 7)).rejects.toBeInstanceOf(
         ForbiddenException,
@@ -321,8 +319,6 @@ describe('Weekly charts in a Discord channel', () => {
     it('accepts on/off switches and a message up to 500 characters', async () => {
       await expect(
         errors({
-          sendAnime: true,
-          sendManga: false,
           sendGames: true,
           message: 'a'.repeat(500),
         }),
@@ -336,9 +332,9 @@ describe('Weekly charts in a Discord channel', () => {
         'message',
       ]);
       await expect(errors({ message: 12 })).resolves.toEqual(['message']);
-      await expect(
-        errors({ sendAnime: 'yes', sendManga: 1, sendGames: null }),
-      ).resolves.toEqual(['sendAnime', 'sendManga']);
+      await expect(errors({ sendGames: 'yes' })).resolves.toEqual([
+        'sendGames',
+      ]);
     });
 
     it('sends now with an optional message up to 500 characters', async () => {

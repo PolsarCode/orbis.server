@@ -1,4 +1,4 @@
-import { LibraryStatus, MediaType } from '../../prisma/generated/client';
+import { LibraryStatus } from '../../prisma/generated/client';
 import { webUrl } from '../common/web-url';
 
 export type MessageAuthor = {
@@ -206,27 +206,13 @@ export function postMessage(
   );
 }
 
-function activityWords(
-  status: LibraryStatus,
-  type: MediaType,
-  progress: { from: number; to: number } | null,
-): [string, string] {
-  if (progress) {
-    const verb = type === 'manga' ? 'read' : 'watched';
-    const unit = type === 'manga' ? 'chapter' : 'episode';
-    const range =
-      progress.from === progress.to
-        ? `${unit} ${progress.to}`
-        : `${unit}s ${progress.from}–${progress.to}`;
-    return [`${verb} ${range} of`, ''];
-  }
-  const verb = { anime: 'watching', manga: 'reading', game: 'playing' }[type];
+function activityWords(status: LibraryStatus): [string, string] {
   const words: Record<LibraryStatus, [string, string]> = {
-    current: [`started ${verb}`, ''],
+    current: ['started playing', ''],
     completed: ['completed', ''],
     on_hold: ['put', 'on hold'],
     dropped: ['dropped', ''],
-    planned: [`plans to ${verb.replace(/ing$/, '')}`, ''],
+    planned: ['plans to play', ''],
   };
   return words[status];
 }
@@ -235,26 +221,13 @@ export function activityMessage(
   activity: {
     id: number;
     status: LibraryStatus;
-    progressFrom: number | null;
-    progressTo: number | null;
     createdAt: Date;
     author: MessageAuthor;
-    media: { type: MediaType; title: string; coverImage: string | null };
+    media: { title: string; coverImage: string | null };
   },
   community: MessageCommunity,
 ) {
-  const progress =
-    activity.progressTo === null
-      ? null
-      : {
-          from: activity.progressFrom ?? activity.progressTo,
-          to: activity.progressTo,
-        };
-  const [before, after] = activityWords(
-    activity.status,
-    activity.media.type,
-    progress,
-  );
+  const [before, after] = activityWords(activity.status);
   const sentence = `${before} **${escapeMarkdown(activity.media.title)}**${after ? ` ${after}` : ''}`;
   const cover = absoluteUrl(activity.media.coverImage);
   return fromAuthor(
