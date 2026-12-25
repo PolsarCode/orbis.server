@@ -36,6 +36,8 @@
     "email:remove": "./scripts/development/email.sh remove",
     "dev": "nest start --watch",
     "develop": "pnpm run db:restart && pnpm run storage:restart && pnpm run email:restart && sleep 10 && pnpm run dev",
+    "discord:commands": "ts-node -r dotenv/config scripts/deployment/register-discord-commands.ts",
+    "twitch:connect": "ts-node -r dotenv/config scripts/deployment/connect-twitch-bot.ts",
     "prisma:migrate": "npx prisma migrate dev --name",
     "prisma:generate": "npx prisma generate",
     "prisma:seed": "ts-node -r dotenv/config prisma/seed.ts",
