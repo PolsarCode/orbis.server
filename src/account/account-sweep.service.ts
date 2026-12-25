@@ -113,6 +113,8 @@ export class AccountSweepService implements OnModuleInit, OnModuleDestroy {
     await this.removeComments(userId);
     await this.likes.removeAllBy(userId);
 
+    await this.removeExp(userId);
+
     const placeholders = await this.prisma.comment.findMany({
       where: { authorId: userId },
       select: { id: true },
@@ -137,6 +139,26 @@ export class AccountSweepService implements OnModuleInit, OnModuleDestroy {
     await this.storage.deleteUrl(user.coverUrl);
     await this.storage.deleteUrl(user.backgroundUrl);
     return true;
+  }
+
+  private async removeExp(userId: number) {
+    const accounts = await this.prisma.oAuthAccount.findMany({
+      where: { userId },
+      select: { provider: true, providerAccountId: true },
+    });
+    for (const { provider, providerAccountId } of accounts) {
+      await this.prisma.$transaction([
+        this.prisma.memberExp.deleteMany({
+          where: { platform: provider, accountId: providerAccountId },
+        }),
+        this.prisma.expCooldown.deleteMany({
+          where: {
+            accountId: providerAccountId,
+            rule: { platform: provider },
+          },
+        }),
+      ]);
+    }
   }
 
   private async passOnCommunities(userId: number) {

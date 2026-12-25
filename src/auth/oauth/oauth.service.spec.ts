@@ -11,6 +11,7 @@ import { PrismaService } from '../../prisma.service';
 import { CommunitiesService } from '../../communities/communities.service';
 import { PresenceGateway } from '../../friends/presence.gateway';
 import { StorageService } from '../../storage/storage.service';
+import { BotService } from '../../bots/bot.service';
 import { DiscordChannelService } from '../../discord-channel/discord-channel.service';
 import { DiscordChartService } from '../../discord-charts/discord-chart.service';
 import { AuthService } from '../auth.service';
@@ -48,6 +49,11 @@ describe('OAuthService', () => {
   const storage = { uploadImage: jest.fn(), delete: jest.fn() };
   const discordChannel = { connect: jest.fn() };
   const discordCharts = { connect: jest.fn() };
+  const bots = {
+    assertCanConnect: jest.fn(),
+    connectDiscord: jest.fn(),
+    connectTwitch: jest.fn(),
+  };
   const service = new OAuthService(
     prisma as unknown as PrismaService,
     jwt,
@@ -57,6 +63,7 @@ describe('OAuthService', () => {
     storage as unknown as StorageService,
     discordChannel as unknown as DiscordChannelService,
     discordCharts as unknown as DiscordChartService,
+    bots as unknown as BotService,
   );
   const fetchMock = jest.fn();
 
@@ -917,6 +924,80 @@ describe('OAuthService', () => {
         BadRequestException,
       );
       expect(fetchMock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Connecting the bot', () => {
+    async function complete(
+      provider: 'discord' | 'twitch',
+      token: object,
+      profile: object,
+    ) {
+      const url = new URL(
+        await service.communityAuthorizeUrl(7, provider, 3, NONCE, 'bot'),
+      );
+      fetchMock
+        .mockResolvedValueOnce({
+          ok: true,
+          json: async () => ({ access_token: 'token', ...token }),
+        })
+        .mockResolvedValueOnce({ ok: true, json: async () => profile });
+      const result = service.complete(
+        provider,
+        { code: 'code', state: url.searchParams.get('state')!, nonce: NONCE },
+        7,
+      );
+      return { url, result };
+    }
+
+    it('adds it to the Discord server that Discord reports', async () => {
+      const { url, result } = await complete(
+        'discord',
+        { guild: { id: '9', name: 'Server' } },
+        { id: '42', username: 'naruto' },
+      );
+      await expect(result).resolves.toEqual({
+        linked: 'discord',
+        communityId: 3,
+      });
+      expect(url.searchParams.get('scope')).toBe(
+        'identify bot applications.commands',
+      );
+      expect(url.searchParams.get('permissions')).toBe('1024');
+      expect(bots.connectDiscord).toHaveBeenCalledWith(7, 3, {
+        id: '9',
+        name: 'Server',
+      });
+    });
+
+    it('fails when Discord doesn’t report a server', async () => {
+      const { result } = await complete(
+        'discord',
+        {},
+        { id: '42', username: 'naruto' },
+      );
+      await expect(result).rejects.toThrow(BadGatewayException);
+    });
+
+    it('connects the Twitch channel that signed in', async () => {
+      const { url, result } = await complete(
+        'twitch',
+        {},
+        { data: [{ id: '10', login: 'channel' }] },
+      );
+      await result;
+      expect(url.searchParams.get('scope')).toBe('channel:bot');
+      expect(bots.connectTwitch).toHaveBeenCalledWith(7, 3, {
+        id: '10',
+        login: 'channel',
+      });
+    });
+
+    it('doesn’t start without access to the bot', async () => {
+      bots.assertCanConnect.mockRejectedValueOnce(new ForbiddenException());
+      await expect(
+        service.communityAuthorizeUrl(7, 'discord', 3, NONCE, 'bot'),
+      ).rejects.toThrow(ForbiddenException);
     });
   });
 });

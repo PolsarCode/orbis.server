@@ -8,6 +8,11 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/CommunityBot'
+export type * from './models/BotAccess'
+export type * from './models/ExpRule'
+export type * from './models/ExpCooldown'
+export type * from './models/MemberExp'
 export type * from './models/Community'
 export type * from './models/Membership'
 export type * from './models/RailFolder'

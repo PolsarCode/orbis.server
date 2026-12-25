@@ -384,6 +384,11 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  CommunityBot: 'CommunityBot',
+  BotAccess: 'BotAccess',
+  ExpRule: 'ExpRule',
+  ExpCooldown: 'ExpCooldown',
+  MemberExp: 'MemberExp',
   Community: 'Community',
   Membership: 'Membership',
   RailFolder: 'RailFolder',
@@ -452,10 +457,380 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
+    modelProps: "communityBot" | "botAccess" | "expRule" | "expCooldown" | "memberExp" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    CommunityBot: {
+      payload: Prisma.$CommunityBotPayload<ExtArgs>
+      fields: Prisma.CommunityBotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommunityBotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommunityBotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        findFirst: {
+          args: Prisma.CommunityBotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommunityBotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        findMany: {
+          args: Prisma.CommunityBotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>[]
+        }
+        create: {
+          args: Prisma.CommunityBotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        createMany: {
+          args: Prisma.CommunityBotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommunityBotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>[]
+        }
+        delete: {
+          args: Prisma.CommunityBotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        update: {
+          args: Prisma.CommunityBotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommunityBotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommunityBotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommunityBotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommunityBotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunityBotPayload>
+        }
+        aggregate: {
+          args: Prisma.CommunityBotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommunityBot>
+        }
+        groupBy: {
+          args: Prisma.CommunityBotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunityBotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommunityBotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunityBotCountAggregateOutputType> | number
+        }
+      }
+    }
+    BotAccess: {
+      payload: Prisma.$BotAccessPayload<ExtArgs>
+      fields: Prisma.BotAccessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BotAccessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BotAccessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        findFirst: {
+          args: Prisma.BotAccessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BotAccessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        findMany: {
+          args: Prisma.BotAccessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>[]
+        }
+        create: {
+          args: Prisma.BotAccessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        createMany: {
+          args: Prisma.BotAccessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BotAccessCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>[]
+        }
+        delete: {
+          args: Prisma.BotAccessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        update: {
+          args: Prisma.BotAccessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        deleteMany: {
+          args: Prisma.BotAccessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BotAccessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BotAccessUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>[]
+        }
+        upsert: {
+          args: Prisma.BotAccessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotAccessPayload>
+        }
+        aggregate: {
+          args: Prisma.BotAccessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBotAccess>
+        }
+        groupBy: {
+          args: Prisma.BotAccessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BotAccessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BotAccessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BotAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExpRule: {
+      payload: Prisma.$ExpRulePayload<ExtArgs>
+      fields: Prisma.ExpRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExpRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExpRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        findFirst: {
+          args: Prisma.ExpRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExpRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        findMany: {
+          args: Prisma.ExpRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>[]
+        }
+        create: {
+          args: Prisma.ExpRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        createMany: {
+          args: Prisma.ExpRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExpRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>[]
+        }
+        delete: {
+          args: Prisma.ExpRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        update: {
+          args: Prisma.ExpRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.ExpRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExpRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExpRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.ExpRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpRulePayload>
+        }
+        aggregate: {
+          args: Prisma.ExpRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExpRule>
+        }
+        groupBy: {
+          args: Prisma.ExpRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExpRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExpCooldown: {
+      payload: Prisma.$ExpCooldownPayload<ExtArgs>
+      fields: Prisma.ExpCooldownFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExpCooldownFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExpCooldownFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        findFirst: {
+          args: Prisma.ExpCooldownFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExpCooldownFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        findMany: {
+          args: Prisma.ExpCooldownFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>[]
+        }
+        create: {
+          args: Prisma.ExpCooldownCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        createMany: {
+          args: Prisma.ExpCooldownCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExpCooldownCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>[]
+        }
+        delete: {
+          args: Prisma.ExpCooldownDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        update: {
+          args: Prisma.ExpCooldownUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExpCooldownDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExpCooldownUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExpCooldownUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExpCooldownUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpCooldownPayload>
+        }
+        aggregate: {
+          args: Prisma.ExpCooldownAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExpCooldown>
+        }
+        groupBy: {
+          args: Prisma.ExpCooldownGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpCooldownGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExpCooldownCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpCooldownCountAggregateOutputType> | number
+        }
+      }
+    }
+    MemberExp: {
+      payload: Prisma.$MemberExpPayload<ExtArgs>
+      fields: Prisma.MemberExpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MemberExpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MemberExpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        findFirst: {
+          args: Prisma.MemberExpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MemberExpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        findMany: {
+          args: Prisma.MemberExpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>[]
+        }
+        create: {
+          args: Prisma.MemberExpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        createMany: {
+          args: Prisma.MemberExpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MemberExpCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>[]
+        }
+        delete: {
+          args: Prisma.MemberExpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        update: {
+          args: Prisma.MemberExpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        deleteMany: {
+          args: Prisma.MemberExpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MemberExpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MemberExpUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>[]
+        }
+        upsert: {
+          args: Prisma.MemberExpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MemberExpPayload>
+        }
+        aggregate: {
+          args: Prisma.MemberExpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMemberExp>
+        }
+        groupBy: {
+          args: Prisma.MemberExpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MemberExpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MemberExpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MemberExpCountAggregateOutputType> | number
+        }
+      }
+    }
     Community: {
       payload: Prisma.$CommunityPayload<ExtArgs>
       fields: Prisma.CommunityFieldRefs
@@ -4417,6 +4792,63 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const CommunityBotScalarFieldEnum = {
+  communityId: 'communityId',
+  discordGuildId: 'discordGuildId',
+  discordGuildName: 'discordGuildName',
+  twitchUserId: 'twitchUserId',
+  twitchLogin: 'twitchLogin',
+  twitchSubscriptionId: 'twitchSubscriptionId',
+  expEnabled: 'expEnabled',
+  createdAt: 'createdAt'
+} as const
+
+export type CommunityBotScalarFieldEnum = (typeof CommunityBotScalarFieldEnum)[keyof typeof CommunityBotScalarFieldEnum]
+
+
+export const BotAccessScalarFieldEnum = {
+  userId: 'userId',
+  communityId: 'communityId',
+  createdAt: 'createdAt'
+} as const
+
+export type BotAccessScalarFieldEnum = (typeof BotAccessScalarFieldEnum)[keyof typeof BotAccessScalarFieldEnum]
+
+
+export const ExpRuleScalarFieldEnum = {
+  id: 'id',
+  communityId: 'communityId',
+  platform: 'platform',
+  channelId: 'channelId',
+  channelName: 'channelName',
+  amount: 'amount',
+  waitMinutes: 'waitMinutes',
+  enabled: 'enabled'
+} as const
+
+export type ExpRuleScalarFieldEnum = (typeof ExpRuleScalarFieldEnum)[keyof typeof ExpRuleScalarFieldEnum]
+
+
+export const ExpCooldownScalarFieldEnum = {
+  ruleId: 'ruleId',
+  accountId: 'accountId',
+  countedAt: 'countedAt'
+} as const
+
+export type ExpCooldownScalarFieldEnum = (typeof ExpCooldownScalarFieldEnum)[keyof typeof ExpCooldownScalarFieldEnum]
+
+
+export const MemberExpScalarFieldEnum = {
+  communityId: 'communityId',
+  platform: 'platform',
+  accountId: 'accountId',
+  name: 'name',
+  exp: 'exp'
+} as const
+
+export type MemberExpScalarFieldEnum = (typeof MemberExpScalarFieldEnum)[keyof typeof MemberExpScalarFieldEnum]
+
+
 export const CommunityScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -5166,6 +5598,14 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -5173,14 +5613,6 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -5225,20 +5657,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -5249,6 +5667,34 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AuthProvider'
+ */
+export type EnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthProvider'>
+    
+
+
+/**
+ * Reference to a field of type 'AuthProvider[]'
+ */
+export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthProvider[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -5477,20 +5923,6 @@ export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
 
 
 /**
- * Reference to a field of type 'AuthProvider'
- */
-export type EnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthProvider'>
-    
-
-
-/**
- * Reference to a field of type 'AuthProvider[]'
- */
-export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthProvider[]'>
-    
-
-
-/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -5582,6 +6014,11 @@ export type PrismaClientOptions = ({
   omit?: GlobalOmitConfig
 }
 export type GlobalOmitConfig = {
+  communityBot?: Prisma.CommunityBotOmit
+  botAccess?: Prisma.BotAccessOmit
+  expRule?: Prisma.ExpRuleOmit
+  expCooldown?: Prisma.ExpCooldownOmit
+  memberExp?: Prisma.MemberExpOmit
   community?: Prisma.CommunityOmit
   membership?: Prisma.MembershipOmit
   railFolder?: Prisma.RailFolderOmit

@@ -1,13 +1,6 @@
-import {
-  TwitchAppToken,
-  twitchCredentials,
-} from '../../src/common/twitch-app-token';
+import { twitchCredentials } from '../../src/common/twitch-app-token';
 
 const ID = 'https://id.twitch.tv/oauth2';
-const HELIX = 'https://api.twitch.tv/helix';
-
-const callback = process.argv[2];
-const secret = process.env.TWITCH_EVENTSUB_SECRET;
 const credentials = twitchCredentials();
 
 async function authorize(who: string, scopes: string) {
@@ -52,40 +45,15 @@ async function authorize(who: string, scopes: string) {
 }
 
 async function main() {
-  if (!callback?.startsWith('https://')) {
-    throw new Error('Pass the https address of /twitch/events');
-  }
-  if (!credentials || !secret) {
-    throw new Error(
-      'TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET and TWITCH_EVENTSUB_SECRET must be set',
-    );
+  if (!credentials) {
+    throw new Error('TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET must be set');
   }
 
   const bot = await authorize(
     'the bot',
     'user:read:chat user:write:chat user:bot',
   );
-  const channel = await authorize('the channel’s owner', 'channel:bot');
-
-  const response = await fetch(`${HELIX}/eventsub/subscriptions`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${await new TwitchAppToken().get(credentials)}`,
-      'Client-Id': credentials.clientId,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      type: 'channel.chat.message',
-      version: '1',
-      condition: { broadcaster_user_id: channel.id, user_id: bot.id },
-      transport: { method: 'webhook', callback, secret },
-    }),
-  });
-  if (!response.ok) {
-    const { message } = await response.json();
-    throw new Error(`Twitch refused the subscription: ${message}`);
-  }
-  console.log(`\n✅ ${bot.login} now listens in ${channel.login}’s chat`);
+  console.log(`\n👉 Set TWITCH_BOT_USER_ID to ${bot.id}`);
 }
 
 main().catch((error) => {

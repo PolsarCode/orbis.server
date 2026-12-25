@@ -34,6 +34,9 @@ model Community {
   forumPosts             ForumPost[]
   reposts                Repost[]
   facebookMilestonePosts FacebookMilestonePost[]
+  bot                    CommunityBot?
+  expRules               ExpRule[]
+  memberExp              MemberExp[]
 
   @@index([ownerId])
 }
@@ -50,6 +53,7 @@ model Membership {
   community          Community        @relation(fields: [communityId], references: [id], onDelete: Cascade)
   folder             RailFolder?      @relation(fields: [folderId], references: [id], onDelete: SetNull)
   roles              MembershipRole[]
+  botAccess          BotAccess?
 
   @@id([userId, communityId])
   @@index([communityId])

@@ -1,0 +1,110 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  DefaultValuePipe,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseEnumPipe,
+  ParseIntPipe,
+  Put,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { AuthProvider } from '../../prisma/generated/client';
+import { JwtAuthGuard } from '../auth/jwt.guard';
+import { MINUTE, RateLimit } from '../common/throttle';
+import { UserId } from '../common/user-id';
+import { CommunityMemberGuard } from '../communities/community-member.guard';
+import { BotService } from './bot.service';
+import { SaveExpDto } from './dto/save-exp.dto';
+
+const MAX_PAGE = 10_000;
+
+@Controller('communities/:communityId/bot')
+@UseGuards(JwtAuthGuard, CommunityMemberGuard)
+export class BotController {
+  constructor(private readonly bots: BotService) {}
+
+  @Get()
+  find(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ) {
+    return this.bots.find(userId, communityId);
+  }
+
+  @RateLimit(30, MINUTE)
+  @Get('channels')
+  channels(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ) {
+    return this.bots.channels(userId, communityId);
+  }
+
+  @RateLimit(30, MINUTE)
+  @Put('exp')
+  saveExp(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Body() settings: SaveExpDto,
+  ) {
+    return this.bots.saveExp(userId, communityId, settings);
+  }
+
+  @Get('members')
+  members(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+  ) {
+    if (page < 1 || page > MAX_PAGE) {
+      throw new BadRequestException('Invalid page');
+    }
+    return this.bots.members(userId, communityId, page);
+  }
+
+  @Get('access')
+  accessList(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ) {
+    return this.bots.accessList(userId, communityId);
+  }
+
+  @RateLimit(60, MINUTE)
+  @Put('access/:adminId')
+  @HttpCode(204)
+  allow(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Param('adminId', ParseIntPipe) adminId: number,
+  ): Promise<void> {
+    return this.bots.allow(userId, communityId, adminId);
+  }
+
+  @RateLimit(60, MINUTE)
+  @Delete('access/:adminId')
+  @HttpCode(204)
+  disallow(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Param('adminId', ParseIntPipe) adminId: number,
+  ): Promise<void> {
+    return this.bots.disallow(userId, communityId, adminId);
+  }
+
+  @RateLimit(10, MINUTE)
+  @Delete('connections/:platform')
+  @HttpCode(204)
+  disconnect(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Param('platform', new ParseEnumPipe(AuthProvider)) platform: AuthProvider,
+  ): Promise<void> {
+    return this.bots.disconnect(userId, communityId, platform);
+  }
+}

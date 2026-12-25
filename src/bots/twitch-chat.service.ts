@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OAUTH_TIMEOUT_MS } from '../auth/oauth/oauth-providers';
-import { TwitchAppToken, twitchCredentials } from '../common/twitch-app-token';
+import { TwitchAppToken } from '../common/twitch-app-token';
+import { helix } from './twitch-api';
 
 export type TwitchReply = {
   broadcaster_id: string;
@@ -16,23 +16,12 @@ export class TwitchChatService {
 
   async send(reply: TwitchReply) {
     try {
-      const credentials = twitchCredentials();
-      if (!credentials) throw new Error('Twitch isn’t set up');
-
-      const response = await fetch(
-        'https://api.twitch.tv/helix/chat/messages',
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${await this.appToken.get(credentials)}`,
-            'Client-Id': credentials.clientId,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(reply),
-          signal: AbortSignal.timeout(OAUTH_TIMEOUT_MS),
-        },
+      const response = await helix(
+        this.appToken,
+        '/chat/messages',
+        'POST',
+        reply,
       );
-      if (response.status === 401) this.appToken.clear();
       if (!response.ok) throw new Error(`Twitch answered ${response.status}`);
     } catch (error) {
       this.logger.warn(`Twitch reply failed: ${(error as Error).message}`);

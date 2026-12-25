@@ -12,7 +12,16 @@ import { ExploreCommunitiesDto } from './dto/explore-communities.dto';
 import { UpdateCommunityDto } from './dto/update-community.dto';
 import { ADMINISTRATOR, CommunityRole, isAdministrator } from './permissions';
 import { MAX_INT } from './community-member.guard';
-import { Community as CommunityModel } from '../../prisma/generated/client';
+import {
+  AuthProvider,
+  Community as CommunityModel,
+} from '../../prisma/generated/client';
+import { assertBotAccess, canUseBot } from '../bots/bot-access';
+import {
+  connectionSelect,
+  disconnectBot,
+  releaseBot,
+} from '../bots/bot-connections';
 import { Author, author, presenceUser } from '../common/author';
 import { StorageService } from '../storage/storage.service';
 import {
@@ -499,17 +508,26 @@ export class CommunitiesService {
     }
   }
 
-  async findForMember(
-    userId: number,
-  ): Promise<(CommunityModel & { live: boolean; role: CommunityRole })[]> {
+  async findForMember(userId: number): Promise<
+    (CommunityModel & {
+      live: boolean;
+      role: CommunityRole;
+      canUseBot: boolean;
+    })[]
+  > {
     const memberships = await this.prisma.membership.findMany({
       where: { userId },
       orderBy: [{ position: 'asc' }, { joinedAt: 'asc' }],
-      include: { community: true, roles: rolePermissions },
+      include: {
+        community: true,
+        roles: rolePermissions,
+        botAccess: { select: { userId: true } },
+      },
     });
 
-    return memberships.map(({ community, roles }) => ({
+    return memberships.map(({ community, roles, botAccess }) => ({
       ...community,
+      canUseBot: canUseBot(userId, community.ownerId, { roles, botAccess }),
       role: memberRole(userId, community.ownerId, roles),
       live:
         community.showTwitchLive && this.presence.isCommunityLive(community.id),
@@ -546,6 +564,7 @@ export class CommunitiesService {
     channel: { id: string; login: string },
   ) {
     await this.requireRole(userId, communityId, 'admin');
+    await this.releaseBot(userId, communityId, 'twitch', channel.id);
     await this.prisma.community.update({
       where: { id: communityId },
       data: { twitchUserId: channel.id, twitchLogin: channel.login },
@@ -558,6 +577,7 @@ export class CommunitiesService {
     server: { id: string; name: string },
   ): Promise<DiscordWidget> {
     await this.requireRole(userId, communityId, 'admin');
+    await this.releaseBot(userId, communityId, 'discord', server.id);
     await this.prisma.community.update({
       where: { id: communityId },
       data: { discordGuildId: server.id, discordGuildName: server.name },
@@ -601,6 +621,7 @@ export class CommunitiesService {
 
   async disconnectDiscord(userId: number, communityId: number) {
     await this.requireRole(userId, communityId, 'admin');
+    await this.releaseBot(userId, communityId, 'discord');
     await this.prisma.community.update({
       where: { id: communityId },
       data: { discordGuildId: null, discordGuildName: null },
@@ -609,11 +630,29 @@ export class CommunitiesService {
 
   async disconnectTwitch(userId: number, communityId: number) {
     await this.requireRole(userId, communityId, 'admin');
+    await this.releaseBot(userId, communityId, 'twitch');
     await this.prisma.community.update({
       where: { id: communityId },
       data: { twitchUserId: null, twitchLogin: null },
     });
     await this.presence.stopCommunityLive(communityId);
+  }
+
+  private async releaseBot(
+    userId: number,
+    communityId: number,
+    platform: AuthProvider,
+    keepId?: string,
+  ) {
+    const bot = await this.prisma.communityBot.findUnique({
+      where: { communityId },
+      select: connectionSelect,
+    });
+    const current =
+      platform === 'discord' ? bot?.discordGuildId : bot?.twitchUserId;
+    if (!current || current === keepId) return;
+    await assertBotAccess(this.prisma, userId, communityId);
+    await disconnectBot(this.prisma, communityId, platform);
   }
 
   async nextRailPosition(userId: number): Promise<number> {
@@ -1003,6 +1042,10 @@ export class CommunitiesService {
         this.prisma.discordChartChannel.findUnique(webhooks),
       ])
     ).filter((channel) => channel !== null);
+    const bot = await this.prisma.communityBot.findUnique({
+      where: { communityId },
+      select: connectionSelect,
+    });
     const postIds = (
       await this.prisma.post.findMany({
         where: { communityId },
@@ -1056,6 +1099,10 @@ export class CommunitiesService {
         id: channel.webhookId,
         token: channel.webhookToken,
       }).catch(() => {});
+    }
+    if (bot) {
+      await releaseBot(bot, 'discord');
+      await releaseBot(bot, 'twitch');
     }
     await this.storage.deleteUrl(community.iconUrl);
     await this.storage.deleteUrl(community.coverUrl);
@@ -1126,6 +1173,9 @@ export class CommunitiesService {
     } else {
       await this.prisma.membershipRole.deleteMany({
         where: { userId: targetId, communityId, roleId: { in: adminRoleIds } },
+      });
+      await this.prisma.botAccess.deleteMany({
+        where: { userId: targetId, communityId },
       });
     }
 

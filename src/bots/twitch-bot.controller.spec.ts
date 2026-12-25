@@ -1,27 +1,41 @@
 import { RawBodyRequest, UnauthorizedException } from '@nestjs/common';
 import { createHmac } from 'crypto';
 import type { Request } from 'express';
+import { BotService } from './bot.service';
+import { ExpService } from './exp.service';
 import { TwitchBotController } from './twitch-bot.controller';
 import { TwitchChatService } from './twitch-chat.service';
 
 const secret = 'a-test-secret';
 const id = 'message-1';
 
-function chat(text: string) {
+function chat(text: string, event: object = {}) {
   return {
     subscription: {
       type: 'channel.chat.message',
       condition: { broadcaster_user_id: '10', user_id: '20' },
     },
-    event: { broadcaster_user_id: '10', message_id: 'abc', message: { text } },
+    event: {
+      broadcaster_user_id: '10',
+      chatter_user_id: '30',
+      chatter_user_name: 'Milo',
+      source_broadcaster_user_id: null,
+      message_id: 'abc',
+      message: { text },
+      ...event,
+    },
   };
 }
 
 describe('TwitchBotController', () => {
   const original = process.env.TWITCH_EVENTSUB_SECRET;
   const service = { send: jest.fn() };
+  const bots = { removedFromTwitch: jest.fn(() => Promise.resolve()) };
+  const exp = { count: jest.fn() };
   const controller = new TwitchBotController(
     service as unknown as TwitchChatService,
+    bots as unknown as BotService,
+    exp as unknown as ExpService,
   );
 
   function receive(
@@ -91,5 +105,36 @@ describe('TwitchBotController', () => {
     delete process.env.TWITCH_EVENTSUB_SECRET;
     expect(() => receive('notification', body)).toThrow(UnauthorizedException);
     expect(service.send).not.toHaveBeenCalled();
+  });
+
+  it('counts a chat message once Twitch says when it was sent', () => {
+    const timestamp = new Date().toISOString();
+    receive('notification', chat('hello'), { timestamp });
+
+    expect(exp.count).toHaveBeenCalledWith('twitch', '10', {
+      accountId: '30',
+      name: 'Milo',
+      channelId: '',
+      sentAt: new Date(timestamp),
+    });
+  });
+
+  it.each([
+    ['commands', chat('!ping')],
+    ['its own messages', chat('hello', { chatter_user_id: '20' })],
+    [
+      'messages shared from another channel',
+      chat('hello', { source_broadcaster_user_id: '99' }),
+    ],
+  ])('doesn’t count %s', (_, body) => {
+    receive('notification', body);
+    expect(exp.count).not.toHaveBeenCalled();
+  });
+
+  it('disconnects the channel when Twitch stops the subscription', () => {
+    receive('revocation', {
+      subscription: { id: 'sub-1', status: 'authorization_revoked' },
+    });
+    expect(bots.removedFromTwitch).toHaveBeenCalledWith('sub-1');
   });
 });

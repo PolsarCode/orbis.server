@@ -12,6 +12,7 @@ import { createHash, randomInt } from 'node:crypto';
 import { AuthProvider } from '../../../prisma/generated/client';
 import { isUniqueViolation } from '../../common/prisma-errors';
 import { webUrl } from '../../common/web-url';
+import { BotService } from '../../bots/bot.service';
 import { CommunitiesService } from '../../communities/communities.service';
 import { PresenceGateway } from '../../friends/presence.gateway';
 import { PrismaService } from '../../prisma.service';
@@ -25,6 +26,7 @@ import {
   OAUTH_TIMEOUT_MS,
   OAuthProfile,
   oauthProviders,
+  VIEW_CHANNELS,
 } from './oauth-providers';
 import { DiscordWidget } from '../../communities/discord-widget';
 import {
@@ -55,9 +57,13 @@ export type OAuthConnections = {
   }[];
 };
 
-export type CommunityTarget = 'channel' | 'charts';
+export type CommunityTarget = 'channel' | 'charts' | 'bot';
 
-export const COMMUNITY_TARGETS: CommunityTarget[] = ['channel', 'charts'];
+export const COMMUNITY_TARGETS: CommunityTarget[] = [
+  'channel',
+  'charts',
+  'bot',
+];
 
 type StateClaims = {
   provider: AuthProvider;
@@ -133,6 +139,14 @@ function incomingWebhook(webhook: unknown): IncomingWebhook | null {
   };
 }
 
+function addedGuild(guild: unknown): { id: string; name: string } | null {
+  if (!guild || typeof guild !== 'object') return null;
+  const { id, name } = guild as Record<string, unknown>;
+  return typeof id === 'string' && typeof name === 'string'
+    ? { id, name }
+    : null;
+}
+
 @Injectable()
 export class OAuthService {
   constructor(
@@ -144,6 +158,7 @@ export class OAuthService {
     private storage: StorageService,
     private discordChannel: DiscordChannelService,
     private discordCharts: DiscordChartService,
+    private bots: BotService,
   ) {}
 
   enabled(): AuthProvider[] {
@@ -182,12 +197,16 @@ export class OAuthService {
       redirect_uri: redirectUri(provider),
       response_type: 'code',
       scope:
-        target && config.channelScope
-          ? config.channelScope
-          : communityId !== null
-            ? (config.communityScope ?? config.scope)
-            : config.scope,
+        target === 'bot'
+          ? config.botScope
+          : target && config.channelScope
+            ? config.channelScope
+            : communityId !== null
+              ? (config.communityScope ?? config.scope)
+              : config.scope,
       state,
+      ...(target === 'bot' &&
+        provider === 'discord' && { permissions: VIEW_CHANNELS }),
     });
     return `${config.authorizeUrl}?${params}`;
   }
@@ -202,6 +221,17 @@ export class OAuthService {
     if (provider !== 'twitch' && provider !== 'discord') {
       throw new BadRequestException(
         'Communities can only connect Twitch or Discord',
+      );
+    }
+    if (target === 'bot') {
+      await this.bots.assertCanConnect(userId, communityId, provider);
+      return this.authorizeUrl(
+        provider,
+        nonce,
+        userId,
+        communityId,
+        'web',
+        target,
       );
     }
     if (target && provider !== 'discord') {
@@ -233,7 +263,7 @@ export class OAuthService {
     viewerId: number,
   ): Promise<OAuthResult> {
     const claims = this.verifyState(provider, state, nonce);
-    const { profile, accessToken, webhook } = await this.fetchProfile(
+    const { profile, accessToken, webhook, guild } = await this.fetchProfile(
       provider,
       code,
     );
@@ -243,6 +273,13 @@ export class OAuthService {
         throw new ForbiddenException(
           'Log in to the account you’re connecting, then try again.',
         );
+      }
+      if (claims.target === 'bot') {
+        await this.connectBot(viewerId, claims.communityId, provider, {
+          profile,
+          guild,
+        });
+        return { linked: provider, communityId: claims.communityId };
       }
       if (provider === 'discord' && claims.target) {
         await this.connectChannel(
@@ -543,11 +580,16 @@ export class OAuthService {
       });
       if (!response.ok)
         throw new Error(`Token request failed with ${response.status}`);
-      const { access_token: accessToken, webhook } = await response.json();
+      const {
+        access_token: accessToken,
+        webhook,
+        guild,
+      } = await response.json();
       return {
         profile: await config.profile(accessToken, clientId),
         accessToken: String(accessToken),
         webhook: incomingWebhook(webhook),
+        guild: addedGuild(guild),
       };
     } catch {
       throw new BadGatewayException(
@@ -601,6 +643,30 @@ export class OAuthService {
     }
 
     return null;
+  }
+
+  private async connectBot(
+    userId: number,
+    communityId: number,
+    provider: AuthProvider,
+    {
+      profile,
+      guild,
+    }: { profile: OAuthProfile; guild: { id: string; name: string } | null },
+  ) {
+    if (provider === 'twitch') {
+      await this.bots.connectTwitch(userId, communityId, {
+        id: profile.id,
+        login: profile.username,
+      });
+      return;
+    }
+    if (!guild) {
+      throw new BadGatewayException(
+        'Discord didn’t add the bot to a server. Please try again.',
+      );
+    }
+    await this.bots.connectDiscord(userId, communityId, guild);
   }
 
   private async connectChannel(

@@ -51,6 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  CommunityBot: 'CommunityBot',
+  BotAccess: 'BotAccess',
+  ExpRule: 'ExpRule',
+  ExpCooldown: 'ExpCooldown',
+  MemberExp: 'MemberExp',
   Community: 'Community',
   Membership: 'Membership',
   RailFolder: 'RailFolder',
@@ -120,6 +125,63 @@ export const TransactionIsolationLevel = {
 } as const
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const CommunityBotScalarFieldEnum = {
+  communityId: 'communityId',
+  discordGuildId: 'discordGuildId',
+  discordGuildName: 'discordGuildName',
+  twitchUserId: 'twitchUserId',
+  twitchLogin: 'twitchLogin',
+  twitchSubscriptionId: 'twitchSubscriptionId',
+  expEnabled: 'expEnabled',
+  createdAt: 'createdAt'
+} as const
+
+export type CommunityBotScalarFieldEnum = (typeof CommunityBotScalarFieldEnum)[keyof typeof CommunityBotScalarFieldEnum]
+
+
+export const BotAccessScalarFieldEnum = {
+  userId: 'userId',
+  communityId: 'communityId',
+  createdAt: 'createdAt'
+} as const
+
+export type BotAccessScalarFieldEnum = (typeof BotAccessScalarFieldEnum)[keyof typeof BotAccessScalarFieldEnum]
+
+
+export const ExpRuleScalarFieldEnum = {
+  id: 'id',
+  communityId: 'communityId',
+  platform: 'platform',
+  channelId: 'channelId',
+  channelName: 'channelName',
+  amount: 'amount',
+  waitMinutes: 'waitMinutes',
+  enabled: 'enabled'
+} as const
+
+export type ExpRuleScalarFieldEnum = (typeof ExpRuleScalarFieldEnum)[keyof typeof ExpRuleScalarFieldEnum]
+
+
+export const ExpCooldownScalarFieldEnum = {
+  ruleId: 'ruleId',
+  accountId: 'accountId',
+  countedAt: 'countedAt'
+} as const
+
+export type ExpCooldownScalarFieldEnum = (typeof ExpCooldownScalarFieldEnum)[keyof typeof ExpCooldownScalarFieldEnum]
+
+
+export const MemberExpScalarFieldEnum = {
+  communityId: 'communityId',
+  platform: 'platform',
+  accountId: 'accountId',
+  name: 'name',
+  exp: 'exp'
+} as const
+
+export type MemberExpScalarFieldEnum = (typeof MemberExpScalarFieldEnum)[keyof typeof MemberExpScalarFieldEnum]
 
 
 export const CommunityScalarFieldEnum = {
@@ -871,6 +933,14 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const JsonNullValueFilter = {
   DbNull: 'DbNull',
   JsonNull: 'JsonNull',
@@ -878,12 +948,4 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

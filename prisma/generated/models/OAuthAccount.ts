@@ -484,10 +484,6 @@ export type OAuthAccountUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.OAuthAccountScalarWhereInput | Prisma.OAuthAccountScalarWhereInput[]
 }
 
-export type EnumAuthProviderFieldUpdateOperationsInput = {
-  set?: $Enums.AuthProvider
-}
-
 export type OAuthAccountCreateWithoutUserInput = {
   provider: $Enums.AuthProvider
   providerAccountId: string

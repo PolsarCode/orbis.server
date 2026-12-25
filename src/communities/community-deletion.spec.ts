@@ -4,11 +4,17 @@ import { PrismaService } from '../prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { PresenceGateway } from '../friends/presence.gateway';
 import { TwitchLiveService } from '../friends/twitch-live.service';
+import { releaseBot } from '../bots/bot-connections';
 import { deleteWebhook } from '../discord-channel/discord-webhook';
 
 jest.mock('../discord-channel/discord-webhook', () => ({
   ...jest.requireActual('../discord-channel/discord-webhook'),
   deleteWebhook: jest.fn(() => Promise.resolve()),
+}));
+
+jest.mock('../bots/bot-connections', () => ({
+  ...jest.requireActual('../bots/bot-connections'),
+  releaseBot: jest.fn(() => Promise.resolve()),
 }));
 
 describe('Deleting a community', () => {
@@ -24,6 +30,7 @@ describe('Deleting a community', () => {
     contentReport: { deleteMany: jest.fn() },
     notification: { deleteMany: jest.fn() },
     community: { delete: jest.fn() },
+    communityBot: { findUnique: jest.fn() },
     $transaction: jest.fn((operations: unknown[]) => Promise.all(operations)),
   };
   const storage = { deleteUrl: jest.fn() };
@@ -43,6 +50,7 @@ describe('Deleting a community', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    prisma.communityBot.findUnique.mockResolvedValue(null);
     prisma.discordChannel.findUnique.mockResolvedValue(null);
     prisma.discordChartChannel.findUnique.mockResolvedValue(null);
     prisma.post.findMany.mockResolvedValue([{ id: 10 }, { id: 11 }]);
@@ -127,5 +135,20 @@ describe('Deleting a community', () => {
     );
     expect(prisma.community.delete).not.toHaveBeenCalled();
     expect(prisma.notification.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('takes the bot out of its Discord and Twitch', async () => {
+    ownedBy(1);
+    const bot = {
+      discordGuildId: '9',
+      twitchUserId: '10',
+      twitchSubscriptionId: 'sub',
+    };
+    prisma.communityBot.findUnique.mockResolvedValue(bot);
+
+    await service.remove(1, 3);
+
+    expect(releaseBot).toHaveBeenCalledWith(bot, 'discord');
+    expect(releaseBot).toHaveBeenCalledWith(bot, 'twitch');
   });
 });

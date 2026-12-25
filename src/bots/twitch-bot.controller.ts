@@ -11,7 +11,9 @@ import {
 } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
 import type { Request } from 'express';
+import { BotService } from './bot.service';
 import { runCommand } from './commands';
+import { ExpService } from './exp.service';
 import { TwitchChatService } from './twitch-chat.service';
 import { validTwitchSignature } from './twitch-signature';
 
@@ -20,7 +22,11 @@ import { validTwitchSignature } from './twitch-signature';
 export class TwitchBotController {
   private readonly logger = new Logger(TwitchBotController.name);
 
-  constructor(private chat: TwitchChatService) {}
+  constructor(
+    private chat: TwitchChatService,
+    private bots: BotService,
+    private exp: ExpService,
+  ) {}
 
   @Post()
   @HttpCode(200)
@@ -51,14 +57,36 @@ export class TwitchBotController {
       this.logger.warn(
         `Twitch stopped sending chat: ${body.subscription.status}`,
       );
+      void this.bots
+        .removedFromTwitch(body.subscription.id)
+        .catch((error: Error) => this.logger.warn(error.message));
     }
     if (
       type === 'notification' &&
       body.subscription.type === 'channel.chat.message'
     ) {
       this.answer(body);
+      this.count(body, new Date(timestamp));
     }
     return '';
+  }
+
+  private count({ subscription, event }: Request['body'], sentAt: Date) {
+    const channelId = event.broadcaster_user_id;
+    const sharedFrom = event.source_broadcaster_user_id;
+    if (
+      event.chatter_user_id === subscription.condition.user_id ||
+      (sharedFrom && sharedFrom !== channelId) ||
+      event.message.text.trim().startsWith('!')
+    ) {
+      return;
+    }
+    void this.exp.count('twitch', channelId, {
+      accountId: event.chatter_user_id,
+      name: event.chatter_user_name,
+      channelId: '',
+      sentAt,
+    });
   }
 
   private answer({ subscription, event }: Request['body']) {
