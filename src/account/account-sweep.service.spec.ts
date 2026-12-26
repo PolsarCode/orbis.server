@@ -48,6 +48,7 @@ describe('Deleting accounts whose grace period is over', () => {
     invite: { updateMany: jest.fn() },
     oAuthAccount: { findMany: jest.fn() },
     memberExp: { deleteMany: jest.fn() },
+    chatActivity: { deleteMany: jest.fn() },
     expCooldown: { deleteMany: jest.fn() },
     notification: { deleteMany: jest.fn() },
     $transaction: jest.fn((work: unknown) =>
@@ -176,6 +177,9 @@ describe('Deleting accounts whose grace period is over', () => {
       where: { actorId: 7 },
     });
     expect(prisma.memberExp.deleteMany).toHaveBeenCalledWith({
+      where: { platform: 'discord', accountId: '30' },
+    });
+    expect(prisma.chatActivity.deleteMany).toHaveBeenCalledWith({
       where: { platform: 'discord', accountId: '30' },
     });
     expect(prisma.expCooldown.deleteMany).toHaveBeenCalledWith({

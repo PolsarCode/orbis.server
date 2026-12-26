@@ -151,6 +151,9 @@ export class AccountSweepService implements OnModuleInit, OnModuleDestroy {
         this.prisma.memberExp.deleteMany({
           where: { platform: provider, accountId: providerAccountId },
         }),
+        this.prisma.chatActivity.deleteMany({
+          where: { platform: provider, accountId: providerAccountId },
+        }),
         this.prisma.expCooldown.deleteMany({
           where: {
             accountId: providerAccountId,

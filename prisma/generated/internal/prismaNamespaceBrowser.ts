@@ -56,6 +56,7 @@ export const ModelName = {
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
+  ChatActivity: 'ChatActivity',
   Community: 'Community',
   Membership: 'Membership',
   RailFolder: 'RailFolder',
@@ -182,6 +183,18 @@ export const MemberExpScalarFieldEnum = {
 } as const
 
 export type MemberExpScalarFieldEnum = (typeof MemberExpScalarFieldEnum)[keyof typeof MemberExpScalarFieldEnum]
+
+
+export const ChatActivityScalarFieldEnum = {
+  communityId: 'communityId',
+  hour: 'hour',
+  platform: 'platform',
+  accountId: 'accountId',
+  messages: 'messages',
+  exp: 'exp'
+} as const
+
+export type ChatActivityScalarFieldEnum = (typeof ChatActivityScalarFieldEnum)[keyof typeof ChatActivityScalarFieldEnum]
 
 
 export const CommunityScalarFieldEnum = {

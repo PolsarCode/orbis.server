@@ -43,6 +43,11 @@ export type ExpCooldown = Prisma.ExpCooldownModel
  */
 export type MemberExp = Prisma.MemberExpModel
 /**
+ * Model ChatActivity
+ * 
+ */
+export type ChatActivity = Prisma.ChatActivityModel
+/**
  * Model Community
  * 
  */

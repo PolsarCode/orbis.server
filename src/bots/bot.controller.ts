@@ -18,6 +18,7 @@ import { JwtAuthGuard } from '../auth/jwt.guard';
 import { MINUTE, RateLimit } from '../common/throttle';
 import { UserId } from '../common/user-id';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
+import { ACTIVITY_RANGES, ActivityService } from './activity.service';
 import { BotService } from './bot.service';
 import { SaveExpDto } from './dto/save-exp.dto';
 
@@ -26,7 +27,10 @@ const MAX_PAGE = 10_000;
 @Controller('communities/:communityId/bot')
 @UseGuards(JwtAuthGuard, CommunityMemberGuard)
 export class BotController {
-  constructor(private readonly bots: BotService) {}
+  constructor(
+    private readonly bots: BotService,
+    private readonly activity: ActivityService,
+  ) {}
 
   @Get()
   find(
@@ -65,6 +69,20 @@ export class BotController {
       throw new BadRequestException('Invalid page');
     }
     return this.bots.members(userId, communityId, page);
+  }
+
+  @RateLimit(60, MINUTE)
+  @Get('activity')
+  chatActivity(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Query('days', new DefaultValuePipe(30), ParseIntPipe) days: number,
+    @Query('timeZone', new DefaultValuePipe('UTC')) timeZone: string,
+  ) {
+    if (!ACTIVITY_RANGES.includes(days)) {
+      throw new BadRequestException('Invalid range');
+    }
+    return this.activity.find(userId, communityId, days, timeZone);
   }
 
   @Get('access')

@@ -21,6 +21,7 @@ describe('Downloading your data', () => {
     conversation: { findMany: jest.fn() },
     oAuthAccount: { findMany: jest.fn() },
     memberExp: { findMany: jest.fn() },
+    chatActivity: { findMany: jest.fn() },
   };
   const service = new AccountExportService(prisma as unknown as PrismaService);
 
@@ -66,6 +67,7 @@ describe('Downloading your data', () => {
         community: { id: 3, name: 'Leaf' },
       },
     ]);
+    prisma.chatActivity.findMany.mockResolvedValue([]);
     prisma.post.findMany.mockResolvedValue([
       {
         id: 1,
@@ -225,6 +227,7 @@ describe('Downloading your data', () => {
       'friends',
       'communities',
       'chatExp',
+      'chatActivity',
     ]);
     expect(data.exportedAt).toBe('2026-11-07T12:00:00.000Z');
     expect(data.profile).toMatchObject({

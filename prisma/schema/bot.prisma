@@ -54,3 +54,16 @@ model MemberExp {
   @@id([communityId, platform, accountId])
   @@index([platform, accountId])
 }
+
+model ChatActivity {
+  communityId Int
+  hour        DateTime
+  platform    AuthProvider
+  accountId   String
+  messages    Int          @default(0)
+  exp         Int          @default(0)
+  community   Community    @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@id([communityId, hour, platform, accountId])
+  @@index([platform, accountId, hour])
+}

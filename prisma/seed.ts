@@ -3048,6 +3048,27 @@ async function main() {
           platform: 'twitch' as const,
         })),
       });
+      const thisHour = Math.floor(Date.now() / 3_600_000) * 3_600_000;
+      await prisma.chatActivity.createMany({
+        data: Array.from({ length: 90 }, (_, day) =>
+          [
+            ['discord', '100000000000000001', 14, 40],
+            ['discord', '100000000000000002', 9, 25],
+            ['discord', '100000000000000003', 7, 20],
+            ['twitch', '200000001', 3, 6],
+            ['twitch', '200000002', 8, 15],
+          ]
+            .filter((_, person) => (day + person) % 4 !== 0)
+            .map(([platform, accountId, messages, exp], person) => ({
+              communityId: created.id,
+              hour: new Date(thisHour - day * 86_400_000),
+              platform: platform as 'discord' | 'twitch',
+              accountId: String(accountId),
+              messages: Number(messages) + ((day * 7 + person * 5) % 11),
+              exp: Number(exp),
+            })),
+        ).flat(),
+      });
       const alphabet =
         'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
       await prisma.invite.create({

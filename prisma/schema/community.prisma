@@ -37,6 +37,7 @@ model Community {
   bot                    CommunityBot?
   expRules               ExpRule[]
   memberExp              MemberExp[]
+  chatActivity           ChatActivity[]
 
   @@index([ownerId])
 }

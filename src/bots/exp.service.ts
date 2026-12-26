@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { AuthProvider } from '../../prisma/generated/client';
 import { MINUTE } from '../common/throttle';
 import { PrismaService } from '../prisma.service';
+import { ActivityService, startOfHour } from './activity.service';
 
 const RULES_TTL_MS = 30_000;
 const RECENT_LIMIT = 10_000;
@@ -21,7 +22,11 @@ type Rule = {
   enabled: boolean;
 };
 
-type Server = { communityId: number; rules: Rule[] } | null;
+type Server = {
+  communityId: number;
+  expEnabled: boolean;
+  rules: Rule[];
+} | null;
 
 @Injectable()
 export class ExpService {
@@ -32,7 +37,10 @@ export class ExpService {
   >();
   private readonly recent = new Map<string, number>();
 
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private activity: ActivityService,
+  ) {}
 
   forget() {
     this.servers.clear();
@@ -43,6 +51,13 @@ export class ExpService {
     try {
       const server = await this.server(platform, serverId);
       if (!server) return;
+      this.activity.add(
+        platform,
+        server.communityId,
+        message.accountId,
+        message.sentAt,
+      );
+      if (!server.expEnabled) return;
       const rule =
         server.rules.find(({ channelId }) => channelId === message.channelId) ??
         server.rules.find(({ channelId }) => channelId === '');
@@ -66,6 +81,7 @@ export class ExpService {
     { accountId, name, sentAt }: ChatMessage,
   ) {
     const time = sentAt.toISOString();
+    const hour = startOfHour(sentAt).toISOString();
     await this.prisma.$executeRaw`
       WITH claimed AS (
         INSERT INTO "ExpCooldown" ("ruleId", "accountId", "countedAt")
@@ -75,6 +91,16 @@ export class ExpService {
         WHERE "ExpCooldown"."countedAt"
           <= EXCLUDED."countedAt" - make_interval(mins => ${rule.waitMinutes}::int)
         RETURNING 1
+      ),
+      earned AS (
+        INSERT INTO "ChatActivity"
+          ("communityId", "hour", "platform", "accountId", "exp")
+        SELECT ${communityId}::int, ${hour}::text::timestamp,
+          ${platform}::text::"AuthProvider", ${accountId}::text,
+          ${rule.amount}::int
+        FROM claimed
+        ON CONFLICT ("communityId", "hour", "platform", "accountId") DO UPDATE
+        SET "exp" = "ChatActivity"."exp" + EXCLUDED."exp"
       )
       INSERT INTO "MemberExp"
         ("communityId", "platform", "accountId", "name", "exp")
@@ -124,9 +150,11 @@ export class ExpService {
         },
       },
     });
-    const server = bot?.expEnabled
-      ? { communityId: bot.communityId, rules: bot.community.expRules }
-      : null;
+    const server = bot && {
+      communityId: bot.communityId,
+      expEnabled: bot.expEnabled,
+      rules: bot.community.expRules,
+    };
     this.servers.set(key, { server, expiresAt: Date.now() + RULES_TTL_MS });
     return server;
   }

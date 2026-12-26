@@ -389,6 +389,7 @@ export const ModelName = {
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
+  ChatActivity: 'ChatActivity',
   Community: 'Community',
   Membership: 'Membership',
   RailFolder: 'RailFolder',
@@ -457,7 +458,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "communityBot" | "botAccess" | "expRule" | "expCooldown" | "memberExp" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
+    modelProps: "communityBot" | "botAccess" | "expRule" | "expCooldown" | "memberExp" | "chatActivity" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -828,6 +829,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.MemberExpCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.MemberExpCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChatActivity: {
+      payload: Prisma.$ChatActivityPayload<ExtArgs>
+      fields: Prisma.ChatActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        findMany: {
+          args: Prisma.ChatActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>[]
+        }
+        create: {
+          args: Prisma.ChatActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        createMany: {
+          args: Prisma.ChatActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        update: {
+          args: Prisma.ChatActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatActivity>
+        }
+        groupBy: {
+          args: Prisma.ChatActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatActivityCountAggregateOutputType> | number
         }
       }
     }
@@ -4849,6 +4924,18 @@ export const MemberExpScalarFieldEnum = {
 export type MemberExpScalarFieldEnum = (typeof MemberExpScalarFieldEnum)[keyof typeof MemberExpScalarFieldEnum]
 
 
+export const ChatActivityScalarFieldEnum = {
+  communityId: 'communityId',
+  hour: 'hour',
+  platform: 'platform',
+  accountId: 'accountId',
+  messages: 'messages',
+  exp: 'exp'
+} as const
+
+export type ChatActivityScalarFieldEnum = (typeof ChatActivityScalarFieldEnum)[keyof typeof ChatActivityScalarFieldEnum]
+
+
 export const CommunityScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -6019,6 +6106,7 @@ export type GlobalOmitConfig = {
   expRule?: Prisma.ExpRuleOmit
   expCooldown?: Prisma.ExpCooldownOmit
   memberExp?: Prisma.MemberExpOmit
+  chatActivity?: Prisma.ChatActivityOmit
   community?: Prisma.CommunityOmit
   membership?: Prisma.MembershipOmit
   railFolder?: Prisma.RailFolderOmit

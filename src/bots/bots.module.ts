@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
 import { PrismaService } from '../prisma.service';
+import { ActivityService } from './activity.service';
 import { BotController } from './bot.controller';
 import { BotService } from './bot.service';
 import { DiscordBotController } from './discord-bot.controller';
@@ -12,6 +13,7 @@ import { TwitchChatService } from './twitch-chat.service';
 @Module({
   controllers: [BotController, DiscordBotController, TwitchBotController],
   providers: [
+    ActivityService,
     BotService,
     DiscordGatewayService,
     ExpService,

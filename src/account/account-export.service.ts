@@ -200,6 +200,22 @@ export class AccountExportService {
         community: { select: { id: true, name: true } },
       },
     });
+    const chatActivity = await this.prisma.chatActivity.findMany({
+      where: {
+        OR: linked.map(({ provider, providerAccountId }) => ({
+          platform: provider,
+          accountId: providerAccountId,
+        })),
+      },
+      orderBy: { hour: 'asc' },
+      select: {
+        platform: true,
+        hour: true,
+        messages: true,
+        exp: true,
+        community: { select: { id: true, name: true } },
+      },
+    });
 
     const conversations = await this.prisma.conversation.findMany({
       where: {
@@ -327,6 +343,7 @@ export class AccountExportService {
         }),
       ),
       chatExp,
+      chatActivity,
     };
   }
 }
