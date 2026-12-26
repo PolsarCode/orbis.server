@@ -30,6 +30,9 @@ function setup(banned: boolean) {
     communityBan: {
       findUnique: jest.fn().mockResolvedValue(banned ? { userId: 5 } : null),
     },
+    communityBot: { findUnique: jest.fn().mockResolvedValue(null) },
+    chatActivity: { findFirst: jest.fn().mockResolvedValue(null) },
+    memberExp: { findFirst: jest.fn().mockResolvedValue(null) },
     invite: {
       findFirst: jest.fn().mockResolvedValue({
         id: 3,

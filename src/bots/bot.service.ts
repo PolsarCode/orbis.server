@@ -14,6 +14,7 @@ import { PAGE_SIZE } from '../common/pagination';
 import { isUniqueViolation } from '../common/prisma-errors';
 import { isAdministrator } from '../communities/permissions';
 import { PrismaService } from '../prisma.service';
+import { blockedWith } from '../safety/blocks';
 import { assertBotAccess } from './bot-access';
 import { disconnectBot, disconnected } from './bot-connections';
 import {
@@ -46,6 +47,8 @@ type ExpRow = {
   name: string;
   exp: number;
 };
+
+export const MAX_PAGE = 10_000;
 
 @Injectable()
 export class BotService {
@@ -301,12 +304,34 @@ export class BotService {
     return this.find(userId, communityId);
   }
 
-  async members(
-    userId: number,
+  async members(userId: number, communityId: number, page: number) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    return this.topMembers(communityId, page);
+  }
+
+  async leaderboard(userId: number, communityId: number, page: number) {
+    const [blocked, hiding] = await Promise.all([
+      blockedWith(this.prisma, userId),
+      this.prisma.membership.findMany({
+        where: {
+          communityId,
+          showChatActivity: false,
+          userId: { not: userId },
+        },
+        select: { userId: true },
+      }),
+    ]);
+    return this.topMembers(communityId, page, [
+      ...blocked,
+      ...hiding.map((member) => member.userId),
+    ]);
+  }
+
+  private async topMembers(
     communityId: number,
     page: number,
+    hidden: number[] = [],
   ): Promise<{ items: ExpMember[]; nextPage: number | null }> {
-    await assertBotAccess(this.prisma, userId, communityId);
     const rows = await this.prisma.$queryRaw<ExpRow[]>`
       WITH people AS (
         SELECT m."userId", e."exp", e."name", e."platform"::text AS platform,
@@ -319,6 +344,7 @@ export class BotService {
         LEFT JOIN "Membership" m
           ON m."userId" = a."userId" AND m."communityId" = e."communityId"
         WHERE e."communityId" = ${communityId}
+          AND (a."userId" IS NULL OR a."userId" <> ALL(${hidden}::int[]))
       )
       SELECT "userId", outside AS platform, account AS "accountId",
         max("name") AS name, sum("exp")::float8 AS exp

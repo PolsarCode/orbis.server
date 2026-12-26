@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma.service';
 import { ActivityService } from './activity.service';
 import { BotController } from './bot.controller';
 import { BotService } from './bot.service';
+import { ChatActivityController } from './chat-activity.controller';
 import { DiscordBotController } from './discord-bot.controller';
 import { DiscordGatewayService } from './discord-gateway.service';
 import { ExpService } from './exp.service';
@@ -11,7 +12,12 @@ import { TwitchBotController } from './twitch-bot.controller';
 import { TwitchChatService } from './twitch-chat.service';
 
 @Module({
-  controllers: [BotController, DiscordBotController, TwitchBotController],
+  controllers: [
+    BotController,
+    ChatActivityController,
+    DiscordBotController,
+    TwitchBotController,
+  ],
   providers: [
     ActivityService,
     BotService,

@@ -19,10 +19,8 @@ import { MINUTE, RateLimit } from '../common/throttle';
 import { UserId } from '../common/user-id';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
 import { ACTIVITY_RANGES, ActivityService } from './activity.service';
-import { BotService } from './bot.service';
+import { BotService, MAX_PAGE } from './bot.service';
 import { SaveExpDto } from './dto/save-exp.dto';
-
-const MAX_PAGE = 10_000;
 
 @Controller('communities/:communityId/bot')
 @UseGuards(JwtAuthGuard, CommunityMemberGuard)

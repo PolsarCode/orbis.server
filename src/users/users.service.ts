@@ -38,6 +38,7 @@ import {
   PresenceGateway,
   PresenceStatus,
 } from '../friends/presence.gateway';
+import { ChatCommunity, chatCommunities } from '../bots/chat-communities';
 import { NextStream, TwitchLiveService } from '../friends/twitch-live.service';
 
 export type PublicUser = Omit<UserModel, 'password'>;
@@ -61,6 +62,7 @@ export type PublicProfile = {
   suspension?: ProfileSuspension | null;
   twoFactorEnabled?: boolean | null;
   hasClips: boolean;
+  chatCommunities: ChatCommunity[];
   twitchLogin: string | null;
   nextStream: NextStream | null;
   createdAt: Date;
@@ -486,6 +488,7 @@ export class UsersService {
         postCount: 0,
         communityCount: 0,
         communities: [],
+        chatCommunities: [],
         friends: [],
         library: [],
       };
@@ -493,7 +496,7 @@ export class UsersService {
 
     const [twitch] = user.oauthAccounts;
     const liveChannel = twitch?.showLive ? twitch : null;
-    const [friendships, posts, library, nextStream] = await Promise.all([
+    const [friendships, posts, library, nextStream, chat] = await Promise.all([
       this.prisma.friendship.findMany({
         where: {
           status: 'accepted',
@@ -526,6 +529,7 @@ export class UsersService {
       liveChannel
         ? this.twitch.nextStream(liveChannel.providerAccountId)
         : null,
+      chatCommunities(this.prisma, viewerId, user.id),
     ]);
     const steamOf = await loadSteamLinks(
       this.prisma,
@@ -561,6 +565,7 @@ export class UsersService {
       }),
       postCount: posts,
       communityCount: memberships.length,
+      chatCommunities: chat,
       library: library.map(({ steamAppId, ...entry }) => ({
         ...entry,
         steam: steamOf(user.id, steamAppId),

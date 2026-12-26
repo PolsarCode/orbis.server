@@ -4966,6 +4966,7 @@ export const MembershipScalarFieldEnum = {
   communityId: 'communityId',
   nickname: 'nickname',
   showLibraryUpdates: 'showLibraryUpdates',
+  showChatActivity: 'showChatActivity',
   position: 'position',
   folderId: 'folderId',
   joinedAt: 'joinedAt'

@@ -12,6 +12,9 @@ describe('Community details', () => {
     community: { findUnique: jest.fn() },
     membership: { findUnique: jest.fn(), update: jest.fn() },
     communityBan: { findUnique: jest.fn().mockResolvedValue(null) },
+    communityBot: { findUnique: jest.fn() },
+    chatActivity: { findFirst: jest.fn() },
+    memberExp: { findFirst: jest.fn() },
   };
   const twitch = { nextStream: jest.fn() };
   const service = new CommunitiesService(
@@ -43,6 +46,8 @@ describe('Community details', () => {
       live: false,
       nextStream: null,
       discord: null,
+      hasChatActivity: false,
+      hasLeaderboard: false,
     });
     expect(twitch.nextStream).not.toHaveBeenCalled();
   });
@@ -148,6 +153,47 @@ describe('Community details', () => {
     });
   });
 
+  it.each([
+    [{ discordGuildId: '9', expEnabled: true }, null, null, true, true],
+    [{ twitchUserId: '9', expEnabled: false }, null, null, true, false],
+    [{ expEnabled: true }, { communityId: 9 }, null, true, false],
+    [null, null, { communityId: 9 }, false, true],
+    [null, null, null, false, false],
+  ])(
+    'tells which chat features to show (%j, %j, %j)',
+    async (bot, activity, exp, hasChatActivity, hasLeaderboard) => {
+      prisma.community.findUnique.mockResolvedValue({
+        id: 9,
+        isPublic: true,
+        _count: { memberships: 3 },
+      });
+      prisma.membership.findUnique.mockResolvedValue({
+        community: { ownerId: 2 },
+        roles: [],
+        showChatActivity: false,
+      });
+      prisma.communityBot.findUnique.mockResolvedValueOnce(bot);
+      prisma.chatActivity.findFirst.mockResolvedValueOnce(activity);
+      prisma.memberExp.findFirst.mockResolvedValueOnce(exp);
+
+      await expect(service.findOne(1, 9)).resolves.toMatchObject({
+        showChatActivity: false,
+        hasChatActivity,
+        hasLeaderboard,
+      });
+    },
+  );
+
+  it('saves whether a member’s chat activity shows in the community', async () => {
+    await service.setShowChatActivity(4, 9, false);
+
+    expect(prisma.membership.update).toHaveBeenCalledWith({
+      where: { userId_communityId: { userId: 4, communityId: 9 } },
+      data: { showChatActivity: false },
+      select: { showChatActivity: true },
+    });
+  });
+
   it('saves a trimmed nickname for the member', async () => {
     prisma.membership.update.mockResolvedValue({ nickname: 'Navigator' });
 
@@ -176,6 +222,9 @@ describe('Community connection switches', () => {
     community: { findUnique: jest.fn(), update: jest.fn() },
     membership: { findUnique: jest.fn() },
     communityBan: { findUnique: jest.fn().mockResolvedValue(null) },
+    communityBot: { findUnique: jest.fn() },
+    chatActivity: { findFirst: jest.fn() },
+    memberExp: { findFirst: jest.fn() },
   };
   const presence = {
     isCommunityLive: jest.fn(() => true),

@@ -31,6 +31,7 @@ import { UpdateRailLayoutDto } from './dto/update-rail-layout.dto';
 import { SearchCommunitiesDto } from './dto/search-communities.dto';
 import { ExploreCommunitiesDto } from './dto/explore-communities.dto';
 import { UpdateCommunityDto } from './dto/update-community.dto';
+import { UpdateChatActivityDto } from './dto/update-chat-activity.dto';
 import { UpdateLibraryUpdatesDto } from './dto/update-library-updates.dto';
 import { UpdateNicknameDto } from './dto/update-nickname.dto';
 import { CommunityRole } from './permissions';
@@ -224,6 +225,21 @@ export class CommunitiesController {
     @Body() { show }: UpdateLibraryUpdatesDto,
   ): Promise<{ showLibraryUpdates: boolean }> {
     return this.communitiesService.setShowLibraryUpdates(
+      userId,
+      communityId,
+      show,
+    );
+  }
+
+  @RateLimit(20, MINUTE)
+  @Patch(':communityId/chat-activity')
+  @UseGuards(CommunityMemberGuard)
+  setShowChatActivity(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Body() { show }: UpdateChatActivityDto,
+  ): Promise<{ showChatActivity: boolean }> {
+    return this.communitiesService.setShowChatActivity(
       userId,
       communityId,
       show,

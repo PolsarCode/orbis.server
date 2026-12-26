@@ -1,14 +1,19 @@
-import { BadRequestException, Logger } from '@nestjs/common';
+import { BadRequestException, Logger, NotFoundException } from '@nestjs/common';
+import { canViewProfile } from '../posts/wall-access';
 import { PrismaService } from '../prisma.service';
 import { ActivityService } from './activity.service';
 import { assertBotAccess } from './bot-access';
 
 jest.mock('./bot-access');
+jest.mock('../posts/wall-access');
 
 describe('ActivityService', () => {
   const prisma = {
     $executeRaw: jest.fn(),
     $queryRaw: jest.fn(),
+    communityBot: { findUnique: jest.fn() },
+    membership: { findUnique: jest.fn() },
+    oAuthAccount: { findMany: jest.fn() },
   };
   let service: ActivityService;
 
@@ -85,6 +90,58 @@ describe('ActivityService', () => {
       );
     },
   );
+
+  it('shows a year of your own messages, starting on a Sunday', async () => {
+    prisma.$queryRaw.mockResolvedValue([
+      { day: '2026-12-27', discord: 5, twitch: 3 },
+    ]);
+    prisma.communityBot.findUnique.mockResolvedValue({
+      discordGuildId: '9',
+      twitchUserId: null,
+    });
+    prisma.oAuthAccount.findMany.mockResolvedValue([{ provider: 'twitch' }]);
+
+    const year = await service.year(1, 3, 1, 'Asia/Manila');
+
+    expect(year).toMatchObject({
+      counting: ['discord'],
+      connected: ['twitch'],
+    });
+    expect(year.days).toHaveLength(365);
+    expect(year.days[0]).toEqual({ date: '2025-12-28', discord: 0, twitch: 0 });
+    expect(new Date(year.days[0].date).getUTCDay()).toBe(0);
+    expect(year.days.at(-1)).toEqual({
+      date: '2026-12-27',
+      discord: 5,
+      twitch: 3,
+    });
+    expect(prisma.membership.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('shows another member’s year without saying what they connected', async () => {
+    prisma.$queryRaw.mockResolvedValue([]);
+    prisma.membership.findUnique.mockResolvedValue({ showChatActivity: true });
+    jest.mocked(canViewProfile).mockResolvedValue(true);
+
+    await expect(service.year(1, 3, 2, 'UTC')).resolves.toMatchObject({
+      connected: null,
+    });
+    expect(prisma.oAuthAccount.findMany).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['isn’t a member', null, true],
+    ['hides it', { showChatActivity: false }, true],
+    ['has a profile you can’t see', { showChatActivity: true }, false],
+  ])('refuses when the other person %s', async (_, membership, visible) => {
+    jest.mocked(canViewProfile).mockResolvedValue(visible);
+    prisma.membership.findUnique.mockResolvedValue(membership);
+
+    await expect(service.year(1, 3, 2, 'UTC')).rejects.toThrow(
+      NotFoundException,
+    );
+    expect(prisma.$queryRaw).not.toHaveBeenCalled();
+  });
 
   it('only shows activity to people with bot access', async () => {
     jest.mocked(assertBotAccess).mockRejectedValueOnce(new Error('no'));

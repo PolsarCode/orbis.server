@@ -45,6 +45,7 @@ export type MembershipMinAggregateOutputType = {
   communityId: number | null
   nickname: string | null
   showLibraryUpdates: boolean | null
+  showChatActivity: boolean | null
   position: number | null
   folderId: number | null
   joinedAt: Date | null
@@ -55,6 +56,7 @@ export type MembershipMaxAggregateOutputType = {
   communityId: number | null
   nickname: string | null
   showLibraryUpdates: boolean | null
+  showChatActivity: boolean | null
   position: number | null
   folderId: number | null
   joinedAt: Date | null
@@ -65,6 +67,7 @@ export type MembershipCountAggregateOutputType = {
   communityId: number
   nickname: number
   showLibraryUpdates: number
+  showChatActivity: number
   position: number
   folderId: number
   joinedAt: number
@@ -91,6 +94,7 @@ export type MembershipMinAggregateInputType = {
   communityId?: true
   nickname?: true
   showLibraryUpdates?: true
+  showChatActivity?: true
   position?: true
   folderId?: true
   joinedAt?: true
@@ -101,6 +105,7 @@ export type MembershipMaxAggregateInputType = {
   communityId?: true
   nickname?: true
   showLibraryUpdates?: true
+  showChatActivity?: true
   position?: true
   folderId?: true
   joinedAt?: true
@@ -111,6 +116,7 @@ export type MembershipCountAggregateInputType = {
   communityId?: true
   nickname?: true
   showLibraryUpdates?: true
+  showChatActivity?: true
   position?: true
   folderId?: true
   joinedAt?: true
@@ -208,6 +214,7 @@ export type MembershipGroupByOutputType = {
   communityId: number
   nickname: string | null
   showLibraryUpdates: boolean
+  showChatActivity: boolean
   position: number
   folderId: number | null
   joinedAt: Date
@@ -241,6 +248,7 @@ export type MembershipWhereInput = {
   communityId?: Prisma.IntFilter<"Membership"> | number
   nickname?: Prisma.StringNullableFilter<"Membership"> | string | null
   showLibraryUpdates?: Prisma.BoolFilter<"Membership"> | boolean
+  showChatActivity?: Prisma.BoolFilter<"Membership"> | boolean
   position?: Prisma.IntFilter<"Membership"> | number
   folderId?: Prisma.IntNullableFilter<"Membership"> | number | null
   joinedAt?: Prisma.DateTimeFilter<"Membership"> | Date | string
@@ -256,6 +264,7 @@ export type MembershipOrderByWithRelationInput = {
   communityId?: Prisma.SortOrder
   nickname?: Prisma.SortOrderInput | Prisma.SortOrder
   showLibraryUpdates?: Prisma.SortOrder
+  showChatActivity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   folderId?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
@@ -275,6 +284,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   communityId?: Prisma.IntFilter<"Membership"> | number
   nickname?: Prisma.StringNullableFilter<"Membership"> | string | null
   showLibraryUpdates?: Prisma.BoolFilter<"Membership"> | boolean
+  showChatActivity?: Prisma.BoolFilter<"Membership"> | boolean
   position?: Prisma.IntFilter<"Membership"> | number
   folderId?: Prisma.IntNullableFilter<"Membership"> | number | null
   joinedAt?: Prisma.DateTimeFilter<"Membership"> | Date | string
@@ -290,6 +300,7 @@ export type MembershipOrderByWithAggregationInput = {
   communityId?: Prisma.SortOrder
   nickname?: Prisma.SortOrderInput | Prisma.SortOrder
   showLibraryUpdates?: Prisma.SortOrder
+  showChatActivity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   folderId?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
@@ -308,6 +319,7 @@ export type MembershipScalarWhereWithAggregatesInput = {
   communityId?: Prisma.IntWithAggregatesFilter<"Membership"> | number
   nickname?: Prisma.StringNullableWithAggregatesFilter<"Membership"> | string | null
   showLibraryUpdates?: Prisma.BoolWithAggregatesFilter<"Membership"> | boolean
+  showChatActivity?: Prisma.BoolWithAggregatesFilter<"Membership"> | boolean
   position?: Prisma.IntWithAggregatesFilter<"Membership"> | number
   folderId?: Prisma.IntNullableWithAggregatesFilter<"Membership"> | number | null
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"Membership"> | Date | string
@@ -316,6 +328,7 @@ export type MembershipScalarWhereWithAggregatesInput = {
 export type MembershipCreateInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
@@ -330,6 +343,7 @@ export type MembershipUncheckedCreateInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -340,6 +354,7 @@ export type MembershipUncheckedCreateInput = {
 export type MembershipUpdateInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -354,6 +369,7 @@ export type MembershipUncheckedUpdateInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -366,6 +382,7 @@ export type MembershipCreateManyInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -374,6 +391,7 @@ export type MembershipCreateManyInput = {
 export type MembershipUpdateManyMutationInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -383,6 +401,7 @@ export type MembershipUncheckedUpdateManyInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -413,6 +432,7 @@ export type MembershipCountOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
   showLibraryUpdates?: Prisma.SortOrder
+  showChatActivity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
@@ -430,6 +450,7 @@ export type MembershipMaxOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
   showLibraryUpdates?: Prisma.SortOrder
+  showChatActivity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
@@ -440,6 +461,7 @@ export type MembershipMinOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   nickname?: Prisma.SortOrder
   showLibraryUpdates?: Prisma.SortOrder
+  showChatActivity?: Prisma.SortOrder
   position?: Prisma.SortOrder
   folderId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
@@ -617,6 +639,7 @@ export type MembershipUncheckedUpdateManyWithoutUserNestedInput = {
 export type MembershipCreateWithoutBotAccessInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
@@ -630,6 +653,7 @@ export type MembershipUncheckedCreateWithoutBotAccessInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -655,6 +679,7 @@ export type MembershipUpdateToOneWithWhereWithoutBotAccessInput = {
 export type MembershipUpdateWithoutBotAccessInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -668,6 +693,7 @@ export type MembershipUncheckedUpdateWithoutBotAccessInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -677,6 +703,7 @@ export type MembershipUncheckedUpdateWithoutBotAccessInput = {
 export type MembershipCreateWithoutCommunityInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
@@ -689,6 +716,7 @@ export type MembershipUncheckedCreateWithoutCommunityInput = {
   userId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -730,6 +758,7 @@ export type MembershipScalarWhereInput = {
   communityId?: Prisma.IntFilter<"Membership"> | number
   nickname?: Prisma.StringNullableFilter<"Membership"> | string | null
   showLibraryUpdates?: Prisma.BoolFilter<"Membership"> | boolean
+  showChatActivity?: Prisma.BoolFilter<"Membership"> | boolean
   position?: Prisma.IntFilter<"Membership"> | number
   folderId?: Prisma.IntNullableFilter<"Membership"> | number | null
   joinedAt?: Prisma.DateTimeFilter<"Membership"> | Date | string
@@ -738,6 +767,7 @@ export type MembershipScalarWhereInput = {
 export type MembershipCreateWithoutFolderInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
@@ -751,6 +781,7 @@ export type MembershipUncheckedCreateWithoutFolderInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
@@ -786,6 +817,7 @@ export type MembershipUpdateManyWithWhereWithoutFolderInput = {
 export type MembershipCreateWithoutRolesInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
@@ -799,6 +831,7 @@ export type MembershipUncheckedCreateWithoutRolesInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -824,6 +857,7 @@ export type MembershipUpdateToOneWithWhereWithoutRolesInput = {
 export type MembershipUpdateWithoutRolesInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -837,6 +871,7 @@ export type MembershipUncheckedUpdateWithoutRolesInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -846,6 +881,7 @@ export type MembershipUncheckedUpdateWithoutRolesInput = {
 export type MembershipCreateWithoutUserInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
   community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
@@ -858,6 +894,7 @@ export type MembershipUncheckedCreateWithoutUserInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -895,6 +932,7 @@ export type MembershipCreateManyCommunityInput = {
   userId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -903,6 +941,7 @@ export type MembershipCreateManyCommunityInput = {
 export type MembershipUpdateWithoutCommunityInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -915,6 +954,7 @@ export type MembershipUncheckedUpdateWithoutCommunityInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -926,6 +966,7 @@ export type MembershipUncheckedUpdateManyWithoutCommunityInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -936,6 +977,7 @@ export type MembershipCreateManyFolderInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   joinedAt?: Date | string
 }
@@ -943,6 +985,7 @@ export type MembershipCreateManyFolderInput = {
 export type MembershipUpdateWithoutFolderInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -956,6 +999,7 @@ export type MembershipUncheckedUpdateWithoutFolderInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
@@ -967,6 +1011,7 @@ export type MembershipUncheckedUpdateManyWithoutFolderInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -975,6 +1020,7 @@ export type MembershipCreateManyUserInput = {
   communityId: number
   nickname?: string | null
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
@@ -983,6 +1029,7 @@ export type MembershipCreateManyUserInput = {
 export type MembershipUpdateWithoutUserInput = {
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
@@ -995,6 +1042,7 @@ export type MembershipUncheckedUpdateWithoutUserInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1006,6 +1054,7 @@ export type MembershipUncheckedUpdateManyWithoutUserInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showChatActivity?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1047,6 +1096,7 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   communityId?: boolean
   nickname?: boolean
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: boolean
   folderId?: boolean
   joinedAt?: boolean
@@ -1063,6 +1113,7 @@ export type MembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   communityId?: boolean
   nickname?: boolean
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: boolean
   folderId?: boolean
   joinedAt?: boolean
@@ -1076,6 +1127,7 @@ export type MembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   communityId?: boolean
   nickname?: boolean
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: boolean
   folderId?: boolean
   joinedAt?: boolean
@@ -1089,12 +1141,13 @@ export type MembershipSelectScalar = {
   communityId?: boolean
   nickname?: boolean
   showLibraryUpdates?: boolean
+  showChatActivity?: boolean
   position?: boolean
   folderId?: boolean
   joinedAt?: boolean
 }
 
-export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "communityId" | "nickname" | "showLibraryUpdates" | "position" | "folderId" | "joinedAt", ExtArgs["result"]["membership"]>
+export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "communityId" | "nickname" | "showLibraryUpdates" | "showChatActivity" | "position" | "folderId" | "joinedAt", ExtArgs["result"]["membership"]>
 export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
@@ -1128,6 +1181,7 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
     communityId: number
     nickname: string | null
     showLibraryUpdates: boolean
+    showChatActivity: boolean
     position: number
     folderId: number | null
     joinedAt: Date
@@ -1563,6 +1617,7 @@ export interface MembershipFieldRefs {
   readonly communityId: Prisma.FieldRef<"Membership", 'Int'>
   readonly nickname: Prisma.FieldRef<"Membership", 'String'>
   readonly showLibraryUpdates: Prisma.FieldRef<"Membership", 'Boolean'>
+  readonly showChatActivity: Prisma.FieldRef<"Membership", 'Boolean'>
   readonly position: Prisma.FieldRef<"Membership", 'Int'>
   readonly folderId: Prisma.FieldRef<"Membership", 'Int'>
   readonly joinedAt: Prisma.FieldRef<"Membership", 'DateTime'>

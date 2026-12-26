@@ -3050,7 +3050,7 @@ async function main() {
       });
       const thisHour = Math.floor(Date.now() / 3_600_000) * 3_600_000;
       await prisma.chatActivity.createMany({
-        data: Array.from({ length: 90 }, (_, day) =>
+        data: Array.from({ length: 365 }, (_, day) =>
           [
             ['discord', '100000000000000001', 14, 40],
             ['discord', '100000000000000002', 9, 25],

@@ -47,6 +47,7 @@ model Membership {
   communityId        Int
   nickname           String?
   showLibraryUpdates Boolean          @default(true)
+  showChatActivity   Boolean          @default(true)
   position           Int              @default(0)
   folderId           Int?
   joinedAt           DateTime         @default(now())

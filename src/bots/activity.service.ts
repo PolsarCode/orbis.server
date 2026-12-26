@@ -2,11 +2,13 @@ import {
   BadRequestException,
   Injectable,
   Logger,
+  NotFoundException,
   OnModuleDestroy,
   OnModuleInit,
 } from '@nestjs/common';
 import { AuthProvider } from '../../prisma/generated/client';
 import { DAY, HOUR } from '../common/throttle';
+import { canViewProfile } from '../posts/wall-access';
 import { PrismaService } from '../prisma.service';
 import { assertBotAccess } from './bot-access';
 
@@ -170,6 +172,85 @@ export class ActivityService implements OnModuleInit, OnModuleDestroy {
         };
       }),
     };
+  }
+
+  async year(
+    viewerId: number,
+    communityId: number,
+    memberId: number,
+    timeZone: string,
+  ) {
+    const today = dayIn(timeZone);
+    const isSelf = memberId === viewerId;
+    if (!isSelf) await this.assertShown(viewerId, communityId, memberId);
+
+    const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
+    const dates = lastDays(today, 52 * 7 + weekday + 1);
+    const [rows, bot, accounts] = await Promise.all([
+      this.prisma.$queryRaw<{ day: string; discord: number; twitch: number }[]>`
+        SELECT
+          to_char(
+            c."hour" AT TIME ZONE 'UTC' AT TIME ZONE ${timeZone}::text,
+            'YYYY-MM-DD'
+          ) AS day,
+          COALESCE(sum(c."messages") FILTER (WHERE c."platform" = 'discord'), 0)::float8
+            AS discord,
+          COALESCE(sum(c."messages") FILTER (WHERE c."platform" = 'twitch'), 0)::float8
+            AS twitch
+        FROM "OAuthAccount" a
+        JOIN "ChatActivity" c
+          ON c."platform" = a."provider"
+          AND c."accountId" = a."providerAccountId"
+        WHERE a."userId" = ${memberId}
+          AND c."communityId" = ${communityId}
+          AND c."hour" >= ${dates[0]}::text::timestamp
+            AT TIME ZONE ${timeZone}::text AT TIME ZONE 'UTC'
+        GROUP BY day
+      `,
+      this.prisma.communityBot.findUnique({
+        where: { communityId },
+        select: { discordGuildId: true, twitchUserId: true },
+      }),
+      isSelf
+        ? this.prisma.oAuthAccount.findMany({
+            where: { userId: memberId },
+            select: { provider: true },
+          })
+        : null,
+    ]);
+    const byDay = new Map(rows.map((row) => [row.day, row]));
+    return {
+      counting: [
+        ...(bot?.discordGuildId ? ['discord'] : []),
+        ...(bot?.twitchUserId ? ['twitch'] : []),
+      ],
+      connected: accounts?.map(({ provider }) => provider) ?? null,
+      days: dates.map((date) => ({
+        date,
+        discord: byDay.get(date)?.discord ?? 0,
+        twitch: byDay.get(date)?.twitch ?? 0,
+      })),
+    };
+  }
+
+  private async assertShown(
+    viewerId: number,
+    communityId: number,
+    memberId: number,
+  ) {
+    const membership = await this.prisma.membership.findUnique({
+      where: { userId_communityId: { userId: memberId, communityId } },
+      select: {
+        showChatActivity: true,
+        user: { select: { id: true, isPublic: true } },
+      },
+    });
+    if (
+      !membership?.showChatActivity ||
+      !(await canViewProfile(this.prisma, viewerId, membership.user))
+    ) {
+      throw new NotFoundException('This chat activity isn’t available');
+    }
   }
 
   private wait(row: Waiting) {

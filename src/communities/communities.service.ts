@@ -65,6 +65,9 @@ export type CommunityWithRole = CommunityModel & {
   nextStream?: NextStream | null;
   discord?: DiscordWidget | null;
   showLibraryUpdates?: boolean;
+  showChatActivity?: boolean;
+  hasChatActivity?: boolean;
+  hasLeaderboard?: boolean;
 };
 
 const roleRank: Record<CommunityRole, number> = {
@@ -554,6 +557,18 @@ export class CommunitiesService {
     });
   }
 
+  setShowChatActivity(
+    userId: number,
+    communityId: number,
+    showChatActivity: boolean,
+  ) {
+    return this.prisma.membership.update({
+      where: { userId_communityId: { userId, communityId } },
+      data: { showChatActivity },
+      select: { showChatActivity: true },
+    });
+  }
+
   async assertCanManage(userId: number, communityId: number) {
     await this.requireRole(userId, communityId, 'admin');
   }
@@ -883,7 +898,7 @@ export class CommunitiesService {
       this.roleOf(userId, id),
       this.prisma.membership.findUnique({
         where: { userId_communityId: { userId, communityId: id } },
-        select: { showLibraryUpdates: true },
+        select: { showLibraryUpdates: true, showChatActivity: true },
       }),
       isBanned(this.prisma, userId, id),
     ]);
@@ -891,9 +906,10 @@ export class CommunitiesService {
 
     const { _count, ...rest } = community;
     const showLive = rest.showTwitchLive && rest.twitchUserId;
-    const [nextStream, discord] = await Promise.all([
+    const [nextStream, discord, chat] = await Promise.all([
       showLive ? this.twitch.nextStream(rest.twitchUserId!) : null,
       rest.discordGuildId ? discordWidget(rest.discordGuildId) : null,
+      this.chatFeatures(id),
     ]);
     const manages = role === 'owner' || role === 'admin';
     return {
@@ -902,6 +918,7 @@ export class CommunitiesService {
       memberCount: _count.memberships,
       live: Boolean(showLive) && this.presence.isCommunityLive(id),
       nextStream,
+      ...chat,
       discord:
         discord && !manages
           ? {
@@ -909,8 +926,33 @@ export class CommunitiesService {
               inviteUrl: rest.showDiscordInvite ? discord.inviteUrl : null,
             }
           : discord,
-      ...(role && { showLibraryUpdates: membership?.showLibraryUpdates }),
+      ...(role && {
+        showLibraryUpdates: membership?.showLibraryUpdates,
+        showChatActivity: membership?.showChatActivity,
+      }),
       ...(banned && { banned }),
+    };
+  }
+
+  private async chatFeatures(communityId: number) {
+    const [bot, activity, exp] = await Promise.all([
+      this.prisma.communityBot.findUnique({
+        where: { communityId },
+        select: { discordGuildId: true, twitchUserId: true, expEnabled: true },
+      }),
+      this.prisma.chatActivity.findFirst({
+        where: { communityId },
+        select: { communityId: true },
+      }),
+      this.prisma.memberExp.findFirst({
+        where: { communityId },
+        select: { communityId: true },
+      }),
+    ]);
+    const connected = Boolean(bot?.discordGuildId || bot?.twitchUserId);
+    return {
+      hasChatActivity: connected || Boolean(activity),
+      hasLeaderboard: (connected && bot!.expEnabled) || Boolean(exp),
     };
   }
 

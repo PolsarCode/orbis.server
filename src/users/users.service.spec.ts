@@ -5,6 +5,8 @@ import { StorageService } from '../storage/storage.service';
 import { PresenceGateway } from '../friends/presence.gateway';
 import { TwitchLiveService } from '../friends/twitch-live.service';
 
+jest.mock('../bots/chat-communities');
+
 describe('UsersService', () => {
   let service: UsersService;
 

@@ -36,6 +36,9 @@ const adminRole = [{ role: { permissions: ADMINISTRATOR } }];
 describe('BotService', () => {
   const prisma = {
     membership: { findUnique: jest.fn(), findMany: jest.fn() },
+    block: { findMany: jest.fn() },
+    user: { findMany: jest.fn() },
+    $queryRaw: jest.fn(),
     community: { findUnique: jest.fn(), update: jest.fn() },
     communityBot: {
       findUnique: jest.fn(),
@@ -94,6 +97,25 @@ describe('BotService', () => {
     prisma.communityBot.count.mockResolvedValue(0);
     prisma.expRule.findMany.mockResolvedValue([]);
     prisma.expRule.count.mockResolvedValue(0);
+  });
+
+  it('leaves blocked people and people who hide their chat off the leaderboard', async () => {
+    prisma.block.findMany.mockResolvedValue([{ blockerId: 8, blockedId: 5 }]);
+    prisma.membership.findMany.mockResolvedValue([{ userId: 9 }]);
+    prisma.$queryRaw.mockResolvedValue([
+      { userId: 5, platform: null, accountId: null, name: 'a', exp: 30 },
+      { userId: null, platform: 'twitch', accountId: '7', name: 'b', exp: 10 },
+    ]);
+    prisma.user.findMany.mockResolvedValue([{ id: 5, username: 'me' }]);
+
+    await expect(service.leaderboard(5, COMMUNITY, 1)).resolves.toMatchObject({
+      items: [
+        { key: 'user:5', exp: 30, user: { username: 'me' } },
+        { key: 'twitch:7', name: 'b', platform: 'twitch', user: null },
+      ],
+      nextPage: null,
+    });
+    expect(prisma.$queryRaw.mock.calls[0]).toContainEqual([8, 9]);
   });
 
   describe('access', () => {
