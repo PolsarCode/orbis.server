@@ -1,9 +1,10 @@
-import { REST } from '@discordjs/rest';
+import { DiscordAPIError, REST } from '@discordjs/rest';
 import {
   createChannelWebhook,
   createInvite,
   discordBotCanPost,
   discordOnline,
+  inviteExists,
 } from './discord-rest';
 
 describe('Discord requests', () => {
@@ -60,5 +61,27 @@ describe('Discord requests', () => {
     expect(post).toHaveBeenLastCalledWith('/channels/66/invites', {
       body: { max_age: 0, max_uses: 0 },
     });
+  });
+
+  it('knows a deleted invite from a failed check', async () => {
+    const failure = (code: number, status: number) =>
+      new DiscordAPIError(
+        { code, message: 'Failed' },
+        code,
+        status,
+        'GET',
+        'https://discord.com/api/v10/invites/abc',
+        {},
+      );
+
+    get.mockResolvedValueOnce({ code: 'abc' });
+    await expect(inviteExists('https://discord.gg/abc')).resolves.toBe(true);
+    expect(get.mock.calls[0][0]).toBe('/invites/abc');
+
+    get.mockRejectedValueOnce(failure(10006, 404));
+    await expect(inviteExists('https://discord.gg/abc')).resolves.toBe(false);
+
+    get.mockRejectedValueOnce(failure(0, 500));
+    await expect(inviteExists('https://discord.gg/abc')).rejects.toThrow();
   });
 });

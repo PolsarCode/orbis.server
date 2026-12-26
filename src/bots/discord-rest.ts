@@ -12,6 +12,7 @@ export const BOT_PERMISSIONS_PARAM = String(BOT_PERMISSIONS);
 
 const STATUS_TIMEOUT_MS = 3000;
 const UNKNOWN_CHANNEL = 10003;
+const UNKNOWN_INVITE = 10006;
 const TOO_MANY_WEBHOOKS = 30007;
 const MISSING_ACCESS = 50001;
 const MISSING_PERMISSIONS = 50013;
@@ -103,6 +104,21 @@ export async function createInvite(channelId: string): Promise<string> {
     body: { max_age: 0, max_uses: 0 },
   })) as { code: string };
   return `https://discord.gg/${code}`;
+}
+
+export async function inviteExists(inviteUrl: string): Promise<boolean> {
+  const code = inviteUrl.split('/').pop();
+  try {
+    await discordRest({ timeout: STATUS_TIMEOUT_MS, retries: 0 }).get(
+      `/invites/${code}`,
+    );
+    return true;
+  } catch (error) {
+    if (error instanceof DiscordAPIError && error.code === UNKNOWN_INVITE) {
+      return false;
+    }
+    throw error;
+  }
 }
 
 export function channelProblem(error: unknown): string {

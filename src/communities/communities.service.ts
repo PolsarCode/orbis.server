@@ -815,8 +815,10 @@ export class CommunitiesService {
       this.prisma.communityBot.findUnique({
         where: { communityId: id },
         select: {
+          communityId: true,
           discordGuildId: true,
           discordGuildName: true,
+          discordInviteChannelId: true,
           discordInviteUrl: true,
           twitchUserId: true,
           expEnabled: true,
@@ -830,7 +832,7 @@ export class CommunitiesService {
     const [nextStream, discord, chat] = await Promise.all([
       showLive ? this.twitch.nextStream(rest.twitchUserId!) : null,
       bot?.discordGuildId
-        ? discordStatus(bot.discordGuildId, bot.discordInviteUrl)
+        ? discordStatus(this.prisma, bot.discordGuildId, bot)
         : null,
       this.chatFeatures(id, bot),
     ]);

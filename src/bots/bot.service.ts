@@ -181,7 +181,7 @@ export class BotService {
     if (!bot?.discordGuildId) return { server: null };
 
     const [status, canPost] = await Promise.all([
-      discordStatus(bot.discordGuildId, bot.discordInviteUrl),
+      discordStatus(this.prisma, bot.discordGuildId, bot),
       discordBotCanPost(bot.discordGuildId).catch(() => true),
     ]);
     return {
