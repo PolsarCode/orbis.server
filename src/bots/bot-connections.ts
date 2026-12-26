@@ -1,6 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { AuthProvider } from '../../prisma/generated/client';
 import { PrismaService } from '../prisma.service';
+import { deleteWebhook } from '../discord-channel/discord-webhook';
 import { leaveDiscordServer } from './discord-rest';
 import { unsubscribeFromTwitchChat } from './twitch-api';
 
@@ -19,7 +20,12 @@ export type BotConnection = {
 };
 
 export const disconnected = {
-  discord: { discordGuildId: null, discordGuildName: null },
+  discord: {
+    discordGuildId: null,
+    discordGuildName: null,
+    discordInviteChannelId: null,
+    discordInviteUrl: null,
+  },
   twitch: {
     twitchUserId: null,
     twitchLogin: null,
@@ -43,6 +49,41 @@ export async function releaseBot(
   }
 }
 
+export async function removeDiscordServer(
+  prisma: PrismaService,
+  communityIds: number[],
+  guildIds: string[],
+) {
+  const channels = {
+    communityId: { in: communityIds },
+    guildId: { in: guildIds },
+  };
+  const select = { webhookId: true, webhookToken: true } as const;
+  const [feeds, charts] = await Promise.all([
+    prisma.discordChannel.findMany({ where: channels, select }),
+    prisma.discordChartChannel.findMany({ where: channels, select }),
+  ]);
+  await prisma.$transaction([
+    prisma.discordChannel.deleteMany({ where: channels }),
+    prisma.discordChartChannel.deleteMany({ where: channels }),
+    prisma.communityBot.updateMany({
+      where: {
+        communityId: { in: communityIds },
+        discordGuildId: { in: guildIds },
+      },
+      data: disconnected.discord,
+    }),
+  ]);
+  await Promise.all(
+    [...feeds, ...charts].map(({ webhookId, webhookToken }) =>
+      deleteWebhook({ id: webhookId, token: webhookToken }).catch(
+        (error: Error) =>
+          logger.warn(`Couldn’t remove a Discord webhook: ${error.message}`),
+      ),
+    ),
+  );
+}
+
 export async function disconnectBot(
   prisma: PrismaService,
   communityId: number,
@@ -53,9 +94,13 @@ export async function disconnectBot(
     select: connectionSelect,
   });
   if (!bot) return;
-  await prisma.communityBot.update({
-    where: { communityId },
-    data: disconnected[platform],
-  });
+  if (platform === 'twitch') {
+    await prisma.communityBot.update({
+      where: { communityId },
+      data: disconnected.twitch,
+    });
+  } else if (bot.discordGuildId) {
+    await removeDiscordServer(prisma, [communityId], [bot.discordGuildId]);
+  }
   await releaseBot(bot, platform);
 }

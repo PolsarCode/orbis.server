@@ -9,10 +9,10 @@ model Community {
   twitchLogin            String?
   showTwitchLive         Boolean                 @default(true)
   showTwitchClips        Boolean                 @default(true)
-  discordGuildId         String?
-  discordGuildName       String?
+  discordGuildId         String?                 @ignore
+  discordGuildName       String?                 @ignore
   showDiscordOnline      Boolean                 @default(true)
-  showDiscordInvite      Boolean                 @default(true)
+  showDiscordInvite      Boolean                 @default(true) @ignore
   links                  Json                    @default("{}")
   ownerId                Int
   isPublic               Boolean                 @default(false)

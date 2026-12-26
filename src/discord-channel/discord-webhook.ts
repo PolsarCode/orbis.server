@@ -1,5 +1,10 @@
 export type Webhook = { id: string; token: string };
 
+export type IncomingWebhook = Webhook & {
+  guildId: string;
+  channelId: string;
+};
+
 export type SentMessage = { messageId: string; threadId: string | null };
 
 export type WebhookFile = {

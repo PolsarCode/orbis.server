@@ -88,8 +88,4 @@ export class UpdateCommunityDto {
   @IsOptional()
   @IsBoolean()
   showDiscordOnline?: boolean;
-
-  @IsOptional()
-  @IsBoolean()
-  showDiscordInvite?: boolean;
 }

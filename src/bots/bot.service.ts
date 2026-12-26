@@ -15,9 +15,17 @@ import { isUniqueViolation } from '../common/prisma-errors';
 import { isAdministrator } from '../communities/permissions';
 import { PrismaService } from '../prisma.service';
 import { blockedWith } from '../safety/blocks';
+import { discordStatus } from '../communities/discord-status';
 import { assertBotAccess } from './bot-access';
-import { disconnectBot, disconnected } from './bot-connections';
 import {
+  disconnectBot,
+  disconnected,
+  removeDiscordServer,
+} from './bot-connections';
+import { inServerChannel, serverChannels } from './discord-channels';
+import {
+  createInvite,
+  discordBotCanPost,
   discordBotToken,
   discordTextChannels,
   leaveDiscordServer,
@@ -96,7 +104,7 @@ export class BotService {
     userId: number,
     communityId: number,
     platform: AuthProvider,
-  ) {
+  ): Promise<string | null> {
     await assertBotAccess(this.prisma, userId, communityId);
     if (platform === 'discord' ? !discordBotToken() : !twitchBotReady()) {
       throw new ServiceUnavailableException(
@@ -107,9 +115,58 @@ export class BotService {
       where: { communityId },
       select: { discordGuildId: true, twitchUserId: true },
     });
-    if (platform === 'discord' ? bot?.discordGuildId : bot?.twitchUserId) {
-      throw this.alreadyConnected(platform);
+    if (platform === 'twitch') {
+      if (bot?.twitchUserId) throw this.alreadyConnected(platform);
+      return null;
     }
+    return bot?.discordGuildId ?? null;
+  }
+
+  async discord(userId: number, communityId: number) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    const bot = await this.prisma.communityBot.findUnique({
+      where: { communityId },
+    });
+    if (!bot?.discordGuildId) return { server: null };
+
+    const [status, canPost] = await Promise.all([
+      discordStatus(bot.discordGuildId, bot.discordInviteUrl),
+      discordBotCanPost(bot.discordGuildId).catch(() => true),
+    ]);
+    return {
+      server: {
+        name: bot.discordGuildName,
+        needsPermissions: !canPost,
+        inviteChannelId: bot.discordInviteChannelId,
+        ...status,
+      },
+    };
+  }
+
+  async setInvite(userId: number, communityId: number, channelId: string) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    const { result: inviteUrl } = await inServerChannel(
+      this.prisma,
+      communityId,
+      channelId,
+      createInvite,
+    );
+    await this.prisma.communityBot.update({
+      where: { communityId },
+      data: {
+        discordInviteChannelId: channelId,
+        discordInviteUrl: inviteUrl,
+      },
+    });
+    return { inviteUrl, inviteChannelId: channelId };
+  }
+
+  async removeInvite(userId: number, communityId: number) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    await this.prisma.communityBot.updateMany({
+      where: { communityId },
+      data: { discordInviteChannelId: null, discordInviteUrl: null },
+    });
   }
 
   async connectDiscord(
@@ -130,10 +187,6 @@ export class BotService {
       if (used === 0) await leaveDiscordServer(guild.id).catch(() => {});
       throw error;
     }
-    await this.prisma.community.update({
-      where: { id: communityId },
-      data: { discordGuildId: guild.id, discordGuildName: guild.name },
-    });
     await this.dropMissingChannels(communityId, guild.id);
     this.exp.forget();
   }
@@ -185,10 +238,16 @@ export class BotService {
 
   async removedFromDiscord(guildIds: string[]) {
     if (guildIds.length === 0) return;
-    await this.prisma.communityBot.updateMany({
+    const bots = await this.prisma.communityBot.findMany({
       where: { discordGuildId: { in: guildIds } },
-      data: disconnected.discord,
+      select: { communityId: true },
     });
+    if (bots.length === 0) return;
+    await removeDiscordServer(
+      this.prisma,
+      bots.map(({ communityId }) => communityId),
+      guildIds,
+    );
     this.exp.forget();
   }
 
@@ -217,7 +276,7 @@ export class BotService {
     if (!bot?.discordGuildId) {
       throw new NotFoundException('Connect a Discord server first');
     }
-    return this.textChannels(bot.discordGuildId);
+    return serverChannels(bot.discordGuildId);
   }
 
   async saveExp(
@@ -244,9 +303,7 @@ export class BotService {
     );
     const custom = rules.filter(({ channelId }) => channelId !== '');
     if (custom.some(({ channelId }) => !names.has(channelId))) {
-      for (const { id, name } of await this.textChannels(
-        bot!.discordGuildId!,
-      )) {
+      for (const { id, name } of await serverChannels(bot!.discordGuildId!)) {
         names.set(id, name);
       }
       if (custom.some(({ channelId }) => !names.has(channelId))) {
@@ -506,16 +563,6 @@ export class BotService {
     } catch (error) {
       this.logger.warn(
         `Couldn’t check Discord channels: ${(error as Error).message}`,
-      );
-    }
-  }
-
-  private async textChannels(guildId: string) {
-    try {
-      return await discordTextChannels(guildId);
-    } catch {
-      throw new BadGatewayException(
-        'Couldn’t get your Discord channels. Please try again',
       );
     }
   }

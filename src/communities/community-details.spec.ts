@@ -3,9 +3,9 @@ import { PrismaService } from '../prisma.service';
 import { StorageService } from '../storage/storage.service';
 import { PresenceGateway } from '../friends/presence.gateway';
 import { TwitchLiveService } from '../friends/twitch-live.service';
-import { discordWidget } from './discord-widget';
+import { discordStatus } from './discord-status';
 
-jest.mock('./discord-widget', () => ({ discordWidget: jest.fn() }));
+jest.mock('./discord-status', () => ({ discordStatus: jest.fn() }));
 
 describe('Community details', () => {
   const prisma = {
@@ -45,6 +45,7 @@ describe('Community details', () => {
       memberCount: 3,
       live: false,
       nextStream: null,
+      discordGuildName: null,
       discord: null,
       hasChatActivity: false,
       hasLeaderboard: false,
@@ -241,18 +242,20 @@ describe('Community connection switches', () => {
     name: 'Reading club',
     isPublic: true,
     ownerId: 2,
-    discordGuildId: '900',
-    discordGuildName: 'Readers',
     showDiscordOnline: false,
-    showDiscordInvite: true,
     _count: { memberships: 3 },
   };
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.mocked(discordWidget).mockResolvedValue({
+    jest.mocked(discordStatus).mockResolvedValue({
       online: 42,
       inviteUrl: 'https://discord.gg/readers',
+    });
+    prisma.communityBot.findUnique.mockResolvedValue({
+      discordGuildId: '900',
+      discordGuildName: 'Readers',
+      discordInviteUrl: 'https://discord.gg/readers',
     });
   });
 
@@ -261,24 +264,24 @@ describe('Community connection switches', () => {
     prisma.membership.findUnique.mockResolvedValue(null);
 
     await expect(service.findOne(1, 9)).resolves.toMatchObject({
+      discordGuildName: 'Readers',
       discord: { online: null, inviteUrl: 'https://discord.gg/readers' },
     });
   });
 
-  it('hides the Join link when the community turns it off', async () => {
-    prisma.community.findUnique.mockResolvedValue({
-      ...community,
-      showDiscordOnline: true,
-      showDiscordInvite: false,
-    });
+  it('shows nothing from Discord until the bot is connected', async () => {
+    prisma.community.findUnique.mockResolvedValue(community);
+    prisma.communityBot.findUnique.mockResolvedValue(null);
     prisma.membership.findUnique.mockResolvedValue(null);
 
     await expect(service.findOne(1, 9)).resolves.toMatchObject({
-      discord: { online: 42, inviteUrl: null },
+      discordGuildName: null,
+      discord: null,
     });
+    expect(discordStatus).not.toHaveBeenCalled();
   });
 
-  it('still shows the count to admins so they can check the widget', async () => {
+  it('still shows the count to admins who turned it off', async () => {
     prisma.community.findUnique.mockResolvedValue(community);
     prisma.membership.findUnique.mockResolvedValue({
       community: { ownerId: 1 },

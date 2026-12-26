@@ -119,11 +119,6 @@ export class CommunitiesController {
     return this.communitiesService.railLayout(userId);
   }
 
-  @Get('discord-setup')
-  unfinishedDiscord(@UserId() userId: number) {
-    return this.communitiesService.unfinishedDiscord(userId);
-  }
-
   @Put('layout')
   updateRailLayout(
     @UserId() userId: number,
@@ -307,16 +302,6 @@ export class CommunitiesController {
     @Param('communityId', ParseIntPipe) communityId: number,
   ): Promise<void> {
     return this.communitiesService.disconnectTwitch(userId, communityId);
-  }
-
-  @Delete(':communityId/discord')
-  @UseGuards(CommunityMemberGuard)
-  @HttpCode(204)
-  disconnectDiscord(
-    @UserId() userId: number,
-    @Param('communityId', ParseIntPipe) communityId: number,
-  ): Promise<void> {
-    return this.communitiesService.disconnectDiscord(userId, communityId);
   }
 
   @Delete(':communityId')

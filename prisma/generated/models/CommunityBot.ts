@@ -38,6 +38,8 @@ export type CommunityBotMinAggregateOutputType = {
   communityId: number | null
   discordGuildId: string | null
   discordGuildName: string | null
+  discordInviteChannelId: string | null
+  discordInviteUrl: string | null
   twitchUserId: string | null
   twitchLogin: string | null
   twitchSubscriptionId: string | null
@@ -49,6 +51,8 @@ export type CommunityBotMaxAggregateOutputType = {
   communityId: number | null
   discordGuildId: string | null
   discordGuildName: string | null
+  discordInviteChannelId: string | null
+  discordInviteUrl: string | null
   twitchUserId: string | null
   twitchLogin: string | null
   twitchSubscriptionId: string | null
@@ -60,6 +64,8 @@ export type CommunityBotCountAggregateOutputType = {
   communityId: number
   discordGuildId: number
   discordGuildName: number
+  discordInviteChannelId: number
+  discordInviteUrl: number
   twitchUserId: number
   twitchLogin: number
   twitchSubscriptionId: number
@@ -81,6 +87,8 @@ export type CommunityBotMinAggregateInputType = {
   communityId?: true
   discordGuildId?: true
   discordGuildName?: true
+  discordInviteChannelId?: true
+  discordInviteUrl?: true
   twitchUserId?: true
   twitchLogin?: true
   twitchSubscriptionId?: true
@@ -92,6 +100,8 @@ export type CommunityBotMaxAggregateInputType = {
   communityId?: true
   discordGuildId?: true
   discordGuildName?: true
+  discordInviteChannelId?: true
+  discordInviteUrl?: true
   twitchUserId?: true
   twitchLogin?: true
   twitchSubscriptionId?: true
@@ -103,6 +113,8 @@ export type CommunityBotCountAggregateInputType = {
   communityId?: true
   discordGuildId?: true
   discordGuildName?: true
+  discordInviteChannelId?: true
+  discordInviteUrl?: true
   twitchUserId?: true
   twitchLogin?: true
   twitchSubscriptionId?: true
@@ -201,6 +213,8 @@ export type CommunityBotGroupByOutputType = {
   communityId: number
   discordGuildId: string | null
   discordGuildName: string | null
+  discordInviteChannelId: string | null
+  discordInviteUrl: string | null
   twitchUserId: string | null
   twitchLogin: string | null
   twitchSubscriptionId: string | null
@@ -235,6 +249,8 @@ export type CommunityBotWhereInput = {
   communityId?: Prisma.IntFilter<"CommunityBot"> | number
   discordGuildId?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   discordGuildName?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
+  discordInviteChannelId?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
+  discordInviteUrl?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   twitchUserId?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   twitchLogin?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   twitchSubscriptionId?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
@@ -247,6 +263,8 @@ export type CommunityBotOrderByWithRelationInput = {
   communityId?: Prisma.SortOrder
   discordGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
   discordGuildName?: Prisma.SortOrderInput | Prisma.SortOrder
+  discordInviteChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discordInviteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -264,6 +282,8 @@ export type CommunityBotWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CommunityBotWhereInput[]
   NOT?: Prisma.CommunityBotWhereInput | Prisma.CommunityBotWhereInput[]
   discordGuildName?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
+  discordInviteChannelId?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
+  discordInviteUrl?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   twitchLogin?: Prisma.StringNullableFilter<"CommunityBot"> | string | null
   expEnabled?: Prisma.BoolFilter<"CommunityBot"> | boolean
   createdAt?: Prisma.DateTimeFilter<"CommunityBot"> | Date | string
@@ -274,6 +294,8 @@ export type CommunityBotOrderByWithAggregationInput = {
   communityId?: Prisma.SortOrder
   discordGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
   discordGuildName?: Prisma.SortOrderInput | Prisma.SortOrder
+  discordInviteChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discordInviteUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   twitchSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -293,6 +315,8 @@ export type CommunityBotScalarWhereWithAggregatesInput = {
   communityId?: Prisma.IntWithAggregatesFilter<"CommunityBot"> | number
   discordGuildId?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
   discordGuildName?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
+  discordInviteChannelId?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
+  discordInviteUrl?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
   twitchUserId?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
   twitchLogin?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
   twitchSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"CommunityBot"> | string | null
@@ -303,6 +327,8 @@ export type CommunityBotScalarWhereWithAggregatesInput = {
 export type CommunityBotCreateInput = {
   discordGuildId?: string | null
   discordGuildName?: string | null
+  discordInviteChannelId?: string | null
+  discordInviteUrl?: string | null
   twitchUserId?: string | null
   twitchLogin?: string | null
   twitchSubscriptionId?: string | null
@@ -315,6 +341,8 @@ export type CommunityBotUncheckedCreateInput = {
   communityId: number
   discordGuildId?: string | null
   discordGuildName?: string | null
+  discordInviteChannelId?: string | null
+  discordInviteUrl?: string | null
   twitchUserId?: string | null
   twitchLogin?: string | null
   twitchSubscriptionId?: string | null
@@ -325,6 +353,8 @@ export type CommunityBotUncheckedCreateInput = {
 export type CommunityBotUpdateInput = {
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -337,6 +367,8 @@ export type CommunityBotUncheckedUpdateInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -348,6 +380,8 @@ export type CommunityBotCreateManyInput = {
   communityId: number
   discordGuildId?: string | null
   discordGuildName?: string | null
+  discordInviteChannelId?: string | null
+  discordInviteUrl?: string | null
   twitchUserId?: string | null
   twitchLogin?: string | null
   twitchSubscriptionId?: string | null
@@ -358,6 +392,8 @@ export type CommunityBotCreateManyInput = {
 export type CommunityBotUpdateManyMutationInput = {
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -369,6 +405,8 @@ export type CommunityBotUncheckedUpdateManyInput = {
   communityId?: Prisma.IntFieldUpdateOperationsInput | number
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -380,6 +418,8 @@ export type CommunityBotCountOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   discordGuildId?: Prisma.SortOrder
   discordGuildName?: Prisma.SortOrder
+  discordInviteChannelId?: Prisma.SortOrder
+  discordInviteUrl?: Prisma.SortOrder
   twitchUserId?: Prisma.SortOrder
   twitchLogin?: Prisma.SortOrder
   twitchSubscriptionId?: Prisma.SortOrder
@@ -395,6 +435,8 @@ export type CommunityBotMaxOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   discordGuildId?: Prisma.SortOrder
   discordGuildName?: Prisma.SortOrder
+  discordInviteChannelId?: Prisma.SortOrder
+  discordInviteUrl?: Prisma.SortOrder
   twitchUserId?: Prisma.SortOrder
   twitchLogin?: Prisma.SortOrder
   twitchSubscriptionId?: Prisma.SortOrder
@@ -406,6 +448,8 @@ export type CommunityBotMinOrderByAggregateInput = {
   communityId?: Prisma.SortOrder
   discordGuildId?: Prisma.SortOrder
   discordGuildName?: Prisma.SortOrder
+  discordInviteChannelId?: Prisma.SortOrder
+  discordInviteUrl?: Prisma.SortOrder
   twitchUserId?: Prisma.SortOrder
   twitchLogin?: Prisma.SortOrder
   twitchSubscriptionId?: Prisma.SortOrder
@@ -477,6 +521,8 @@ export type CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput = {
 export type CommunityBotCreateWithoutCommunityInput = {
   discordGuildId?: string | null
   discordGuildName?: string | null
+  discordInviteChannelId?: string | null
+  discordInviteUrl?: string | null
   twitchUserId?: string | null
   twitchLogin?: string | null
   twitchSubscriptionId?: string | null
@@ -487,6 +533,8 @@ export type CommunityBotCreateWithoutCommunityInput = {
 export type CommunityBotUncheckedCreateWithoutCommunityInput = {
   discordGuildId?: string | null
   discordGuildName?: string | null
+  discordInviteChannelId?: string | null
+  discordInviteUrl?: string | null
   twitchUserId?: string | null
   twitchLogin?: string | null
   twitchSubscriptionId?: string | null
@@ -513,6 +561,8 @@ export type CommunityBotUpdateToOneWithWhereWithoutCommunityInput = {
 export type CommunityBotUpdateWithoutCommunityInput = {
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -523,6 +573,8 @@ export type CommunityBotUpdateWithoutCommunityInput = {
 export type CommunityBotUncheckedUpdateWithoutCommunityInput = {
   discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discordInviteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitchSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +588,8 @@ export type CommunityBotSelect<ExtArgs extends runtime.Types.Extensions.Internal
   communityId?: boolean
   discordGuildId?: boolean
   discordGuildName?: boolean
+  discordInviteChannelId?: boolean
+  discordInviteUrl?: boolean
   twitchUserId?: boolean
   twitchLogin?: boolean
   twitchSubscriptionId?: boolean
@@ -548,6 +602,8 @@ export type CommunityBotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   communityId?: boolean
   discordGuildId?: boolean
   discordGuildName?: boolean
+  discordInviteChannelId?: boolean
+  discordInviteUrl?: boolean
   twitchUserId?: boolean
   twitchLogin?: boolean
   twitchSubscriptionId?: boolean
@@ -560,6 +616,8 @@ export type CommunityBotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   communityId?: boolean
   discordGuildId?: boolean
   discordGuildName?: boolean
+  discordInviteChannelId?: boolean
+  discordInviteUrl?: boolean
   twitchUserId?: boolean
   twitchLogin?: boolean
   twitchSubscriptionId?: boolean
@@ -572,6 +630,8 @@ export type CommunityBotSelectScalar = {
   communityId?: boolean
   discordGuildId?: boolean
   discordGuildName?: boolean
+  discordInviteChannelId?: boolean
+  discordInviteUrl?: boolean
   twitchUserId?: boolean
   twitchLogin?: boolean
   twitchSubscriptionId?: boolean
@@ -579,7 +639,7 @@ export type CommunityBotSelectScalar = {
   createdAt?: boolean
 }
 
-export type CommunityBotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "discordGuildId" | "discordGuildName" | "twitchUserId" | "twitchLogin" | "twitchSubscriptionId" | "expEnabled" | "createdAt", ExtArgs["result"]["communityBot"]>
+export type CommunityBotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "discordGuildId" | "discordGuildName" | "discordInviteChannelId" | "discordInviteUrl" | "twitchUserId" | "twitchLogin" | "twitchSubscriptionId" | "expEnabled" | "createdAt", ExtArgs["result"]["communityBot"]>
 export type CommunityBotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
 }
@@ -599,6 +659,8 @@ export type $CommunityBotPayload<ExtArgs extends runtime.Types.Extensions.Intern
     communityId: number
     discordGuildId: string | null
     discordGuildName: string | null
+    discordInviteChannelId: string | null
+    discordInviteUrl: string | null
     twitchUserId: string | null
     twitchLogin: string | null
     twitchSubscriptionId: string | null
@@ -1031,6 +1093,8 @@ export interface CommunityBotFieldRefs {
   readonly communityId: Prisma.FieldRef<"CommunityBot", 'Int'>
   readonly discordGuildId: Prisma.FieldRef<"CommunityBot", 'String'>
   readonly discordGuildName: Prisma.FieldRef<"CommunityBot", 'String'>
+  readonly discordInviteChannelId: Prisma.FieldRef<"CommunityBot", 'String'>
+  readonly discordInviteUrl: Prisma.FieldRef<"CommunityBot", 'String'>
   readonly twitchUserId: Prisma.FieldRef<"CommunityBot", 'String'>
   readonly twitchLogin: Prisma.FieldRef<"CommunityBot", 'String'>
   readonly twitchSubscriptionId: Prisma.FieldRef<"CommunityBot", 'String'>

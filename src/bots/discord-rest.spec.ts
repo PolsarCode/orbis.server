@@ -1,0 +1,64 @@
+import { REST } from '@discordjs/rest';
+import {
+  createChannelWebhook,
+  createInvite,
+  discordBotCanPost,
+  discordOnline,
+} from './discord-rest';
+
+describe('Discord requests', () => {
+  const get = jest.spyOn(REST.prototype, 'get');
+  const post = jest.spyOn(REST.prototype, 'post');
+  const token = process.env.DISCORD_BOT_TOKEN;
+
+  beforeEach(() => {
+    get.mockReset();
+    post.mockReset();
+    process.env.DISCORD_BOT_TOKEN = 'test-token';
+  });
+
+  afterAll(() => {
+    jest.restoreAllMocks();
+    if (token === undefined) delete process.env.DISCORD_BOT_TOKEN;
+    else process.env.DISCORD_BOT_TOKEN = token;
+  });
+
+  const query = () => String(get.mock.calls[0][1]?.query);
+
+  it('reads how many people are online', async () => {
+    get.mockResolvedValue({ id: '900', approximate_presence_count: 12 });
+    await expect(discordOnline('900')).resolves.toBe(12);
+    expect(get.mock.calls[0][0]).toBe('/guilds/900');
+    expect(query()).toBe('with_counts=true');
+  });
+
+  it.each([
+    ['8', true],
+    ['536871937', true],
+    ['1024', false],
+  ])('checks permissions %s', async (permissions, allowed) => {
+    get.mockResolvedValue([{ id: '900', permissions }]);
+    await expect(discordBotCanPost('900')).resolves.toBe(allowed);
+    expect(query()).toBe('after=899&limit=1');
+  });
+
+  it('creates webhooks and invites that don’t expire', async () => {
+    post.mockResolvedValueOnce({
+      id: '1',
+      token: 't',
+      guild_id: '900',
+      channel_id: '66',
+    });
+    await expect(createChannelWebhook('66')).resolves.toEqual({
+      id: '1',
+      token: 't',
+      guildId: '900',
+      channelId: '66',
+    });
+    post.mockResolvedValueOnce({ code: 'abc' });
+    await expect(createInvite('66')).resolves.toBe('https://discord.gg/abc');
+    expect(post).toHaveBeenLastCalledWith('/channels/66/invites', {
+      body: { max_age: 0, max_uses: 0 },
+    });
+  });
+});

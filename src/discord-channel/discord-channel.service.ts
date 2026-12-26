@@ -9,6 +9,7 @@ import { CommentableType } from '../../prisma/generated/client';
 import { author } from '../common/author';
 import { CommunitiesService } from '../communities/communities.service';
 import { loadNicknames } from '../communities/nicknames';
+import { addChannelWebhook } from '../bots/discord-channels';
 import { PrismaService } from '../prisma.service';
 import {
   activityMessage,
@@ -23,18 +24,12 @@ import {
   deleteWebhook,
   DiscordError,
   editMessage,
+  IncomingWebhook,
   SentMessage,
   sendMessage,
   Webhook,
   WebhookFile,
 } from './discord-webhook';
-
-export type IncomingWebhook = {
-  id: string;
-  token: string;
-  guildId: string;
-  channelId: string;
-};
 
 export type DiscordChannelSettings = {
   sendPosts?: boolean;
@@ -95,8 +90,7 @@ type SendingChannel = Channel & {
   community: MessageCommunity & { isPublic: boolean };
 };
 
-export const PRIVATE_COMMUNITY =
-  'Discord channels are only for public communities';
+const PRIVATE_COMMUNITY = 'Discord channels are only for public communities';
 
 export const ACTIVITY_DELAY_MS = 5_000;
 const RECENT_ACTIVITY_MS = 10 * 60 * 1000;
@@ -161,7 +155,7 @@ export class DiscordChannelService implements OnModuleDestroy {
   }
 
   async find(userId: number, communityId: number) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     return this.prisma.discordChannel.findUnique({
       where: { communityId },
       select: viewSelect,
@@ -173,7 +167,7 @@ export class DiscordChannelService implements OnModuleDestroy {
     communityId: number,
     settings: DiscordChannelSettings,
   ) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const { count } = await this.prisma.discordChannel.updateMany({
       where: { communityId },
       data: settings,
@@ -188,7 +182,7 @@ export class DiscordChannelService implements OnModuleDestroy {
   }
 
   async disconnect(userId: number, communityId: number) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const channel = await this.prisma.discordChannel.findUnique({
       where: { communityId },
       select: { webhookId: true, webhookToken: true },
@@ -203,13 +197,29 @@ export class DiscordChannelService implements OnModuleDestroy {
     }).catch((error) => this.warn(communityId, error));
   }
 
+  async pick(userId: number, communityId: number, channelId: string) {
+    await this.communities.assertCanUseBot(userId, communityId);
+    const community = await this.prisma.community.findUnique({
+      where: { id: communityId },
+      select: { isPublic: true },
+    });
+    if (!community?.isPublic) throw new BadRequestException(PRIVATE_COMMUNITY);
+    const { webhook, guildName } = await addChannelWebhook(
+      this.prisma,
+      communityId,
+      channelId,
+    );
+    await this.connect(userId, communityId, webhook, guildName);
+    return this.find(userId, communityId);
+  }
+
   async connect(
     userId: number,
     communityId: number,
     webhook: IncomingWebhook,
     guildName: string | null,
   ) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const community = await this.prisma.community.findUnique({
       where: { id: communityId },
       select: { isPublic: true },

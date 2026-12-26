@@ -13,38 +13,23 @@ import { AuthProvider } from '../../../prisma/generated/client';
 import { isUniqueViolation } from '../../common/prisma-errors';
 import { webUrl } from '../../common/web-url';
 import { BotService } from '../../bots/bot.service';
-import { CommunitiesService } from '../../communities/communities.service';
 import { PresenceGateway } from '../../friends/presence.gateway';
 import { PrismaService } from '../../prisma.service';
 import { StorageService } from '../../storage/storage.service';
 import { normalizeUsername, USERNAME_PATTERN } from '../../users/username';
 import { AuthService } from '../auth.service';
 import {
-  DiscordServer,
-  discordServerName,
-  discordServers,
   OAUTH_TIMEOUT_MS,
   OAuthProfile,
   oauthProviders,
-  VIEW_CHANNELS,
 } from './oauth-providers';
-import { DiscordWidget } from '../../communities/discord-widget';
-import {
-  DiscordChannelService,
-  IncomingWebhook,
-  PRIVATE_COMMUNITY,
-} from '../../discord-channel/discord-channel.service';
-import { DiscordChartService } from '../../discord-charts/discord-chart.service';
+import { BOT_PERMISSIONS_PARAM } from '../../bots/discord-rest';
 
 export type OAuthResult =
   | { access_token: string; restored?: boolean }
   | { signup: { token: string; username: string; avatarUrl: string | null } }
   | { linked: AuthProvider; avatar?: { url: string; token: string } }
-  | {
-      linked: AuthProvider;
-      communityId: number;
-      servers?: { token: string; options: DiscordServer[] };
-    };
+  | { linked: AuthProvider; communityId: number };
 
 export type OAuthConnections = {
   hasPassword: boolean;
@@ -57,21 +42,12 @@ export type OAuthConnections = {
   }[];
 };
 
-export type CommunityTarget = 'channel' | 'charts' | 'bot';
-
-export const COMMUNITY_TARGETS: CommunityTarget[] = [
-  'channel',
-  'charts',
-  'bot',
-];
-
 type StateClaims = {
   provider: AuthProvider;
   nonceHash: string;
   uid: number | null;
   client: 'web' | 'mobile';
   communityId?: number | null;
-  target?: CommunityTarget;
 };
 
 function hashNonce(nonce: string) {
@@ -92,16 +68,9 @@ type AvatarClaims = {
   url: string;
 };
 
-type ServerClaims = {
-  uid: number;
-  communityId: number;
-  servers: { id: string; name: string }[];
-};
-
 const EXPIRED = 'That sign-in link expired. Please try again.';
 const SIGNUP_EXPIRED = 'That sign-up expired. Please start again';
 const AVATAR_EXPIRED = 'That picture offer expired. Connect again to get it';
-const SERVERS_EXPIRED = 'That Discord connection expired. Connect again';
 const NONCE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
 
 function stateSecret() {
@@ -116,27 +85,8 @@ function avatarSecret() {
   return `${process.env.JWT_SECRET}:oauth-avatar`;
 }
 
-function serversSecret() {
-  return `${process.env.JWT_SECRET}:oauth-discord-servers`;
-}
-
 function redirectUri(provider: AuthProvider) {
   return `${webUrl()}/auth/${provider}/callback`;
-}
-
-function incomingWebhook(webhook: unknown): IncomingWebhook | null {
-  if (!webhook || typeof webhook !== 'object') return null;
-  const fields = webhook as Record<string, unknown>;
-  const values = [fields.id, fields.token, fields.guild_id, fields.channel_id];
-  if (!values.every((value) => typeof value === 'string' && value)) {
-    return null;
-  }
-  return {
-    id: String(fields.id),
-    token: String(fields.token),
-    guildId: String(fields.guild_id),
-    channelId: String(fields.channel_id),
-  };
 }
 
 function addedGuild(guild: unknown): { id: string; name: string } | null {
@@ -154,10 +104,7 @@ export class OAuthService {
     private jwt: JwtService,
     private auth: AuthService,
     private presence: PresenceGateway,
-    private communities: CommunitiesService,
     private storage: StorageService,
-    private discordChannel: DiscordChannelService,
-    private discordCharts: DiscordChartService,
     private bots: BotService,
   ) {}
 
@@ -175,7 +122,7 @@ export class OAuthService {
     uid: number | null,
     communityId: number | null = null,
     client: 'web' | 'mobile' = 'web',
-    target: CommunityTarget | null = null,
+    guildId: string | null = null,
   ) {
     const config = this.configured(provider);
     if (!NONCE_PATTERN.test(nonce)) throw new BadRequestException(EXPIRED);
@@ -186,7 +133,6 @@ export class OAuthService {
       uid,
       communityId,
       client,
-      ...(target && { target }),
     };
     const state = this.jwt.sign(claims, {
       secret: stateSecret(),
@@ -196,17 +142,11 @@ export class OAuthService {
       client_id: config.clientId()!,
       redirect_uri: redirectUri(provider),
       response_type: 'code',
-      scope:
-        target === 'bot'
-          ? config.botScope
-          : target && config.channelScope
-            ? config.channelScope
-            : communityId !== null
-              ? (config.communityScope ?? config.scope)
-              : config.scope,
+      scope: communityId !== null ? config.botScope : config.scope,
       state,
-      ...(target === 'bot' &&
-        provider === 'discord' && { permissions: VIEW_CHANNELS }),
+      ...(communityId !== null &&
+        provider === 'discord' && { permissions: BOT_PERMISSIONS_PARAM }),
+      ...(guildId && { guild_id: guildId, disable_guild_select: 'true' }),
     });
     return `${config.authorizeUrl}?${params}`;
   }
@@ -216,44 +156,24 @@ export class OAuthService {
     provider: AuthProvider,
     communityId: number,
     nonce: string,
-    target: CommunityTarget | null = null,
   ) {
     if (provider !== 'twitch' && provider !== 'discord') {
       throw new BadRequestException(
         'Communities can only connect Twitch or Discord',
       );
     }
-    if (target === 'bot') {
-      await this.bots.assertCanConnect(userId, communityId, provider);
-      return this.authorizeUrl(
-        provider,
-        nonce,
-        userId,
-        communityId,
-        'web',
-        target,
-      );
-    }
-    if (target && provider !== 'discord') {
-      throw new BadRequestException('Only Discord channels can be connected');
-    }
-    await this.communities.assertCanManage(userId, communityId);
-    if (target === 'channel') {
-      const community = await this.prisma.community.findUnique({
-        where: { id: communityId },
-        select: { isPublic: true },
-      });
-      if (!community?.isPublic) {
-        throw new BadRequestException(PRIVATE_COMMUNITY);
-      }
-    }
+    const guildId = await this.bots.assertCanConnect(
+      userId,
+      communityId,
+      provider,
+    );
     return this.authorizeUrl(
       provider,
       nonce,
       userId,
       communityId,
       'web',
-      target,
+      guildId,
     );
   }
 
@@ -263,10 +183,7 @@ export class OAuthService {
     viewerId: number,
   ): Promise<OAuthResult> {
     const claims = this.verifyState(provider, state, nonce);
-    const { profile, accessToken, webhook, guild } = await this.fetchProfile(
-      provider,
-      code,
-    );
+    const { profile, guild } = await this.fetchProfile(provider, code);
 
     if (typeof claims.communityId === 'number') {
       if (claims.uid !== viewerId) {
@@ -274,37 +191,9 @@ export class OAuthService {
           'Log in to the account you’re connecting, then try again.',
         );
       }
-      if (claims.target === 'bot') {
-        await this.connectBot(viewerId, claims.communityId, provider, {
-          profile,
-          guild,
-        });
-        return { linked: provider, communityId: claims.communityId };
-      }
-      if (provider === 'discord' && claims.target) {
-        await this.connectChannel(
-          viewerId,
-          claims.communityId,
-          accessToken,
-          webhook,
-          claims.target,
-        );
-        return { linked: provider, communityId: claims.communityId };
-      }
-      if (provider === 'discord') {
-        return {
-          linked: provider,
-          communityId: claims.communityId,
-          servers: await this.serverChoice(
-            viewerId,
-            claims.communityId,
-            accessToken,
-          ),
-        };
-      }
-      await this.communities.connectTwitch(viewerId, claims.communityId, {
-        id: profile.id,
-        login: profile.username,
+      await this.connectBot(viewerId, claims.communityId, provider, {
+        profile,
+        guild,
       });
       return { linked: provider, communityId: claims.communityId };
     }
@@ -402,37 +291,6 @@ export class OAuthService {
       if (isUniqueViolation(error)) throw taken();
       throw error;
     }
-  }
-
-  async connectDiscordServer(
-    userId: number,
-    token: string,
-    serverId: string,
-  ): Promise<{ communityId: number; name: string } & DiscordWidget> {
-    let claims: ServerClaims;
-    try {
-      claims = this.jwt.verify<ServerClaims>(token, {
-        secret: serversSecret(),
-      });
-    } catch {
-      throw new BadRequestException(SERVERS_EXPIRED);
-    }
-    if (claims.uid !== userId) {
-      throw new ForbiddenException(
-        'Log in to the account you’re connecting, then try again.',
-      );
-    }
-    const server = claims.servers.find(({ id }) => id === serverId);
-    if (!server) {
-      throw new BadRequestException('Pick one of the servers you manage');
-    }
-
-    const widget = await this.communities.connectDiscord(
-      userId,
-      claims.communityId,
-      server,
-    );
-    return { communityId: claims.communityId, name: server.name, ...widget };
   }
 
   async useLinkedAvatar(
@@ -580,15 +438,9 @@ export class OAuthService {
       });
       if (!response.ok)
         throw new Error(`Token request failed with ${response.status}`);
-      const {
-        access_token: accessToken,
-        webhook,
-        guild,
-      } = await response.json();
+      const { access_token: accessToken, guild } = await response.json();
       return {
         profile: await config.profile(accessToken, clientId),
-        accessToken: String(accessToken),
-        webhook: incomingWebhook(webhook),
         guild: addedGuild(guild),
       };
     } catch {
@@ -667,62 +519,6 @@ export class OAuthService {
       );
     }
     await this.bots.connectDiscord(userId, communityId, guild);
-  }
-
-  private async connectChannel(
-    userId: number,
-    communityId: number,
-    accessToken: string,
-    webhook: IncomingWebhook | null,
-    target: CommunityTarget,
-  ) {
-    if (!webhook) {
-      throw new BadGatewayException(
-        'Discord didn’t set up the channel. Please try again.',
-      );
-    }
-    const serverName = await discordServerName(
-      accessToken,
-      webhook.guildId,
-    ).catch(() => null);
-    const service =
-      target === 'charts' ? this.discordCharts : this.discordChannel;
-    await service.connect(userId, communityId, webhook, serverName);
-  }
-
-  private async serverChoice(
-    userId: number,
-    communityId: number,
-    accessToken: string,
-  ) {
-    await this.communities.assertCanManage(userId, communityId);
-
-    let options: DiscordServer[];
-    try {
-      options = await discordServers(accessToken);
-    } catch {
-      throw new BadGatewayException(
-        'Couldn’t get your Discord servers. Please try again.',
-      );
-    }
-    if (options.length === 0) {
-      throw new BadRequestException(
-        'You don’t manage any Discord servers. You need the Manage Server permission to connect one',
-      );
-    }
-
-    const claims: ServerClaims = {
-      uid: userId,
-      communityId,
-      servers: options.map(({ id, name }) => ({ id, name })),
-    };
-    return {
-      token: this.jwt.sign(claims, {
-        secret: serversSecret(),
-        expiresIn: '30m',
-      }),
-      options,
-    };
   }
 
   private async avatarOffer(userId: number, url: string | null) {

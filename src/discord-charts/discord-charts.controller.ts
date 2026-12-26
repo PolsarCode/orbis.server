@@ -8,9 +8,11 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Put,
   UseGuards,
 } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt.guard';
+import { PickDiscordChannelDto } from '../bots/dto/pick-discord-channel.dto';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
 import { MINUTE, RateLimit } from '../common/throttle';
 import { UserId } from '../common/user-id';
@@ -34,6 +36,18 @@ export class DiscordChartsController {
   ) {
     return {
       channel: await this.discordCharts.find(userId, communityId),
+    };
+  }
+
+  @RateLimit(10, MINUTE)
+  @Put()
+  async pick(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Body() { channelId }: PickDiscordChannelDto,
+  ) {
+    return {
+      channel: await this.discordCharts.pick(userId, communityId, channelId),
     };
   }
 

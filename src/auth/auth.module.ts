@@ -13,9 +13,6 @@ import { PrismaService } from '../prisma.service';
 import { StorageModule } from '../storage/storage.module';
 import { PresenceModule } from '../friends/presence.module';
 import { BotsModule } from '../bots/bots.module';
-import { CommunitiesModule } from '../communities/communities.module';
-import { DiscordChannelModule } from '../discord-channel/discord-channel.module';
-import { DiscordChartsModule } from '../discord-charts/discord-charts.module';
 import { TwoFactorController } from './two-factor/two-factor.controller';
 import { TwoFactorService } from './two-factor/two-factor.service';
 
@@ -24,9 +21,6 @@ import { TwoFactorService } from './two-factor/two-factor.service';
     PassportModule,
     StorageModule,
     PresenceModule,
-    CommunitiesModule,
-    DiscordChannelModule,
-    DiscordChartsModule,
     BotsModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET,

@@ -8,12 +8,9 @@ import { JwtService } from '@nestjs/jwt';
 import { createHash } from 'node:crypto';
 import { Prisma } from '../../../prisma/generated/client';
 import { PrismaService } from '../../prisma.service';
-import { CommunitiesService } from '../../communities/communities.service';
 import { PresenceGateway } from '../../friends/presence.gateway';
 import { StorageService } from '../../storage/storage.service';
 import { BotService } from '../../bots/bot.service';
-import { DiscordChannelService } from '../../discord-channel/discord-channel.service';
-import { DiscordChartService } from '../../discord-charts/discord-chart.service';
 import { AuthService } from '../auth.service';
 import { oauthProviders } from './oauth-providers';
 import { OAuthService } from './oauth.service';
@@ -41,14 +38,7 @@ describe('OAuthService', () => {
     generateToken: jest.fn((id: number) => ({ access_token: `token-${id}` })),
   };
   const presence = { stopLive: jest.fn() };
-  const communities = {
-    assertCanManage: jest.fn(),
-    connectTwitch: jest.fn(),
-    connectDiscord: jest.fn(),
-  };
   const storage = { uploadImage: jest.fn(), delete: jest.fn() };
-  const discordChannel = { connect: jest.fn() };
-  const discordCharts = { connect: jest.fn() };
   const bots = {
     assertCanConnect: jest.fn(),
     connectDiscord: jest.fn(),
@@ -59,10 +49,7 @@ describe('OAuthService', () => {
     jwt,
     auth as unknown as AuthService,
     presence as unknown as PresenceGateway,
-    communities as unknown as CommunitiesService,
     storage as unknown as StorageService,
-    discordChannel as unknown as DiscordChannelService,
-    discordCharts as unknown as DiscordChartService,
     bots as unknown as BotService,
   );
   const fetchMock = jest.fn();
@@ -388,333 +375,6 @@ describe('OAuthService', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('connects a Twitch channel to a community for its admins', async () => {
-    fetchMock
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({ access_token: 'twitch-token' }),
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          data: [
-            { id: '77', login: 'seasonalclub', display_name: 'Seasonal Club' },
-          ],
-        }),
-      });
-    const url = await service.communityAuthorizeUrl(5, 'twitch', 12, NONCE);
-    const state = new URL(url).searchParams.get('state')!;
-
-    const result = await service.complete(
-      'twitch',
-      { code: 'code', state, nonce: NONCE },
-      5,
-    );
-
-    expect(communities.assertCanManage).toHaveBeenCalledWith(5, 12);
-    expect(communities.connectTwitch).toHaveBeenCalledWith(5, 12, {
-      id: '77',
-      login: 'seasonalclub',
-    });
-    expect(result).toEqual({ linked: 'twitch', communityId: 12 });
-  });
-
-  describe('Discord servers for communities', () => {
-    const guilds = [
-      {
-        id: '900',
-        name: 'Seasonal Club',
-        icon: 'abc',
-        owner: true,
-        permissions: '0',
-      },
-      {
-        id: '901',
-        name: 'Mod Team',
-        icon: null,
-        owner: false,
-        permissions: '32',
-      },
-      { id: '902', name: 'Admins', icon: null, owner: false, permissions: '8' },
-      {
-        id: '903',
-        name: 'Just a member',
-        icon: null,
-        owner: false,
-        permissions: '1024',
-      },
-    ];
-
-    function discordWithServers(servers: unknown[] = guilds) {
-      discordUser();
-      fetchMock.mockResolvedValueOnce({ ok: true, json: async () => servers });
-    }
-
-    async function connectCommunity(viewer = 5) {
-      const url = await service.communityAuthorizeUrl(5, 'discord', 12, NONCE);
-      const state = new URL(url).searchParams.get('state')!;
-      return service.complete(
-        'discord',
-        { code: 'code', state, nonce: NONCE },
-        viewer,
-      );
-    }
-
-    async function serverToken() {
-      discordWithServers();
-      const result = await connectCommunity();
-      if (!('servers' in result) || !result.servers)
-        throw new Error('Expected servers');
-      return result.servers.token;
-    }
-
-    it('asks Discord for the server list only when connecting a community', async () => {
-      const community = new URL(
-        await service.communityAuthorizeUrl(5, 'discord', 12, NONCE),
-      );
-      const login = new URL(service.authorizeUrl('discord', NONCE, null));
-
-      expect(community.searchParams.get('scope')).toBe('identify guilds');
-      expect(login.searchParams.get('scope')).toBe('identify email');
-      expect(communities.assertCanManage).toHaveBeenCalledWith(5, 12);
-    });
-
-    it('offers only the servers the admin owns or manages', async () => {
-      discordWithServers();
-
-      const result = await connectCommunity();
-
-      expect(result).toEqual({
-        linked: 'discord',
-        communityId: 12,
-        servers: {
-          token: expect.any(String),
-          options: [
-            {
-              id: '900',
-              name: 'Seasonal Club',
-              iconUrl: 'https://cdn.discordapp.com/icons/900/abc.png?size=64',
-            },
-            { id: '901', name: 'Mod Team', iconUrl: null },
-            { id: '902', name: 'Admins', iconUrl: null },
-          ],
-        },
-      });
-      expect(fetchMock).toHaveBeenLastCalledWith(
-        'https://discord.com/api/users/@me/guilds',
-        expect.anything(),
-      );
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-
-    it('explains when the admin manages no servers', async () => {
-      discordWithServers([guilds[3]]);
-
-      await expect(connectCommunity()).rejects.toThrow(BadRequestException);
-    });
-
-    it('connects the server the admin picks', async () => {
-      const token = await serverToken();
-      communities.connectDiscord.mockResolvedValueOnce({
-        online: 42,
-        inviteUrl: 'https://discord.com/invite/abc',
-      });
-
-      await expect(
-        service.connectDiscordServer(5, token, '901'),
-      ).resolves.toEqual({
-        communityId: 12,
-        name: 'Mod Team',
-        online: 42,
-        inviteUrl: 'https://discord.com/invite/abc',
-      });
-      expect(communities.connectDiscord).toHaveBeenCalledWith(5, 12, {
-        id: '901',
-        name: 'Mod Team',
-      });
-    });
-
-    it('refuses a server that wasn’t offered', async () => {
-      const token = await serverToken();
-
-      await expect(
-        service.connectDiscordServer(5, token, '903'),
-      ).rejects.toThrow(BadRequestException);
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-
-    it('refuses a pick from another account', async () => {
-      const token = await serverToken();
-
-      await expect(
-        service.connectDiscordServer(6, token, '900'),
-      ).rejects.toThrow(ForbiddenException);
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-
-    it('refuses a server list it didn’t make', async () => {
-      const forged = new JwtService({ secret: 'other' }).sign({
-        uid: 5,
-        communityId: 12,
-        servers: [{ id: '903', name: 'Just a member' }],
-      });
-
-      await expect(
-        service.connectDiscordServer(5, forged, '903'),
-      ).rejects.toThrow(BadRequestException);
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('Discord channels', () => {
-    beforeEach(() => {
-      prisma.community.findUnique.mockResolvedValue({ isPublic: true });
-    });
-
-    const webhook = {
-      id: '111',
-      token: 'hook-token',
-      guild_id: '900',
-      channel_id: '66',
-      name: 'Orbis',
-    };
-
-    function discordWithWebhook(hook: unknown = webhook) {
-      fetchMock
-        .mockResolvedValueOnce({
-          ok: true,
-          json: async () => ({ access_token: 'discord-token', webhook: hook }),
-        })
-        .mockResolvedValueOnce({
-          ok: true,
-          json: async () => ({ id: '42', username: 'naruto', verified: true }),
-        });
-    }
-
-    function discordServer() {
-      fetchMock.mockResolvedValueOnce({
-        ok: true,
-        json: async () => [{ id: '900', name: 'Seasonal Club' }],
-      });
-    }
-
-    async function connectChannel(
-      viewer = 5,
-      target: 'channel' | 'charts' = 'channel',
-    ) {
-      const url = await service.communityAuthorizeUrl(
-        5,
-        'discord',
-        12,
-        NONCE,
-        target,
-      );
-      const state = new URL(url).searchParams.get('state')!;
-      return service.complete(
-        'discord',
-        { code: 'code', state, nonce: NONCE },
-        viewer,
-      );
-    }
-
-    it('asks Discord to add a webhook to a channel the admin picks', async () => {
-      const url = new URL(
-        await service.communityAuthorizeUrl(5, 'discord', 12, NONCE, 'channel'),
-      );
-
-      expect(url.searchParams.get('scope')).toBe(
-        'identify guilds webhook.incoming',
-      );
-      expect(communities.assertCanManage).toHaveBeenCalledWith(5, 12);
-    });
-
-    it('won’t connect a channel to a private community', async () => {
-      prisma.community.findUnique.mockResolvedValue({ isPublic: false });
-
-      await expect(
-        service.communityAuthorizeUrl(5, 'discord', 12, NONCE, 'channel'),
-      ).rejects.toThrow(BadRequestException);
-    });
-
-    it('only connects Discord channels', async () => {
-      await expect(
-        service.communityAuthorizeUrl(5, 'twitch', 12, NONCE, 'channel'),
-      ).rejects.toThrow(BadRequestException);
-    });
-
-    it('connects the channel Discord added the webhook to', async () => {
-      discordWithWebhook();
-      discordServer();
-
-      const result = await connectChannel();
-
-      expect(result).toEqual({ linked: 'discord', communityId: 12 });
-      expect(discordChannel.connect).toHaveBeenCalledWith(
-        5,
-        12,
-        { id: '111', token: 'hook-token', guildId: '900', channelId: '66' },
-        'Seasonal Club',
-      );
-      expect(discordCharts.connect).not.toHaveBeenCalled();
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-
-    it('asks for a webhook for weekly charts, even in a private community', async () => {
-      prisma.community.findUnique.mockResolvedValue({ isPublic: false });
-
-      const url = new URL(
-        await service.communityAuthorizeUrl(5, 'discord', 12, NONCE, 'charts'),
-      );
-
-      expect(url.searchParams.get('scope')).toBe(
-        'identify guilds webhook.incoming',
-      );
-      expect(communities.assertCanManage).toHaveBeenCalledWith(5, 12);
-      expect(
-        jwt.verify(url.searchParams.get('state')!, {
-          secret: 'test-secret:oauth-state',
-        }),
-      ).toMatchObject({ communityId: 12, target: 'charts' });
-    });
-
-    it('sends a charts webhook to weekly charts, not the feed', async () => {
-      discordWithWebhook();
-      discordServer();
-
-      const result = await connectChannel(5, 'charts');
-
-      expect(result).toEqual({ linked: 'discord', communityId: 12 });
-      expect(discordCharts.connect).toHaveBeenCalledWith(
-        5,
-        12,
-        { id: '111', token: 'hook-token', guildId: '900', channelId: '66' },
-        'Seasonal Club',
-      );
-      expect(discordChannel.connect).not.toHaveBeenCalled();
-      expect(communities.connectDiscord).not.toHaveBeenCalled();
-    });
-
-    it('only sets up weekly charts in Discord', async () => {
-      await expect(
-        service.communityAuthorizeUrl(5, 'twitch', 12, NONCE, 'charts'),
-      ).rejects.toThrow(BadRequestException);
-    });
-
-    it('explains when Discord didn’t add a webhook', async () => {
-      discordWithWebhook(null);
-
-      await expect(connectChannel()).rejects.toThrow(BadGatewayException);
-      expect(discordChannel.connect).not.toHaveBeenCalled();
-    });
-
-    it('connects only for the admin who started it', async () => {
-      discordWithWebhook();
-
-      await expect(connectChannel(6)).rejects.toThrow(ForbiddenException);
-      expect(discordChannel.connect).not.toHaveBeenCalled();
-    });
-  });
-
   describe('profile pictures', () => {
     const DISCORD_PICTURE =
       'https://cdn.discordapp.com/avatars/42/abc.png?size=512';
@@ -934,7 +594,7 @@ describe('OAuthService', () => {
       profile: object,
     ) {
       const url = new URL(
-        await service.communityAuthorizeUrl(7, provider, 3, NONCE, 'bot'),
+        await service.communityAuthorizeUrl(7, provider, 3, NONCE),
       );
       fetchMock
         .mockResolvedValueOnce({
@@ -963,11 +623,24 @@ describe('OAuthService', () => {
       expect(url.searchParams.get('scope')).toBe(
         'identify bot applications.commands',
       );
-      expect(url.searchParams.get('permissions')).toBe('1024');
+      expect(url.searchParams.get('permissions')).toBe('536871937');
+      expect(url.searchParams.has('guild_id')).toBe(false);
       expect(bots.connectDiscord).toHaveBeenCalledWith(7, 3, {
         id: '9',
         name: 'Server',
       });
+    });
+
+    it('opens Discord on the connected server to update permissions', async () => {
+      bots.assertCanConnect.mockResolvedValueOnce('9');
+      const url = new URL(
+        await service.communityAuthorizeUrl(7, 'discord', 3, NONCE),
+      );
+      expect(url.searchParams.get('scope')).toBe(
+        'identify bot applications.commands',
+      );
+      expect(url.searchParams.get('guild_id')).toBe('9');
+      expect(url.searchParams.get('disable_guild_select')).toBe('true');
     });
 
     it('fails when Discord doesn’t report a server', async () => {
@@ -996,7 +669,7 @@ describe('OAuthService', () => {
     it('doesn’t start without access to the bot', async () => {
       bots.assertCanConnect.mockRejectedValueOnce(new ForbiddenException());
       await expect(
-        service.communityAuthorizeUrl(7, 'discord', 3, NONCE, 'bot'),
+        service.communityAuthorizeUrl(7, 'discord', 3, NONCE),
       ).rejects.toThrow(ForbiddenException);
     });
   });

@@ -12,10 +12,7 @@ import { ExploreCommunitiesDto } from './dto/explore-communities.dto';
 import { UpdateCommunityDto } from './dto/update-community.dto';
 import { ADMINISTRATOR, CommunityRole, isAdministrator } from './permissions';
 import { MAX_INT } from './community-member.guard';
-import {
-  AuthProvider,
-  Community as CommunityModel,
-} from '../../prisma/generated/client';
+import { Community as CommunityModel } from '../../prisma/generated/client';
 import { assertBotAccess, canUseBot } from '../bots/bot-access';
 import {
   connectionSelect,
@@ -31,7 +28,7 @@ import {
 } from '../friends/presence.gateway';
 import { NextStream, TwitchLiveService } from '../friends/twitch-live.service';
 import { isHeadAdminAccount } from '../users/head-admin';
-import { DiscordWidget, discordWidget } from './discord-widget';
+import { discordStatus, DiscordStatus } from './discord-status';
 import { deleteWebhook } from '../discord-channel/discord-webhook';
 import { discussionCleanup } from '../comments/discussion-cleanup';
 import { requireEstablishedAccount } from '../common/new-account';
@@ -63,7 +60,8 @@ export type CommunityWithRole = CommunityModel & {
   memberCount?: number;
   live?: boolean;
   nextStream?: NextStream | null;
-  discord?: DiscordWidget | null;
+  discordGuildName?: string | null;
+  discord?: DiscordStatus | null;
   showLibraryUpdates?: boolean;
   showChatActivity?: boolean;
   hasChatActivity?: boolean;
@@ -569,105 +567,18 @@ export class CommunitiesService {
     });
   }
 
-  async assertCanManage(userId: number, communityId: number) {
-    await this.requireRole(userId, communityId, 'admin');
-  }
-
-  async connectTwitch(
-    userId: number,
-    communityId: number,
-    channel: { id: string; login: string },
-  ) {
-    await this.requireRole(userId, communityId, 'admin');
-    await this.releaseBot(userId, communityId, 'twitch', channel.id);
-    await this.prisma.community.update({
-      where: { id: communityId },
-      data: { twitchUserId: channel.id, twitchLogin: channel.login },
-    });
-  }
-
-  async connectDiscord(
-    userId: number,
-    communityId: number,
-    server: { id: string; name: string },
-  ): Promise<DiscordWidget> {
-    await this.requireRole(userId, communityId, 'admin');
-    await this.releaseBot(userId, communityId, 'discord', server.id);
-    await this.prisma.community.update({
-      where: { id: communityId },
-      data: { discordGuildId: server.id, discordGuildName: server.name },
-    });
-    return discordWidget(server.id);
-  }
-
-  async unfinishedDiscord(
-    userId: number,
-  ): Promise<{ id: number; name: string; discordGuildName: string | null }[]> {
-    const memberships = await this.prisma.membership.findMany({
-      where: { userId, community: { discordGuildId: { not: null } } },
-      select: {
-        community: {
-          select: {
-            id: true,
-            name: true,
-            discordGuildId: true,
-            discordGuildName: true,
-          },
-        },
-      },
-    });
-
-    const unfinished = await Promise.all(
-      memberships.map(async ({ community }) => {
-        const role = await this.roleOf(userId, community.id);
-        if (role !== 'owner' && role !== 'admin') return null;
-        const { online } = await discordWidget(community.discordGuildId!);
-        if (online !== null) return null;
-        return {
-          id: community.id,
-          name: community.name,
-          discordGuildName: community.discordGuildName,
-        };
-      }),
-    );
-
-    return unfinished.filter((community) => community !== null);
-  }
-
-  async disconnectDiscord(userId: number, communityId: number) {
-    await this.requireRole(userId, communityId, 'admin');
-    await this.releaseBot(userId, communityId, 'discord');
-    await this.prisma.community.update({
-      where: { id: communityId },
-      data: { discordGuildId: null, discordGuildName: null },
-    });
+  assertCanUseBot(userId: number, communityId: number) {
+    return assertBotAccess(this.prisma, userId, communityId);
   }
 
   async disconnectTwitch(userId: number, communityId: number) {
-    await this.requireRole(userId, communityId, 'admin');
-    await this.releaseBot(userId, communityId, 'twitch');
+    await assertBotAccess(this.prisma, userId, communityId);
+    await disconnectBot(this.prisma, communityId, 'twitch');
     await this.prisma.community.update({
       where: { id: communityId },
       data: { twitchUserId: null, twitchLogin: null },
     });
     await this.presence.stopCommunityLive(communityId);
-  }
-
-  private async releaseBot(
-    userId: number,
-    communityId: number,
-    platform: AuthProvider,
-    keepId?: string,
-  ) {
-    const bot = await this.prisma.communityBot.findUnique({
-      where: { communityId },
-      select: connectionSelect,
-    });
-    const current =
-      platform === 'discord' ? bot?.discordGuildId : bot?.twitchUserId;
-    if (!current || current === keepId) return;
-    await assertBotAccess(this.prisma, userId, communityId);
-    await disconnectBot(this.prisma, communityId, platform);
   }
 
   async nextRailPosition(userId: number): Promise<number> {
@@ -890,7 +801,7 @@ export class CommunitiesService {
   }
 
   async findOne(userId: number, id: number): Promise<CommunityWithRole | null> {
-    const [community, role, membership, banned] = await Promise.all([
+    const [community, role, membership, banned, bot] = await Promise.all([
       this.prisma.community.findUnique({
         where: { id },
         include: { _count: { select: { memberships: true } } },
@@ -901,6 +812,16 @@ export class CommunitiesService {
         select: { showLibraryUpdates: true, showChatActivity: true },
       }),
       isBanned(this.prisma, userId, id),
+      this.prisma.communityBot.findUnique({
+        where: { communityId: id },
+        select: {
+          discordGuildId: true,
+          discordGuildName: true,
+          discordInviteUrl: true,
+          twitchUserId: true,
+          expEnabled: true,
+        },
+      }),
     ]);
     if (!community || (!role && !community.isPublic)) return null;
 
@@ -908,8 +829,10 @@ export class CommunitiesService {
     const showLive = rest.showTwitchLive && rest.twitchUserId;
     const [nextStream, discord, chat] = await Promise.all([
       showLive ? this.twitch.nextStream(rest.twitchUserId!) : null,
-      rest.discordGuildId ? discordWidget(rest.discordGuildId) : null,
-      this.chatFeatures(id),
+      bot?.discordGuildId
+        ? discordStatus(bot.discordGuildId, bot.discordInviteUrl)
+        : null,
+      this.chatFeatures(id, bot),
     ]);
     const manages = role === 'owner' || role === 'admin';
     return {
@@ -919,12 +842,10 @@ export class CommunitiesService {
       live: Boolean(showLive) && this.presence.isCommunityLive(id),
       nextStream,
       ...chat,
+      discordGuildName: bot?.discordGuildName ?? null,
       discord:
-        discord && !manages
-          ? {
-              online: rest.showDiscordOnline ? discord.online : null,
-              inviteUrl: rest.showDiscordInvite ? discord.inviteUrl : null,
-            }
+        discord && !manages && !rest.showDiscordOnline
+          ? { ...discord, online: null }
           : discord,
       ...(role && {
         showLibraryUpdates: membership?.showLibraryUpdates,
@@ -934,12 +855,15 @@ export class CommunitiesService {
     };
   }
 
-  private async chatFeatures(communityId: number) {
-    const [bot, activity, exp] = await Promise.all([
-      this.prisma.communityBot.findUnique({
-        where: { communityId },
-        select: { discordGuildId: true, twitchUserId: true, expEnabled: true },
-      }),
+  private async chatFeatures(
+    communityId: number,
+    bot: {
+      discordGuildId: string | null;
+      twitchUserId: string | null;
+      expEnabled: boolean;
+    } | null,
+  ) {
+    const [activity, exp] = await Promise.all([
       this.prisma.chatActivity.findFirst({
         where: { communityId },
         select: { communityId: true },
@@ -999,10 +923,13 @@ export class CommunitiesService {
       showTwitchLive,
       showTwitchClips,
       showDiscordOnline,
-      showDiscordInvite,
     }: UpdateCommunityDto,
   ): Promise<CommunityWithRole> {
     const role = await this.requireRole(userId, communityId, 'admin');
+    const connection = [showTwitchLive, showTwitchClips, showDiscordOnline];
+    if (connection.some((value) => value !== undefined)) {
+      await assertBotAccess(this.prisma, userId, communityId);
+    }
     const community = await this.prisma.community.update({
       where: { id: communityId },
       data: {
@@ -1014,7 +941,6 @@ export class CommunitiesService {
         showTwitchLive,
         showTwitchClips,
         showDiscordOnline,
-        showDiscordInvite,
       },
     });
     if (showTwitchLive === false) {

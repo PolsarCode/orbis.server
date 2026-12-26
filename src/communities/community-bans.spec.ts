@@ -16,7 +16,6 @@ function setup(banned: boolean) {
         isPublic: true,
         showTwitchLive: false,
         twitchUserId: null,
-        discordGuildId: null,
         _count: { memberships: 3 },
       }),
     },

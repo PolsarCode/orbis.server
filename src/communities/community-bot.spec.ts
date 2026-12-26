@@ -75,14 +75,17 @@ describe('A community’s bot outside the Bot page', () => {
     ]);
   });
 
-  it('stops admins without access from removing it in Settings', async () => {
+  it('stops admins without access from changing connections', async () => {
     admin(null);
-    await expect(service.disconnectDiscord(ADMIN, 3)).rejects.toThrow(
+    await expect(service.disconnectTwitch(ADMIN, 3)).rejects.toThrow(
       ForbiddenException,
     );
     await expect(
-      service.connectTwitch(ADMIN, 3, { id: '11', login: 'other' }),
+      service.update(ADMIN, 3, { showTwitchLive: false }),
     ).rejects.toThrow(ForbiddenException);
+    await expect(service.assertCanUseBot(ADMIN, 3)).rejects.toThrow(
+      ForbiddenException,
+    );
     expect(prisma.community.update).not.toHaveBeenCalled();
     expect(disconnectBot).not.toHaveBeenCalled();
   });
@@ -93,11 +96,12 @@ describe('A community’s bot outside the Bot page', () => {
     expect(disconnectBot).toHaveBeenCalledWith(prisma, 3, 'twitch');
   });
 
-  it('leaves it alone when the same channel is connected again', async () => {
+  it('still lets admins without access change other settings', async () => {
     admin(null);
-    await service.connectTwitch(ADMIN, 3, { id: '10', login: 'same' });
-    expect(disconnectBot).not.toHaveBeenCalled();
-    expect(prisma.community.update).toHaveBeenCalled();
+    prisma.community.update.mockResolvedValue({ id: 3 });
+    await expect(
+      service.update(ADMIN, 3, { name: 'Konoha' }),
+    ).resolves.toMatchObject({ role: 'admin' });
   });
 
   it('takes access away with the admin role', async () => {

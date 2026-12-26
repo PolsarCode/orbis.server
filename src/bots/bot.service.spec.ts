@@ -12,13 +12,30 @@ import { Prisma } from '../../prisma/generated/client';
 import { ADMINISTRATOR } from '../communities/permissions';
 import { PrismaService } from '../prisma.service';
 import { BotService } from './bot.service';
-import { discordTextChannels, leaveDiscordServer } from './discord-rest';
+import { deleteWebhook } from '../discord-channel/discord-webhook';
+import {
+  createInvite,
+  discordBotCanPost,
+  discordTextChannels,
+  leaveDiscordServer,
+} from './discord-rest';
 import { SaveExpDto } from './dto/save-exp.dto';
 import { ExpService } from './exp.service';
 import { subscribeToTwitchChat, unsubscribeFromTwitchChat } from './twitch-api';
 
+jest.mock('../discord-channel/discord-webhook', () => ({
+  deleteWebhook: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('../communities/discord-status', () => ({
+  discordStatus: jest.fn(() =>
+    Promise.resolve({ online: 40, inviteUrl: null }),
+  ),
+}));
 jest.mock('./discord-rest', () => ({
   discordBotToken: () => 'token',
+  discordBotCanPost: jest.fn(),
+  createInvite: jest.fn(),
+  channelProblem: () => 'Problem',
   discordTextChannels: jest.fn(),
   leaveDiscordServer: jest.fn(() => Promise.resolve()),
 }));
@@ -39,7 +56,12 @@ describe('BotService', () => {
     block: { findMany: jest.fn() },
     user: { findMany: jest.fn() },
     $queryRaw: jest.fn(),
-    community: { findUnique: jest.fn(), update: jest.fn() },
+    community: {
+      findUnique: jest.fn(),
+      update: jest.fn(),
+    },
+    discordChannel: { findMany: jest.fn(), deleteMany: jest.fn() },
+    discordChartChannel: { findMany: jest.fn(), deleteMany: jest.fn() },
     communityBot: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
@@ -65,6 +87,8 @@ describe('BotService', () => {
   const connected = {
     discordGuildId: '9',
     discordGuildName: 'Server',
+    discordInviteChannelId: null,
+    discordInviteUrl: null,
     twitchUserId: '10',
     twitchLogin: 'channel',
     twitchSubscriptionId: 'sub',
@@ -95,6 +119,8 @@ describe('BotService', () => {
     prisma.communityBot.findUnique.mockResolvedValue(connected);
     prisma.communityBot.updateMany.mockResolvedValue({ count: 1 });
     prisma.communityBot.count.mockResolvedValue(0);
+    prisma.discordChannel.findMany.mockResolvedValue([]);
+    prisma.discordChartChannel.findMany.mockResolvedValue([]);
     prisma.expRule.findMany.mockResolvedValue([]);
     prisma.expRule.count.mockResolvedValue(0);
   });
@@ -121,7 +147,6 @@ describe('BotService', () => {
   describe('access', () => {
     const calls: [string, () => Promise<unknown>][] = [
       ['open the page', () => service.find(USER, COMMUNITY)],
-      ['list channels', () => service.channels(USER, COMMUNITY)],
       ['list members', () => service.members(USER, COMMUNITY, 1)],
       [
         'save EXP',
@@ -198,10 +223,90 @@ describe('BotService', () => {
       clientVersion: 'test',
     });
 
-    it('refuses a second server before going to Discord', async () => {
+    it('refuses a second channel before going to Twitch', async () => {
+      await expect(
+        service.assertCanConnect(OWNER, COMMUNITY, 'twitch'),
+      ).rejects.toThrow(ConflictException);
+    });
+
+    it('goes back to the same Discord server to update permissions', async () => {
       await expect(
         service.assertCanConnect(OWNER, COMMUNITY, 'discord'),
-      ).rejects.toThrow(ConflictException);
+      ).resolves.toBe('9');
+    });
+
+    it('lets a community without the bot pick any server', async () => {
+      prisma.communityBot.findUnique.mockResolvedValue(null);
+      await expect(
+        service.assertCanConnect(OWNER, COMMUNITY, 'discord'),
+      ).resolves.toBeNull();
+    });
+
+    it('stops admins without access from connecting or disconnecting', async () => {
+      as(adminRole, null);
+      await expect(
+        service.assertCanConnect(USER, COMMUNITY, 'discord'),
+      ).rejects.toThrow(ForbiddenException);
+      await expect(
+        service.disconnect(USER, COMMUNITY, 'discord'),
+      ).rejects.toThrow(ForbiddenException);
+      expect(leaveDiscordServer).not.toHaveBeenCalled();
+    });
+
+    it('takes the feed, charts and invite along when disconnected', async () => {
+      prisma.discordChannel.findMany.mockResolvedValue([
+        { webhookId: '1', webhookToken: 'a' },
+      ]);
+      prisma.discordChartChannel.findMany.mockResolvedValue([
+        { webhookId: '2', webhookToken: 'b' },
+      ]);
+      await service.disconnect(OWNER, COMMUNITY, 'discord');
+
+      const where = {
+        communityId: { in: [COMMUNITY] },
+        guildId: { in: ['9'] },
+      };
+      expect(prisma.discordChannel.deleteMany).toHaveBeenCalledWith({ where });
+      expect(prisma.discordChartChannel.deleteMany).toHaveBeenCalledWith({
+        where,
+      });
+      expect(deleteWebhook).toHaveBeenCalledTimes(2);
+      expect(prisma.communityBot.updateMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: {
+            discordGuildId: null,
+            discordGuildName: null,
+            discordInviteChannelId: null,
+            discordInviteUrl: null,
+          },
+        }),
+      );
+    });
+
+    it('leaves channels alone when no server is connected', async () => {
+      prisma.communityBot.findUnique.mockResolvedValue({
+        ...connected,
+        discordGuildId: null,
+      });
+      await service.disconnect(OWNER, COMMUNITY, 'discord');
+      expect(prisma.discordChannel.deleteMany).not.toHaveBeenCalled();
+      expect(prisma.discordChartChannel.deleteMany).not.toHaveBeenCalled();
+      expect(leaveDiscordServer).not.toHaveBeenCalled();
+    });
+
+    it('clears the connection when the bot is removed in Discord', async () => {
+      prisma.communityBot.findMany.mockResolvedValue([
+        { communityId: COMMUNITY },
+      ]);
+      await service.removedFromDiscord(['9']);
+      expect(prisma.communityBot.updateMany).toHaveBeenCalledWith({
+        where: {
+          communityId: { in: [COMMUNITY] },
+          discordGuildId: { in: ['9'] },
+        },
+        data: expect.objectContaining({ discordGuildId: null }),
+      });
+      expect(leaveDiscordServer).not.toHaveBeenCalled();
     });
 
     it('keeps the bot in a server another community uses', async () => {
@@ -253,6 +358,78 @@ describe('BotService', () => {
       await service.disconnect(OWNER, COMMUNITY, 'twitch');
       expect(unsubscribeFromTwitchChat).toHaveBeenCalledWith('sub');
       expect(exp.forget).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('Discord on the Bot page', () => {
+    beforeEach(() => {
+      as(adminRole, { userId: USER });
+      jest
+        .mocked(discordTextChannels)
+        .mockResolvedValue([{ id: '77', name: 'general' }]);
+    });
+
+    it('shows the server and whether it needs permissions', async () => {
+      jest.mocked(discordBotCanPost).mockResolvedValue(false);
+      await expect(service.discord(USER, COMMUNITY)).resolves.toEqual({
+        server: {
+          name: 'Server',
+          needsPermissions: true,
+          inviteChannelId: null,
+          online: 40,
+          inviteUrl: null,
+        },
+      });
+    });
+
+    it('doesn’t ask for permissions when Discord can’t be reached', async () => {
+      jest.mocked(discordBotCanPost).mockRejectedValue(new Error('timeout'));
+      await expect(service.discord(USER, COMMUNITY)).resolves.toMatchObject({
+        server: { needsPermissions: false },
+      });
+    });
+
+    it('hides it from admins without bot access', async () => {
+      as(adminRole, null);
+      await expect(service.discord(USER, COMMUNITY)).rejects.toThrow(
+        ForbiddenException,
+      );
+      await expect(service.channels(USER, COMMUNITY)).rejects.toThrow(
+        ForbiddenException,
+      );
+      await expect(service.setInvite(USER, COMMUNITY, '77')).rejects.toThrow(
+        ForbiddenException,
+      );
+    });
+
+    it('creates an invite for a channel in the server', async () => {
+      jest.mocked(createInvite).mockResolvedValue('https://discord.gg/a');
+      await expect(service.setInvite(USER, COMMUNITY, '77')).resolves.toEqual({
+        inviteUrl: 'https://discord.gg/a',
+        inviteChannelId: '77',
+      });
+      expect(prisma.communityBot.update).toHaveBeenCalledWith({
+        where: { communityId: COMMUNITY },
+        data: {
+          discordInviteChannelId: '77',
+          discordInviteUrl: 'https://discord.gg/a',
+        },
+      });
+    });
+
+    it('refuses a channel from another server', async () => {
+      await expect(service.setInvite(USER, COMMUNITY, '78')).rejects.toThrow(
+        'Pick a channel from your Discord server',
+      );
+      expect(createInvite).not.toHaveBeenCalled();
+    });
+
+    it('explains why Discord refused a channel', async () => {
+      jest.mocked(createInvite).mockRejectedValue(new Error('403'));
+      await expect(service.setInvite(USER, COMMUNITY, '77')).rejects.toThrow(
+        'Problem',
+      );
+      expect(prisma.communityBot.update).not.toHaveBeenCalled();
     });
   });
 

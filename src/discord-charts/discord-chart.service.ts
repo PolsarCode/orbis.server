@@ -1,9 +1,9 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { addChannelWebhook } from '../bots/discord-channels';
 import { CommunitiesService } from '../communities/communities.service';
 import {
   Channel,
   ChannelMessage,
-  IncomingWebhook,
   sendToChannel,
 } from '../discord-channel/discord-channel.service';
 import {
@@ -13,6 +13,7 @@ import {
 import {
   deleteWebhook,
   DiscordError,
+  IncomingWebhook,
   WebhookFile,
 } from '../discord-channel/discord-webhook';
 import { PrismaService } from '../prisma.service';
@@ -65,7 +66,7 @@ export class DiscordChartService {
   ) {}
 
   async find(userId: number, communityId: number) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     return this.prisma.discordChartChannel.findUnique({
       where: { communityId },
       select: viewSelect,
@@ -73,7 +74,7 @@ export class DiscordChartService {
   }
 
   async findForSending(userId: number, communityId: number) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const channel = await this.prisma.discordChartChannel.findUnique({
       where: { communityId },
       select: sendingSelect,
@@ -87,7 +88,7 @@ export class DiscordChartService {
     communityId: number,
     { message, ...settings }: DiscordChartSettings,
   ) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const { count } = await this.prisma.discordChartChannel.updateMany({
       where: { communityId },
       data: {
@@ -103,7 +104,7 @@ export class DiscordChartService {
   }
 
   async disconnect(userId: number, communityId: number) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const channel = await this.prisma.discordChartChannel.findUnique({
       where: { communityId },
       select: { webhookId: true, webhookToken: true },
@@ -117,13 +118,24 @@ export class DiscordChartService {
     }).catch((error) => this.warn(communityId, error));
   }
 
+  async pick(userId: number, communityId: number, channelId: string) {
+    await this.communities.assertCanUseBot(userId, communityId);
+    const { webhook, guildName } = await addChannelWebhook(
+      this.prisma,
+      communityId,
+      channelId,
+    );
+    await this.connect(userId, communityId, webhook, guildName);
+    return this.find(userId, communityId);
+  }
+
   async connect(
     userId: number,
     communityId: number,
     webhook: IncomingWebhook,
     guildName: string | null,
   ) {
-    await this.communities.assertCanManage(userId, communityId);
+    await this.communities.assertCanUseBot(userId, communityId);
     const previous = await this.prisma.discordChartChannel.findUnique({
       where: { communityId },
       select: { webhookId: true, webhookToken: true },

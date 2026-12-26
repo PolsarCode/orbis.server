@@ -174,7 +174,7 @@ describe('Posting weekly charts to Discord', () => {
     ),
   };
   const library = { chart: jest.fn() };
-  const communities = { assertCanManage: jest.fn() };
+  const communities = { assertCanUseBot: jest.fn() };
   const charts = new DiscordChartService(
     prisma as unknown as PrismaService,
     communities as unknown as CommunitiesService,
@@ -494,7 +494,7 @@ describe('Posting weekly charts to Discord', () => {
 
       await service.sendNow(1, 7);
 
-      expect(communities.assertCanManage).toHaveBeenCalledWith(1, 7);
+      expect(communities.assertCanUseBot).toHaveBeenCalledWith(1, 7);
       expect(imageCalls().map(([url]) => url)).toEqual([
         'https://orbis.test/charts/game/image?week=2026-W46',
       ]);
@@ -578,7 +578,7 @@ describe('Posting weekly charts to Discord', () => {
     });
 
     it('is only for owners and admins', async () => {
-      communities.assertCanManage.mockRejectedValueOnce(
+      communities.assertCanUseBot.mockRejectedValueOnce(
         new ForbiddenException(),
       );
 

@@ -3,6 +3,10 @@ import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { JwtAuthGuard } from '../auth/jwt.guard';
+import {
+  createChannelWebhook,
+  discordTextChannels,
+} from '../bots/discord-rest';
 import { CommunitiesService } from '../communities/communities.service';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
 import { ChartShareService } from '../library/chart-share.service';
@@ -13,6 +17,12 @@ import { DiscordChartService } from './discord-chart.service';
 import { DiscordChartsController } from './discord-charts.controller';
 import { SendDiscordChartsDto } from './dto/send-discord-charts.dto';
 import { UpdateDiscordChartsDto } from './dto/update-discord-charts.dto';
+
+jest.mock('../bots/discord-rest', () => ({
+  ...jest.requireActual('../bots/discord-rest'),
+  createChannelWebhook: jest.fn(),
+  discordTextChannels: jest.fn(),
+}));
 
 const webhook = {
   id: '111',
@@ -63,8 +73,9 @@ describe('Weekly charts in a Discord channel', () => {
       delete: jest.fn(),
     },
     community: { findUnique: jest.fn() },
+    communityBot: { findUnique: jest.fn() },
   };
-  const communities = { assertCanManage: jest.fn() };
+  const communities = { assertCanUseBot: jest.fn() };
   const service = new DiscordChartService(
     prisma as unknown as PrismaService,
     communities as unknown as CommunitiesService,
@@ -108,11 +119,66 @@ describe('Weekly charts in a Discord channel', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    communities.assertCanManage.mockResolvedValue(undefined);
+    communities.assertCanUseBot.mockResolvedValue(undefined);
     prisma.discordChartChannel.findUnique.mockResolvedValue(view);
     prisma.discordChartChannel.updateMany.mockResolvedValue({ count: 1 });
     prisma.discordChartChannel.upsert.mockResolvedValue(channel());
     fetchMock.mockResolvedValue(reply());
+  });
+
+  describe('picking a channel', () => {
+    beforeEach(() => {
+      prisma.communityBot.findUnique.mockResolvedValue({
+        discordGuildId: '55',
+        discordGuildName: 'Konoha',
+      });
+      jest
+        .mocked(discordTextChannels)
+        .mockResolvedValue([{ id: '66', name: 'weekly-charts' }]);
+      jest.mocked(createChannelWebhook).mockResolvedValue(webhook);
+    });
+
+    it('adds a webhook to the channel and says hello in it', async () => {
+      prisma.discordChartChannel.findUnique
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(view);
+      prisma.discordChartChannel.upsert.mockResolvedValue(channel());
+      fetchMock.mockResolvedValue(reply());
+
+      expect(await controller.pick(1, 7, { channelId: '66' })).toEqual({
+        channel: view,
+      });
+
+      expect(communities.assertCanUseBot).toHaveBeenCalledWith(1, 7);
+      expect(createChannelWebhook).toHaveBeenCalledWith('66');
+      expect(prisma.discordChartChannel.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          create: expect.objectContaining({
+            communityId: 7,
+            webhookId: '111',
+            guildName: 'Konoha',
+            channelId: '66',
+          }),
+        }),
+      );
+      expect(sent(0).url).toContain('/webhooks/111/hook-token');
+    });
+
+    it('refuses a channel from another server', async () => {
+      await expect(controller.pick(1, 7, { channelId: '999' })).rejects.toThrow(
+        'Pick a channel from your Discord server',
+      );
+      expect(createChannelWebhook).not.toHaveBeenCalled();
+      expect(prisma.discordChartChannel.upsert).not.toHaveBeenCalled();
+    });
+
+    it('needs a connected server first', async () => {
+      prisma.communityBot.findUnique.mockResolvedValue(null);
+      await expect(controller.pick(1, 7, { channelId: '66' })).rejects.toThrow(
+        'Connect a Discord server first',
+      );
+      expect(createChannelWebhook).not.toHaveBeenCalled();
+    });
   });
 
   describe('connecting', () => {
@@ -121,7 +187,7 @@ describe('Weekly charts in a Discord channel', () => {
 
       await service.connect(1, 7, webhook, 'Konoha');
 
-      expect(communities.assertCanManage).toHaveBeenCalledWith(1, 7);
+      expect(communities.assertCanUseBot).toHaveBeenCalledWith(1, 7);
       const data = {
         webhookId: '111',
         webhookToken: 'hook-token',
@@ -283,7 +349,7 @@ describe('Weekly charts in a Discord channel', () => {
     });
 
     it('is only for owners and admins', async () => {
-      communities.assertCanManage.mockRejectedValue(new ForbiddenException());
+      communities.assertCanUseBot.mockRejectedValue(new ForbiddenException());
 
       await expect(controller.find(2, 7)).rejects.toBeInstanceOf(
         ForbiddenException,
@@ -301,7 +367,7 @@ describe('Weekly charts in a Discord channel', () => {
         ForbiddenException,
       );
 
-      expect(communities.assertCanManage).toHaveBeenCalledWith(2, 7);
+      expect(communities.assertCanUseBot).toHaveBeenCalledWith(2, 7);
       expect(prisma.discordChartChannel.findUnique).not.toHaveBeenCalled();
       expect(prisma.discordChartChannel.updateMany).not.toHaveBeenCalled();
       expect(prisma.discordChartChannel.upsert).not.toHaveBeenCalled();

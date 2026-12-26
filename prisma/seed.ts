@@ -2984,8 +2984,6 @@ async function main() {
         data: {
           twitchUserId: '300000001',
           twitchLogin: 'seasonalanimeclub',
-          discordGuildId: '300000000000000001',
-          discordGuildName: 'Seasonal Anime Club',
           links: {
             x: 'https://x.com/seasonalanimeclub',
             youtube: 'https://www.youtube.com/@seasonalanimeclub',
@@ -2999,6 +2997,8 @@ async function main() {
           communityId: created.id,
           discordGuildId: '300000000000000001',
           discordGuildName: 'Seasonal Anime Club',
+          discordInviteChannelId: '300000000000000002',
+          discordInviteUrl: 'https://discord.gg/seasonalanime',
           twitchUserId: '300000001',
           twitchLogin: 'seasonalanimeclub',
           expEnabled: true,

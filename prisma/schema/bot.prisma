@@ -1,13 +1,15 @@
 model CommunityBot {
-  communityId          Int       @id
-  discordGuildId       String?   @unique
-  discordGuildName     String?
-  twitchUserId         String?   @unique
-  twitchLogin          String?
-  twitchSubscriptionId String?   @unique
-  expEnabled           Boolean   @default(false)
-  createdAt            DateTime  @default(now())
-  community            Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  communityId            Int       @id
+  discordGuildId         String?   @unique
+  discordGuildName       String?
+  discordInviteChannelId String?
+  discordInviteUrl       String?
+  twitchUserId           String?   @unique
+  twitchLogin            String?
+  twitchSubscriptionId   String?   @unique
+  expEnabled             Boolean   @default(false)
+  createdAt              DateTime  @default(now())
+  community              Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
 }
 
 model BotAccess {

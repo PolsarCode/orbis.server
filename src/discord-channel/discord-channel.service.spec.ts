@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { addChannelWebhook } from '../bots/discord-channels';
 import { CommunitiesService } from '../communities/communities.service';
 import { PrismaService } from '../prisma.service';
 import {
@@ -13,6 +14,7 @@ import {
   sendMessage,
 } from './discord-webhook';
 
+jest.mock('../bots/discord-channels', () => ({ addChannelWebhook: jest.fn() }));
 jest.mock('./discord-webhook', () => ({
   ...jest.requireActual('./discord-webhook'),
   sendMessage: jest.fn(),
@@ -67,7 +69,7 @@ describe('DiscordChannelService', () => {
     membership: { findMany: jest.fn() },
     $transaction: jest.fn((operations: unknown[]) => Promise.all(operations)),
   };
-  const communities = { assertCanManage: jest.fn() };
+  const communities = { assertCanUseBot: jest.fn() };
   const service = new DiscordChannelService(
     prisma as unknown as PrismaService,
     communities as unknown as CommunitiesService,
@@ -97,6 +99,34 @@ describe('DiscordChannelService', () => {
     };
   }
 
+  it('adds a webhook to the channel an admin picks', async () => {
+    jest.mocked(addChannelWebhook).mockResolvedValue({
+      webhook: { id: '1', token: 't', guildId: '55', channelId: '66' },
+      guildName: 'Konoha',
+    });
+    prisma.discordChannel.upsert.mockResolvedValue(channel());
+
+    await service.pick(1, 7, '66');
+
+    expect(communities.assertCanUseBot).toHaveBeenCalledWith(1, 7);
+    expect(addChannelWebhook).toHaveBeenCalledWith(prisma, 7, '66');
+    expect(prisma.discordChannel.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({
+          webhookId: '1',
+          guildName: 'Konoha',
+          channelId: '66',
+        }),
+      }),
+    );
+  });
+
+  it('won’t pick a channel for a private community', async () => {
+    prisma.community.findUnique.mockResolvedValue({ isPublic: false });
+    await expect(service.pick(1, 7, '66')).rejects.toThrow(BadRequestException);
+    expect(addChannelWebhook).not.toHaveBeenCalled();
+  });
+
   it('connects a channel and says hello in it', async () => {
     prisma.discordChannel.findUnique.mockResolvedValue(null);
     prisma.discordChannel.upsert.mockResolvedValue(channel());
@@ -108,7 +138,7 @@ describe('DiscordChannelService', () => {
       'Konoha',
     );
 
-    expect(communities.assertCanManage).toHaveBeenCalledWith(1, 7);
+    expect(communities.assertCanUseBot).toHaveBeenCalledWith(1, 7);
     expect(prisma.discordMessage.deleteMany).toHaveBeenCalledWith({
       where: { communityId: 7 },
     });

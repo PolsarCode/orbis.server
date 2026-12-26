@@ -47,10 +47,7 @@ export type CommunityMinAggregateOutputType = {
   twitchLogin: string | null
   showTwitchLive: boolean | null
   showTwitchClips: boolean | null
-  discordGuildId: string | null
-  discordGuildName: string | null
   showDiscordOnline: boolean | null
-  showDiscordInvite: boolean | null
   ownerId: number | null
   isPublic: boolean | null
   isVerified: boolean | null
@@ -68,10 +65,7 @@ export type CommunityMaxAggregateOutputType = {
   twitchLogin: string | null
   showTwitchLive: boolean | null
   showTwitchClips: boolean | null
-  discordGuildId: string | null
-  discordGuildName: string | null
   showDiscordOnline: boolean | null
-  showDiscordInvite: boolean | null
   ownerId: number | null
   isPublic: boolean | null
   isVerified: boolean | null
@@ -89,10 +83,7 @@ export type CommunityCountAggregateOutputType = {
   twitchLogin: number
   showTwitchLive: number
   showTwitchClips: number
-  discordGuildId: number
-  discordGuildName: number
   showDiscordOnline: number
-  showDiscordInvite: number
   links: number
   ownerId: number
   isPublic: number
@@ -123,10 +114,7 @@ export type CommunityMinAggregateInputType = {
   twitchLogin?: true
   showTwitchLive?: true
   showTwitchClips?: true
-  discordGuildId?: true
-  discordGuildName?: true
   showDiscordOnline?: true
-  showDiscordInvite?: true
   ownerId?: true
   isPublic?: true
   isVerified?: true
@@ -144,10 +132,7 @@ export type CommunityMaxAggregateInputType = {
   twitchLogin?: true
   showTwitchLive?: true
   showTwitchClips?: true
-  discordGuildId?: true
-  discordGuildName?: true
   showDiscordOnline?: true
-  showDiscordInvite?: true
   ownerId?: true
   isPublic?: true
   isVerified?: true
@@ -165,10 +150,7 @@ export type CommunityCountAggregateInputType = {
   twitchLogin?: true
   showTwitchLive?: true
   showTwitchClips?: true
-  discordGuildId?: true
-  discordGuildName?: true
   showDiscordOnline?: true
-  showDiscordInvite?: true
   links?: true
   ownerId?: true
   isPublic?: true
@@ -274,10 +256,7 @@ export type CommunityGroupByOutputType = {
   twitchLogin: string | null
   showTwitchLive: boolean
   showTwitchClips: boolean
-  discordGuildId: string | null
-  discordGuildName: string | null
   showDiscordOnline: boolean
-  showDiscordInvite: boolean
   links: runtime.JsonValue
   ownerId: number
   isPublic: boolean
@@ -319,10 +298,7 @@ export type CommunityWhereInput = {
   twitchLogin?: Prisma.StringNullableFilter<"Community"> | string | null
   showTwitchLive?: Prisma.BoolFilter<"Community"> | boolean
   showTwitchClips?: Prisma.BoolFilter<"Community"> | boolean
-  discordGuildId?: Prisma.StringNullableFilter<"Community"> | string | null
-  discordGuildName?: Prisma.StringNullableFilter<"Community"> | string | null
   showDiscordOnline?: Prisma.BoolFilter<"Community"> | boolean
-  showDiscordInvite?: Prisma.BoolFilter<"Community"> | boolean
   links?: Prisma.JsonFilter<"Community">
   ownerId?: Prisma.IntFilter<"Community"> | number
   isPublic?: Prisma.BoolFilter<"Community"> | boolean
@@ -361,10 +337,7 @@ export type CommunityOrderByWithRelationInput = {
   twitchLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   showTwitchLive?: Prisma.SortOrder
   showTwitchClips?: Prisma.SortOrder
-  discordGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
-  discordGuildName?: Prisma.SortOrderInput | Prisma.SortOrder
   showDiscordOnline?: Prisma.SortOrder
-  showDiscordInvite?: Prisma.SortOrder
   links?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
@@ -406,10 +379,7 @@ export type CommunityWhereUniqueInput = Prisma.AtLeast<{
   twitchLogin?: Prisma.StringNullableFilter<"Community"> | string | null
   showTwitchLive?: Prisma.BoolFilter<"Community"> | boolean
   showTwitchClips?: Prisma.BoolFilter<"Community"> | boolean
-  discordGuildId?: Prisma.StringNullableFilter<"Community"> | string | null
-  discordGuildName?: Prisma.StringNullableFilter<"Community"> | string | null
   showDiscordOnline?: Prisma.BoolFilter<"Community"> | boolean
-  showDiscordInvite?: Prisma.BoolFilter<"Community"> | boolean
   links?: Prisma.JsonFilter<"Community">
   ownerId?: Prisma.IntFilter<"Community"> | number
   isPublic?: Prisma.BoolFilter<"Community"> | boolean
@@ -448,10 +418,7 @@ export type CommunityOrderByWithAggregationInput = {
   twitchLogin?: Prisma.SortOrderInput | Prisma.SortOrder
   showTwitchLive?: Prisma.SortOrder
   showTwitchClips?: Prisma.SortOrder
-  discordGuildId?: Prisma.SortOrderInput | Prisma.SortOrder
-  discordGuildName?: Prisma.SortOrderInput | Prisma.SortOrder
   showDiscordOnline?: Prisma.SortOrder
-  showDiscordInvite?: Prisma.SortOrder
   links?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
@@ -478,10 +445,7 @@ export type CommunityScalarWhereWithAggregatesInput = {
   twitchLogin?: Prisma.StringNullableWithAggregatesFilter<"Community"> | string | null
   showTwitchLive?: Prisma.BoolWithAggregatesFilter<"Community"> | boolean
   showTwitchClips?: Prisma.BoolWithAggregatesFilter<"Community"> | boolean
-  discordGuildId?: Prisma.StringNullableWithAggregatesFilter<"Community"> | string | null
-  discordGuildName?: Prisma.StringNullableWithAggregatesFilter<"Community"> | string | null
   showDiscordOnline?: Prisma.BoolWithAggregatesFilter<"Community"> | boolean
-  showDiscordInvite?: Prisma.BoolWithAggregatesFilter<"Community"> | boolean
   links?: Prisma.JsonWithAggregatesFilter<"Community">
   ownerId?: Prisma.IntWithAggregatesFilter<"Community"> | number
   isPublic?: Prisma.BoolWithAggregatesFilter<"Community"> | boolean
@@ -499,10 +463,7 @@ export type CommunityCreateInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -540,10 +501,7 @@ export type CommunityUncheckedCreateInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -580,10 +538,7 @@ export type CommunityUpdateInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -621,10 +576,7 @@ export type CommunityUncheckedUpdateInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -662,10 +614,7 @@ export type CommunityCreateManyInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -683,10 +632,7 @@ export type CommunityUpdateManyMutationInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -704,10 +650,7 @@ export type CommunityUncheckedUpdateManyInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -731,10 +674,7 @@ export type CommunityCountOrderByAggregateInput = {
   twitchLogin?: Prisma.SortOrder
   showTwitchLive?: Prisma.SortOrder
   showTwitchClips?: Prisma.SortOrder
-  discordGuildId?: Prisma.SortOrder
-  discordGuildName?: Prisma.SortOrder
   showDiscordOnline?: Prisma.SortOrder
-  showDiscordInvite?: Prisma.SortOrder
   links?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
@@ -758,10 +698,7 @@ export type CommunityMaxOrderByAggregateInput = {
   twitchLogin?: Prisma.SortOrder
   showTwitchLive?: Prisma.SortOrder
   showTwitchClips?: Prisma.SortOrder
-  discordGuildId?: Prisma.SortOrder
-  discordGuildName?: Prisma.SortOrder
   showDiscordOnline?: Prisma.SortOrder
-  showDiscordInvite?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
@@ -779,10 +716,7 @@ export type CommunityMinOrderByAggregateInput = {
   twitchLogin?: Prisma.SortOrder
   showTwitchLive?: Prisma.SortOrder
   showTwitchClips?: Prisma.SortOrder
-  discordGuildId?: Prisma.SortOrder
-  discordGuildName?: Prisma.SortOrder
   showDiscordOnline?: Prisma.SortOrder
-  showDiscordInvite?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   isPublic?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
@@ -1135,10 +1069,7 @@ export type CommunityCreateWithoutBotInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -1175,10 +1106,7 @@ export type CommunityUncheckedCreateWithoutBotInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -1230,10 +1158,7 @@ export type CommunityUpdateWithoutBotInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1270,10 +1195,7 @@ export type CommunityUncheckedUpdateWithoutBotInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1309,10 +1231,7 @@ export type CommunityCreateWithoutExpRulesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -1349,10 +1268,7 @@ export type CommunityUncheckedCreateWithoutExpRulesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -1404,10 +1320,7 @@ export type CommunityUpdateWithoutExpRulesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1444,10 +1357,7 @@ export type CommunityUncheckedUpdateWithoutExpRulesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1483,10 +1393,7 @@ export type CommunityCreateWithoutMemberExpInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -1523,10 +1430,7 @@ export type CommunityUncheckedCreateWithoutMemberExpInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -1578,10 +1482,7 @@ export type CommunityUpdateWithoutMemberExpInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1618,10 +1519,7 @@ export type CommunityUncheckedUpdateWithoutMemberExpInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1657,10 +1555,7 @@ export type CommunityCreateWithoutChatActivityInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -1697,10 +1592,7 @@ export type CommunityUncheckedCreateWithoutChatActivityInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -1752,10 +1644,7 @@ export type CommunityUpdateWithoutChatActivityInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1792,10 +1681,7 @@ export type CommunityUncheckedUpdateWithoutChatActivityInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1831,10 +1717,7 @@ export type CommunityCreateWithoutMembershipsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -1871,10 +1754,7 @@ export type CommunityUncheckedCreateWithoutMembershipsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -1926,10 +1806,7 @@ export type CommunityUpdateWithoutMembershipsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1966,10 +1843,7 @@ export type CommunityUncheckedUpdateWithoutMembershipsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2005,10 +1879,7 @@ export type CommunityCreateWithoutRolesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2045,10 +1916,7 @@ export type CommunityUncheckedCreateWithoutRolesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2100,10 +1968,7 @@ export type CommunityUpdateWithoutRolesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2140,10 +2005,7 @@ export type CommunityUncheckedUpdateWithoutRolesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2179,10 +2041,7 @@ export type CommunityCreateWithoutInvitesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2219,10 +2078,7 @@ export type CommunityUncheckedCreateWithoutInvitesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2274,10 +2130,7 @@ export type CommunityUpdateWithoutInvitesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2314,10 +2167,7 @@ export type CommunityUncheckedUpdateWithoutInvitesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2353,10 +2203,7 @@ export type CommunityCreateWithoutDiscordChannelInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2393,10 +2240,7 @@ export type CommunityUncheckedCreateWithoutDiscordChannelInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2448,10 +2292,7 @@ export type CommunityUpdateWithoutDiscordChannelInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2488,10 +2329,7 @@ export type CommunityUncheckedUpdateWithoutDiscordChannelInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2527,10 +2365,7 @@ export type CommunityCreateWithoutDiscordChartsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2567,10 +2402,7 @@ export type CommunityUncheckedCreateWithoutDiscordChartsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2622,10 +2454,7 @@ export type CommunityUpdateWithoutDiscordChartsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2662,10 +2491,7 @@ export type CommunityUncheckedUpdateWithoutDiscordChartsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2701,10 +2527,7 @@ export type CommunityCreateWithoutDiscordChartPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2741,10 +2564,7 @@ export type CommunityUncheckedCreateWithoutDiscordChartPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2796,10 +2616,7 @@ export type CommunityUpdateWithoutDiscordChartPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2836,10 +2653,7 @@ export type CommunityUncheckedUpdateWithoutDiscordChartPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2875,10 +2689,7 @@ export type CommunityCreateWithoutBansInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -2915,10 +2726,7 @@ export type CommunityUncheckedCreateWithoutBansInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -2970,10 +2778,7 @@ export type CommunityUpdateWithoutBansInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3010,10 +2815,7 @@ export type CommunityUncheckedUpdateWithoutBansInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3049,10 +2851,7 @@ export type CommunityCreateWithoutPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3089,10 +2888,7 @@ export type CommunityUncheckedCreateWithoutPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -3144,10 +2940,7 @@ export type CommunityUpdateWithoutPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3184,10 +2977,7 @@ export type CommunityUncheckedUpdateWithoutPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3223,10 +3013,7 @@ export type CommunityCreateWithoutRepostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3263,10 +3050,7 @@ export type CommunityUncheckedCreateWithoutRepostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -3318,10 +3102,7 @@ export type CommunityUpdateWithoutRepostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3358,10 +3139,7 @@ export type CommunityUncheckedUpdateWithoutRepostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3397,10 +3175,7 @@ export type CommunityCreateWithoutCommentsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3437,10 +3212,7 @@ export type CommunityUncheckedCreateWithoutCommentsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -3492,10 +3264,7 @@ export type CommunityUpdateWithoutCommentsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3532,10 +3301,7 @@ export type CommunityUncheckedUpdateWithoutCommentsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3571,10 +3337,7 @@ export type CommunityCreateWithoutForumSectionsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3611,10 +3374,7 @@ export type CommunityUncheckedCreateWithoutForumSectionsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -3666,10 +3426,7 @@ export type CommunityUpdateWithoutForumSectionsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3706,10 +3463,7 @@ export type CommunityUncheckedUpdateWithoutForumSectionsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3745,10 +3499,7 @@ export type CommunityCreateWithoutForumCategoriesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3785,10 +3536,7 @@ export type CommunityUncheckedCreateWithoutForumCategoriesInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -3840,10 +3588,7 @@ export type CommunityUpdateWithoutForumCategoriesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3880,10 +3625,7 @@ export type CommunityUncheckedUpdateWithoutForumCategoriesInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3919,10 +3661,7 @@ export type CommunityCreateWithoutForumThreadsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -3959,10 +3698,7 @@ export type CommunityUncheckedCreateWithoutForumThreadsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -4014,10 +3750,7 @@ export type CommunityUpdateWithoutForumThreadsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4054,10 +3787,7 @@ export type CommunityUncheckedUpdateWithoutForumThreadsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4093,10 +3823,7 @@ export type CommunityCreateWithoutForumPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -4133,10 +3860,7 @@ export type CommunityUncheckedCreateWithoutForumPostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -4188,10 +3912,7 @@ export type CommunityUpdateWithoutForumPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4228,10 +3949,7 @@ export type CommunityUncheckedUpdateWithoutForumPostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4267,10 +3985,7 @@ export type CommunityCreateWithoutFacebookMilestonePostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -4307,10 +4022,7 @@ export type CommunityUncheckedCreateWithoutFacebookMilestonePostsInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId: number
   isPublic?: boolean
@@ -4362,10 +4074,7 @@ export type CommunityUpdateWithoutFacebookMilestonePostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4402,10 +4111,7 @@ export type CommunityUncheckedUpdateWithoutFacebookMilestonePostsInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4441,10 +4147,7 @@ export type CommunityCreateWithoutOwnerInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -4481,10 +4184,7 @@ export type CommunityUncheckedCreateWithoutOwnerInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -4550,10 +4250,7 @@ export type CommunityScalarWhereInput = {
   twitchLogin?: Prisma.StringNullableFilter<"Community"> | string | null
   showTwitchLive?: Prisma.BoolFilter<"Community"> | boolean
   showTwitchClips?: Prisma.BoolFilter<"Community"> | boolean
-  discordGuildId?: Prisma.StringNullableFilter<"Community"> | string | null
-  discordGuildName?: Prisma.StringNullableFilter<"Community"> | string | null
   showDiscordOnline?: Prisma.BoolFilter<"Community"> | boolean
-  showDiscordInvite?: Prisma.BoolFilter<"Community"> | boolean
   links?: Prisma.JsonFilter<"Community">
   ownerId?: Prisma.IntFilter<"Community"> | number
   isPublic?: Prisma.BoolFilter<"Community"> | boolean
@@ -4572,10 +4269,7 @@ export type CommunityCreateManyOwnerInput = {
   twitchLogin?: string | null
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: string | null
-  discordGuildName?: string | null
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: boolean
   isVerified?: boolean
@@ -4592,10 +4286,7 @@ export type CommunityUpdateWithoutOwnerInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4632,10 +4323,7 @@ export type CommunityUncheckedUpdateWithoutOwnerInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4672,10 +4360,7 @@ export type CommunityUncheckedUpdateManyWithoutOwnerInput = {
   twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  discordGuildId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  discordGuildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  showDiscordInvite?: Prisma.BoolFieldUpdateOperationsInput | boolean
   links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -4859,10 +4544,7 @@ export type CommunitySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   twitchLogin?: boolean
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: boolean
-  discordGuildName?: boolean
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: boolean
   ownerId?: boolean
   isPublic?: boolean
@@ -4902,10 +4584,7 @@ export type CommunitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   twitchLogin?: boolean
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: boolean
-  discordGuildName?: boolean
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: boolean
   ownerId?: boolean
   isPublic?: boolean
@@ -4925,10 +4604,7 @@ export type CommunitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   twitchLogin?: boolean
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: boolean
-  discordGuildName?: boolean
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: boolean
   ownerId?: boolean
   isPublic?: boolean
@@ -4948,10 +4624,7 @@ export type CommunitySelectScalar = {
   twitchLogin?: boolean
   showTwitchLive?: boolean
   showTwitchClips?: boolean
-  discordGuildId?: boolean
-  discordGuildName?: boolean
   showDiscordOnline?: boolean
-  showDiscordInvite?: boolean
   links?: boolean
   ownerId?: boolean
   isPublic?: boolean
@@ -4959,7 +4632,7 @@ export type CommunitySelectScalar = {
   createdAt?: boolean
 }
 
-export type CommunityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "iconUrl" | "coverUrl" | "backgroundUrl" | "twitchUserId" | "twitchLogin" | "showTwitchLive" | "showTwitchClips" | "discordGuildId" | "discordGuildName" | "showDiscordOnline" | "showDiscordInvite" | "links" | "ownerId" | "isPublic" | "isVerified" | "createdAt", ExtArgs["result"]["community"]>
+export type CommunityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "iconUrl" | "coverUrl" | "backgroundUrl" | "twitchUserId" | "twitchLogin" | "showTwitchLive" | "showTwitchClips" | "showDiscordOnline" | "links" | "ownerId" | "isPublic" | "isVerified" | "createdAt", ExtArgs["result"]["community"]>
 export type CommunityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.Community$membershipsArgs<ExtArgs>
@@ -5025,10 +4698,7 @@ export type $CommunityPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     twitchLogin: string | null
     showTwitchLive: boolean
     showTwitchClips: boolean
-    discordGuildId: string | null
-    discordGuildName: string | null
     showDiscordOnline: boolean
-    showDiscordInvite: boolean
     links: runtime.JsonValue
     ownerId: number
     isPublic: boolean
@@ -5487,10 +5157,7 @@ export interface CommunityFieldRefs {
   readonly twitchLogin: Prisma.FieldRef<"Community", 'String'>
   readonly showTwitchLive: Prisma.FieldRef<"Community", 'Boolean'>
   readonly showTwitchClips: Prisma.FieldRef<"Community", 'Boolean'>
-  readonly discordGuildId: Prisma.FieldRef<"Community", 'String'>
-  readonly discordGuildName: Prisma.FieldRef<"Community", 'String'>
   readonly showDiscordOnline: Prisma.FieldRef<"Community", 'Boolean'>
-  readonly showDiscordInvite: Prisma.FieldRef<"Community", 'Boolean'>
   readonly links: Prisma.FieldRef<"Community", 'Json'>
   readonly ownerId: Prisma.FieldRef<"Community", 'Int'>
   readonly isPublic: Prisma.FieldRef<"Community", 'Boolean'>

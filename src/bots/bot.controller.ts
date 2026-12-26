@@ -20,6 +20,7 @@ import { UserId } from '../common/user-id';
 import { CommunityMemberGuard } from '../communities/community-member.guard';
 import { ACTIVITY_RANGES, ActivityService } from './activity.service';
 import { BotService, MAX_PAGE } from './bot.service';
+import { PickDiscordChannelDto } from './dto/pick-discord-channel.dto';
 import { SaveExpDto } from './dto/save-exp.dto';
 
 @Controller('communities/:communityId/bot')
@@ -45,6 +46,35 @@ export class BotController {
     @Param('communityId', ParseIntPipe) communityId: number,
   ) {
     return this.bots.channels(userId, communityId);
+  }
+
+  @RateLimit(60, MINUTE)
+  @Get('discord')
+  discord(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ) {
+    return this.bots.discord(userId, communityId);
+  }
+
+  @RateLimit(10, MINUTE)
+  @Put('discord/invite')
+  setInvite(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Body() { channelId }: PickDiscordChannelDto,
+  ) {
+    return this.bots.setInvite(userId, communityId, channelId);
+  }
+
+  @RateLimit(10, MINUTE)
+  @Delete('discord/invite')
+  @HttpCode(204)
+  removeInvite(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ): Promise<void> {
+    return this.bots.removeInvite(userId, communityId);
   }
 
   @RateLimit(30, MINUTE)
