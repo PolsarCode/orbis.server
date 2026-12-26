@@ -1,8 +1,15 @@
 import { BotService } from './bot.service';
 import { DiscordGatewayService } from './discord-gateway.service';
+import { registerDiscordCommands } from './discord-rest';
 import { ExpService } from './exp.service';
 
+jest.mock('./discord-rest');
+
 const GUILD = '300000000000000001';
+const ready = {
+  t: 'READY',
+  d: { application: { id: 'app' }, guilds: [{ id: GUILD }] },
+};
 
 describe('DiscordGatewayService', () => {
   const bots = {
@@ -76,9 +83,26 @@ describe('DiscordGatewayService', () => {
     expect(bots.removedFromDiscord).toHaveBeenCalledWith([GUILD]);
   });
 
+  it('registers its commands when it connects', async () => {
+    bots.connectedGuilds.mockResolvedValue([]);
+    await service.receive(ready);
+    expect(registerDiscordCommands).toHaveBeenCalledWith('app');
+  });
+
+  it('still checks servers when commands can’t be registered', async () => {
+    jest
+      .mocked(registerDiscordCommands)
+      .mockRejectedValueOnce(new Error('Discord is down'));
+    bots.connectedGuilds.mockResolvedValue(['300000000000000002']);
+    await service.receive(ready);
+    expect(bots.removedFromDiscord).toHaveBeenCalledWith([
+      '300000000000000002',
+    ]);
+  });
+
   it('disconnects servers that removed the bot while Orbis was off', async () => {
     bots.connectedGuilds.mockResolvedValue([GUILD, '300000000000000002']);
-    await service.receive({ t: 'READY', d: { guilds: [{ id: GUILD }] } });
+    await service.receive(ready);
     expect(bots.removedFromDiscord).toHaveBeenCalledWith([
       '300000000000000002',
     ]);

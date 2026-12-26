@@ -7,7 +7,11 @@ import {
 import { WebSocketManager, WebSocketShardEvents } from '@discordjs/ws';
 import { MINUTE } from '../common/throttle';
 import { BotService } from './bot.service';
-import { discordBotToken, discordRest } from './discord-rest';
+import {
+  discordBotToken,
+  discordRest,
+  registerDiscordCommands,
+} from './discord-rest';
 import { ExpService } from './exp.service';
 
 const GUILDS = 1 << 0;
@@ -47,6 +51,7 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
     try {
       switch (t) {
         case 'READY':
+          await this.registerCommands(d.application.id);
           return await this.checkServers(d);
         case 'GUILD_CREATE':
           return this.saveThreads(d.id, d.threads);
@@ -88,6 +93,16 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
       this.warn(error as Error);
       this.retry = setTimeout(() => void this.connect(), MINUTE);
       this.retry.unref();
+    }
+  }
+
+  private async registerCommands(applicationId: string) {
+    try {
+      await registerDiscordCommands(applicationId);
+    } catch (error) {
+      this.logger.warn(
+        `Couldn’t register Discord commands: ${(error as Error).message}`,
+      );
     }
   }
 
