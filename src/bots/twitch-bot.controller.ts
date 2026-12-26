@@ -12,7 +12,8 @@ import {
 import { SkipThrottle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { BotService } from './bot.service';
-import { runCommand, typedCommand } from './commands';
+import { CommandService } from './command.service';
+import { typedCommand } from './commands';
 import { ExpService } from './exp.service';
 import { ShoutoutService } from './shoutout.service';
 import { TwitchChatService } from './twitch-chat.service';
@@ -30,6 +31,7 @@ export class TwitchBotController {
     private bots: BotService,
     private exp: ExpService,
     private shoutouts: ShoutoutService,
+    private commands: CommandService,
   ) {}
 
   @Post()
@@ -123,16 +125,20 @@ export class TwitchBotController {
 
   private async answer({ subscription, event }: Request['body']) {
     const name = typedCommand(event.message.text);
-    const message = name && runCommand(name);
-    if (!message) return;
+    if (!name) return;
     const channelId = event.broadcaster_user_id;
     if (!(await this.bots.commandIsOn('twitch', channelId, name))) return;
+    const { content } = await this.commands.run(name, {
+      platform: 'twitch',
+      serverId: channelId,
+      accountId: event.chatter_user_id,
+    });
 
     await this.chat.send({
       broadcaster_id: channelId,
       sender_id: subscription.condition.user_id,
       reply_parent_message_id: event.message_id,
-      message,
+      message: content!,
     });
   }
 }

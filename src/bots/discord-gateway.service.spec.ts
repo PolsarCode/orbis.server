@@ -1,4 +1,5 @@
 import { BotService } from './bot.service';
+import { CommandService } from './command.service';
 import { DiscordGatewayService } from './discord-gateway.service';
 import { registerDiscordCommands, replyInDiscord } from './discord-rest';
 import { ExpService } from './exp.service';
@@ -18,6 +19,7 @@ describe('DiscordGatewayService', () => {
     commandIsOn: jest.fn(),
   };
   const exp = { count: jest.fn() };
+  const commands = { run: jest.fn() };
   let service: DiscordGatewayService;
 
   const message = (overrides: object = {}) => ({
@@ -40,6 +42,7 @@ describe('DiscordGatewayService', () => {
     service = new DiscordGatewayService(
       bots as unknown as BotService,
       exp as unknown as ExpService,
+      commands as unknown as CommandService,
     );
   });
 
@@ -60,9 +63,17 @@ describe('DiscordGatewayService', () => {
     'answers %p without counting it',
     async (content) => {
       bots.commandIsOn.mockResolvedValue(true);
+      commands.run.mockResolvedValue({ content: '🏓 Pong!' });
       await service.receive(message({ content }));
       expect(bots.commandIsOn).toHaveBeenCalledWith('discord', GUILD, 'ping');
-      expect(replyInDiscord).toHaveBeenCalledWith('general', '700', '🏓 Pong!');
+      expect(replyInDiscord).toHaveBeenCalledWith('general', '700', {
+        content: '🏓 Pong!',
+      });
+      expect(commands.run).toHaveBeenCalledWith('ping', {
+        platform: 'discord',
+        serverId: GUILD,
+        accountId: '30',
+      });
       expect(exp.count).not.toHaveBeenCalled();
     },
   );

@@ -1,6 +1,7 @@
 import { DiscordAPIError, REST, RESTOptions } from '@discordjs/rest';
 import { OAUTH_TIMEOUT_MS } from '../auth/oauth/oauth-providers';
 import { IncomingWebhook } from '../discord-channel/discord-webhook';
+import { DiscordMessage } from './command-card';
 import { commands } from './commands';
 
 const ADMINISTRATOR = BigInt(0x8);
@@ -9,11 +10,13 @@ const VIEW_CHANNELS = BigInt(0x400);
 const MANAGE_WEBHOOKS = BigInt(0x20000000);
 const BOT_PERMISSIONS = CREATE_INVITE | VIEW_CHANNELS | MANAGE_WEBHOOKS;
 const SEND_MESSAGES = BigInt(0x800);
+const EMBED_LINKS = BigInt(0x4000);
 const READ_MESSAGE_HISTORY = BigInt(0x10000);
 const SEND_MESSAGES_IN_THREADS = BigInt(0x4000000000);
 export const BOT_PERMISSIONS_PARAM = String(
   BOT_PERMISSIONS |
     SEND_MESSAGES |
+    EMBED_LINKS |
     READ_MESSAGE_HISTORY |
     SEND_MESSAGES_IN_THREADS,
 );
@@ -57,11 +60,11 @@ export async function discordBotReadsText(): Promise<boolean> {
 export async function replyInDiscord(
   channelId: string,
   messageId: string,
-  content: string,
+  message: DiscordMessage,
 ) {
   await discordRest().post(`/channels/${channelId}/messages`, {
     body: {
-      content,
+      ...message,
       message_reference: { message_id: messageId, fail_if_not_exists: false },
       allowed_mentions: { parse: [], replied_user: true },
     },

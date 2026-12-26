@@ -623,7 +623,7 @@ describe('OAuthService', () => {
       expect(url.searchParams.get('scope')).toBe(
         'identify bot applications.commands',
       );
-      expect(url.searchParams.get('permissions')).toBe('275414846465');
+      expect(url.searchParams.get('permissions')).toBe('275414862849');
       expect(url.searchParams.has('guild_id')).toBe(false);
       expect(bots.connectDiscord).toHaveBeenCalledWith(7, 3, {
         id: '9',

@@ -11,19 +11,26 @@ import {
 import { SkipThrottle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { BotService } from './bot.service';
-import { runCommand } from './commands';
+import { requestedPage } from './command-card';
+import { CommandService } from './command.service';
+import { isCommand } from './commands';
 import { validDiscordSignature } from './discord-signature';
 
 const PING = 1;
 const COMMAND = 2;
+const BUTTON = 3;
 const PONG = 1;
 const MESSAGE = 4;
+const UPDATE_MESSAGE = 7;
 const ONLY_FOR_SENDER = 1 << 6;
 
 @SkipThrottle()
 @Controller('discord/interactions')
 export class DiscordBotController {
-  constructor(private bots: BotService) {}
+  constructor(
+    private bots: BotService,
+    private commands: CommandService,
+  ) {}
 
   @Post()
   @HttpCode(200)
@@ -46,11 +53,21 @@ export class DiscordBotController {
     }
 
     if (body.type === PING) return { type: PONG };
-    const content = body.type === COMMAND && runCommand(body.data.name);
-    if (!content) throw new BadRequestException('Unknown interaction');
+    const guildId: string | null = body.guild_id ?? null;
+    if (body.type === BUTTON) {
+      const page = requestedPage(body.data.custom_id);
+      if (page === null) throw new BadRequestException('Unknown interaction');
+      return {
+        type: UPDATE_MESSAGE,
+        data: await this.commands.card(guildId, page),
+      };
+    }
+    if (body.type !== COMMAND || !isCommand(body.data.name)) {
+      throw new BadRequestException('Unknown interaction');
+    }
     if (
-      body.guild_id &&
-      !(await this.bots.commandIsOn('discord', body.guild_id, body.data.name))
+      guildId &&
+      !(await this.bots.commandIsOn('discord', guildId, body.data.name))
     ) {
       return {
         type: MESSAGE,
@@ -60,6 +77,13 @@ export class DiscordBotController {
         },
       };
     }
-    return { type: MESSAGE, data: { content } };
+    return {
+      type: MESSAGE,
+      data: await this.commands.run(body.data.name, {
+        platform: 'discord',
+        serverId: guildId,
+        accountId: (body.member?.user ?? body.user).id,
+      }),
+    };
   }
 }

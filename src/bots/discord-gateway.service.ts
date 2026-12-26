@@ -7,7 +7,8 @@ import {
 import { WebSocketManager, WebSocketShardEvents } from '@discordjs/ws';
 import { MINUTE } from '../common/throttle';
 import { BotService } from './bot.service';
-import { runCommand, typedCommand } from './commands';
+import { CommandService } from './command.service';
+import { typedCommand } from './commands';
 import {
   discordBotReadsText,
   discordBotToken,
@@ -40,6 +41,7 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
   constructor(
     private bots: BotService,
     private exp: ExpService,
+    private commands: CommandService,
   ) {}
 
   onModuleInit() {
@@ -171,10 +173,17 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
       return;
     }
     const name = typedCommand(message.content);
-    const reply = name && runCommand(name);
-    if (reply) {
+    if (name) {
       if (await this.bots.commandIsOn('discord', guildId, name)) {
-        await replyInDiscord(channelId, message.id, reply);
+        await replyInDiscord(
+          channelId,
+          message.id,
+          await this.commands.run(name, {
+            platform: 'discord',
+            serverId: guildId,
+            accountId: author.id,
+          }),
+        );
       }
       return;
     }

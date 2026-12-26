@@ -22,7 +22,7 @@ import {
   disconnected,
   removeDiscordServer,
 } from './bot-connections';
-import { commands } from './commands';
+import { commands, isCommand } from './commands';
 import { inServerChannel, serverChannels } from './discord-channels';
 import {
   createInvite,
@@ -138,7 +138,7 @@ export class BotService {
       await this.shoutouts.save(communityId, { enabled });
       return;
     }
-    if (!commands.some((command) => command.name === name)) {
+    if (!isCommand(name)) {
       throw new NotFoundException('That command doesn’t exist');
     }
     const command = { communityId, platform, name };

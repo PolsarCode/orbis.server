@@ -2,6 +2,7 @@ import { RawBodyRequest, UnauthorizedException } from '@nestjs/common';
 import { createHmac } from 'crypto';
 import type { Request } from 'express';
 import { BotService } from './bot.service';
+import { CommandService } from './command.service';
 import { ExpService } from './exp.service';
 import { ShoutoutService } from './shoutout.service';
 import { TwitchBotController } from './twitch-bot.controller';
@@ -42,11 +43,13 @@ describe('TwitchBotController', () => {
   };
   const exp = { count: jest.fn() };
   const shoutouts = { greet: jest.fn() };
+  const commands = { run: jest.fn() };
   const controller = new TwitchBotController(
     service as unknown as TwitchChatService,
     bots as unknown as BotService,
     exp as unknown as ExpService,
     shoutouts as unknown as ShoutoutService,
+    commands as unknown as CommandService,
   );
 
   function receive(
@@ -71,6 +74,7 @@ describe('TwitchBotController', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     bots.commandIsOn.mockResolvedValue(true);
+    commands.run.mockResolvedValue({ content: '🏓 Pong!' });
     process.env.TWITCH_EVENTSUB_SECRET = secret;
   });
 
@@ -97,6 +101,11 @@ describe('TwitchBotController', () => {
         sender_id: '20',
         reply_parent_message_id: 'abc',
         message: '🏓 Pong!',
+      });
+      expect(commands.run).toHaveBeenCalledWith('ping', {
+        platform: 'twitch',
+        serverId: '10',
+        accountId: '30',
       });
     },
   );
