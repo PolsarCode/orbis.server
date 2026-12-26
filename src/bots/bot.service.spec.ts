@@ -21,7 +21,12 @@ import {
 } from './discord-rest';
 import { SaveExpDto } from './dto/save-exp.dto';
 import { ExpService } from './exp.service';
-import { subscribeToTwitchChat, unsubscribeFromTwitchChat } from './twitch-api';
+import { ShoutoutService } from './shoutout.service';
+import {
+  subscribeToTwitchChat,
+  twitchBotModerates,
+  unsubscribeFromTwitchChat,
+} from './twitch-api';
 
 jest.mock('../discord-channel/discord-webhook', () => ({
   deleteWebhook: jest.fn(() => Promise.resolve()),
@@ -41,6 +46,8 @@ jest.mock('./discord-rest', () => ({
 }));
 jest.mock('./twitch-api', () => ({
   twitchBotReady: () => true,
+  twitchBotLogin: () => Promise.resolve('orbisbot'),
+  twitchBotModerates: jest.fn(),
   subscribeToTwitchChat: jest.fn(),
   unsubscribeFromTwitchChat: jest.fn(() => Promise.resolve()),
 }));
@@ -86,9 +93,17 @@ describe('BotService', () => {
     $transaction: jest.fn((operations: unknown[]) => Promise.all(operations)),
   };
   const exp = { forget: jest.fn() };
+  const shoutout = {
+    message: 'Hi {name}',
+    audience: 'affiliate' as const,
+    cooldownHours: 12,
+    skip: [],
+  };
+  const shoutouts = { settings: jest.fn(), save: jest.fn() };
   const service = new BotService(
     prisma as unknown as PrismaService,
     exp as unknown as ExpService,
+    shoutouts as unknown as ShoutoutService,
   );
   const connected = {
     discordGuildId: '9',
@@ -130,6 +145,7 @@ describe('BotService', () => {
     prisma.expRule.findMany.mockResolvedValue([]);
     prisma.expRule.count.mockResolvedValue(0);
     prisma.disabledCommand.findMany.mockResolvedValue([]);
+    shoutouts.settings.mockResolvedValue({ enabled: false, ...shoutout });
   });
 
   describe('commands', () => {
@@ -162,6 +178,25 @@ describe('BotService', () => {
       });
     });
 
+    it('turns shoutouts on for Twitch only', async () => {
+      const page = await service.find(USER, COMMUNITY);
+      expect(page.shoutout).toEqual(shoutout);
+      expect(page.commands).toContainEqual(
+        expect.objectContaining({
+          name: 'shoutout',
+          twitch: false,
+          discord: null,
+        }),
+      );
+
+      await service.toggleCommand(USER, COMMUNITY, 'shoutout', 'twitch', true);
+      expect(shoutouts.save).toHaveBeenCalledWith(COMMUNITY, { enabled: true });
+      await expect(
+        service.toggleCommand(USER, COMMUNITY, 'shoutout', 'discord', true),
+      ).rejects.toThrow(NotFoundException);
+      expect(shoutouts.save).toHaveBeenCalledTimes(1);
+    });
+
     it('refuses a command that doesn’t exist', async () => {
       await expect(
         service.toggleCommand(USER, COMMUNITY, 'nope', 'twitch', false),
@@ -188,6 +223,33 @@ describe('BotService', () => {
     });
   });
 
+  describe('the Twitch mod check', () => {
+    beforeEach(() => as(adminRole, { userId: USER }));
+
+    it.each([true, false])('says when it’s %p', async (isModerator) => {
+      jest.mocked(twitchBotModerates).mockResolvedValue(isModerator);
+      await expect(service.twitchModerator(USER, COMMUNITY)).resolves.toEqual({
+        isModerator,
+        botLogin: 'orbisbot',
+      });
+      expect(twitchBotModerates).toHaveBeenCalledWith('10');
+    });
+
+    it('says nothing when Twitch doesn’t answer', async () => {
+      jest.mocked(twitchBotModerates).mockRejectedValue(new Error('401'));
+      await expect(service.twitchModerator(USER, COMMUNITY)).resolves.toEqual({
+        isModerator: null,
+        botLogin: null,
+      });
+    });
+
+    it('doesn’t ask when Twitch isn’t connected', async () => {
+      prisma.communityBot.findUnique.mockResolvedValue({ twitchUserId: null });
+      await service.twitchModerator(USER, COMMUNITY);
+      expect(twitchBotModerates).not.toHaveBeenCalled();
+    });
+  });
+
   it('leaves blocked people and people who hide their chat off the leaderboard', async () => {
     prisma.block.findMany.mockResolvedValue([{ blockerId: 8, blockedId: 5 }]);
     prisma.membership.findMany.mockResolvedValue([{ userId: 9 }]);
@@ -210,6 +272,11 @@ describe('BotService', () => {
   describe('access', () => {
     const calls: [string, () => Promise<unknown>][] = [
       ['open the page', () => service.find(USER, COMMUNITY)],
+      [
+        'change shoutouts',
+        () => service.saveShoutout(USER, COMMUNITY, shoutout),
+      ],
+      ['check for a mod', () => service.twitchModerator(USER, COMMUNITY)],
       ['list members', () => service.members(USER, COMMUNITY, 1)],
       [
         'save EXP',

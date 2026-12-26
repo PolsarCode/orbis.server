@@ -167,6 +167,23 @@ export type StringWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedStringFilter<$PrismaModel>
 }
 
+export type EnumShoutoutAudienceFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShoutoutAudience | Prisma.EnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel> | $Enums.ShoutoutAudience
+}
+
+export type EnumShoutoutAudienceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShoutoutAudience | Prisma.EnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShoutoutAudienceWithAggregatesFilter<$PrismaModel> | $Enums.ShoutoutAudience
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel>
+}
+
 export type JsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -733,6 +750,23 @@ export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedStringFilter<$PrismaModel>
   _max?: Prisma.NestedStringFilter<$PrismaModel>
+}
+
+export type NestedEnumShoutoutAudienceFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShoutoutAudience | Prisma.EnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel> | $Enums.ShoutoutAudience
+}
+
+export type NestedEnumShoutoutAudienceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShoutoutAudience | Prisma.EnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  in?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShoutoutAudience[] | Prisma.ListEnumShoutoutAudienceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShoutoutAudienceWithAggregatesFilter<$PrismaModel> | $Enums.ShoutoutAudience
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShoutoutAudienceFilter<$PrismaModel>
 }
 
 export type NestedJsonFilter<$PrismaModel = never> =

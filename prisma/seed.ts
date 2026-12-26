@@ -3007,6 +3007,15 @@ async function main() {
       await prisma.botAccess.create({
         data: { communityId: created.id, userId: userIds.anya },
       });
+      await prisma.shoutout.create({
+        data: {
+          communityId: created.id,
+          enabled: true,
+          message:
+            '🎉 Big shoutout to {name}! They were last playing {game}. Catch their stream at {link}',
+          skip: ['nightbot'],
+        },
+      });
       await prisma.expRule.createMany({
         data: [
           { platform: 'discord' as const, amount: 5 },

@@ -1,6 +1,6 @@
 import { BotService } from './bot.service';
 import { DiscordGatewayService } from './discord-gateway.service';
-import { registerDiscordCommands } from './discord-rest';
+import { registerDiscordCommands, replyInDiscord } from './discord-rest';
 import { ExpService } from './exp.service';
 
 jest.mock('./discord-rest');
@@ -15,6 +15,7 @@ describe('DiscordGatewayService', () => {
   const bots = {
     connectedGuilds: jest.fn(),
     removedFromDiscord: jest.fn(),
+    commandIsOn: jest.fn(),
   };
   const exp = { count: jest.fn() };
   let service: DiscordGatewayService;
@@ -22,6 +23,7 @@ describe('DiscordGatewayService', () => {
   const message = (overrides: object = {}) => ({
     t: 'MESSAGE_CREATE',
     d: {
+      id: '700',
       type: 0,
       guild_id: GUILD,
       channel_id: 'general',
@@ -53,6 +55,32 @@ describe('DiscordGatewayService', () => {
     });
     expect(exp.count.mock.calls[1][2].name).toBe('Mi');
   });
+
+  it.each(['!ping', ' !PING please'])(
+    'answers %p without counting it',
+    async (content) => {
+      bots.commandIsOn.mockResolvedValue(true);
+      await service.receive(message({ content }));
+      expect(bots.commandIsOn).toHaveBeenCalledWith('discord', GUILD, 'ping');
+      expect(replyInDiscord).toHaveBeenCalledWith('general', '700', '🏓 Pong!');
+      expect(exp.count).not.toHaveBeenCalled();
+    },
+  );
+
+  it('stays quiet when the command is off', async () => {
+    bots.commandIsOn.mockResolvedValue(false);
+    await service.receive(message({ content: '!ping' }));
+    expect(replyInDiscord).not.toHaveBeenCalled();
+  });
+
+  it.each(['ping', '!other', '!pingpong'])(
+    'counts %p as a normal message',
+    async (content) => {
+      await service.receive(message({ content }));
+      expect(replyInDiscord).not.toHaveBeenCalled();
+      expect(exp.count).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it('counts a thread as the channel it belongs to', async () => {
     await service.receive({

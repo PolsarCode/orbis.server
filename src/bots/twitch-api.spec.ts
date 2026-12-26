@@ -1,4 +1,10 @@
-import { subscribeToTwitchChat, unsubscribeFromTwitchChat } from './twitch-api';
+import {
+  subscribeToTwitchChat,
+  twitchBotModerates,
+  twitchIsLive,
+  twitchUserType,
+  unsubscribeFromTwitchChat,
+} from './twitch-api';
 
 describe('Listening to Twitch chat', () => {
   const env = { ...process.env };
@@ -63,6 +69,45 @@ describe('Listening to Twitch chat', () => {
     ];
     await subscribeToTwitchChat('10');
     expect(requests).toEqual(['GET ?user_id=10', 'DELETE ?id=old', 'POST ']);
+  });
+
+  describe('with a canned answer', () => {
+    const answer = (...bodies: object[]) =>
+      fetchMock.mockImplementation(async (input) => {
+        const url = String(input);
+        if (url.includes('/oauth2/token')) {
+          return Response.json({ access_token: 'token', expires_in: 5000 });
+        }
+        requests.push(url.split('/helix')[1]);
+        return Response.json(bodies.shift());
+      });
+
+    it('looks through every channel the bot moderates', async () => {
+      answer(
+        { data: [{ broadcaster_id: '8' }], pagination: { cursor: 'next' } },
+        { data: [{ broadcaster_id: '10' }], pagination: {} },
+        { data: [], pagination: {} },
+      );
+      await expect(twitchBotModerates('10')).resolves.toBe(true);
+      expect(requests).toEqual([
+        '/moderation/channels?user_id=20&first=100',
+        '/moderation/channels?user_id=20&first=100&after=next',
+      ]);
+      await expect(twitchBotModerates('10')).resolves.toBe(false);
+    });
+
+    it('reads who is live and what kind of account someone has', async () => {
+      answer(
+        { data: [{ type: 'live' }] },
+        { data: [] },
+        { data: [{ broadcaster_type: 'partner' }] },
+        { data: [] },
+      );
+      await expect(twitchIsLive('10')).resolves.toBe(true);
+      await expect(twitchIsLive('10')).resolves.toBe(false);
+      await expect(twitchUserType('30')).resolves.toBe('partner');
+      await expect(twitchUserType('30')).resolves.toBe('');
+    });
   });
 
   it('accepts a subscription that is already gone', async () => {

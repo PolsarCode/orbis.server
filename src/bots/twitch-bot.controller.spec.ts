@@ -3,6 +3,7 @@ import { createHmac } from 'crypto';
 import type { Request } from 'express';
 import { BotService } from './bot.service';
 import { ExpService } from './exp.service';
+import { ShoutoutService } from './shoutout.service';
 import { TwitchBotController } from './twitch-bot.controller';
 import { TwitchChatService } from './twitch-chat.service';
 
@@ -17,8 +18,11 @@ function chat(text: string, event: object = {}) {
     },
     event: {
       broadcaster_user_id: '10',
+      broadcaster_user_name: 'Orbis',
       chatter_user_id: '30',
+      chatter_user_login: 'milo',
       chatter_user_name: 'Milo',
+      badges: [{ set_id: 'subscriber' }],
       source_broadcaster_user_id: null,
       message_id: 'abc',
       message: { text },
@@ -37,10 +41,12 @@ describe('TwitchBotController', () => {
     commandIsOn: jest.fn(),
   };
   const exp = { count: jest.fn() };
+  const shoutouts = { greet: jest.fn() };
   const controller = new TwitchBotController(
     service as unknown as TwitchChatService,
     bots as unknown as BotService,
     exp as unknown as ExpService,
+    shoutouts as unknown as ShoutoutService,
   );
 
   function receive(
@@ -149,6 +155,29 @@ describe('TwitchBotController', () => {
   ])('doesn’t count %s', (_, body) => {
     receive('notification', body);
     expect(exp.count).not.toHaveBeenCalled();
+  });
+
+  it('passes chatters on for a shoutout', () => {
+    receive('notification', chat('!ping'));
+    expect(shoutouts.greet).toHaveBeenCalledWith({
+      channelId: '10',
+      channelName: 'Orbis',
+      botId: '20',
+      id: '30',
+      login: 'milo',
+      name: 'Milo',
+    });
+  });
+
+  it.each([
+    ['the bot', { chatter_user_id: '20' }],
+    ['the streamer', { chatter_user_id: '10' }],
+    ['mods', { badges: [{ set_id: 'moderator' }] }],
+    ['lead mods', { badges: [{ set_id: 'lead_moderator' }] }],
+    ['people in another channel', { source_broadcaster_user_id: '99' }],
+  ])('doesn’t shout out %s', (_, event) => {
+    receive('notification', chat('hello', event));
+    expect(shoutouts.greet).not.toHaveBeenCalled();
   });
 
   it('disconnects the channel when Twitch stops the subscription', () => {

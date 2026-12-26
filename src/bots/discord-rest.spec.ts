@@ -3,6 +3,7 @@ import {
   createChannelWebhook,
   createInvite,
   discordBotCanPost,
+  discordBotReadsText,
   discordOnline,
   inviteExists,
 } from './discord-rest';
@@ -62,6 +63,19 @@ describe('Discord requests', () => {
       body: { max_age: 0, max_uses: 0 },
     });
   });
+
+  it.each([
+    [1 << 18, true],
+    [1 << 19, true],
+    [1 << 15, false],
+    [undefined, false],
+  ])(
+    'reads message text only when Discord allows it: %p',
+    async (flags, reads) => {
+      get.mockResolvedValue({ flags });
+      await expect(discordBotReadsText()).resolves.toBe(reads);
+    },
+  );
 
   it('knows a deleted invite from a failed check', async () => {
     const failure = (code: number, status: number) =>

@@ -31,7 +31,7 @@ describe('TwitchChatService', () => {
       )
       .mockResolvedValueOnce(Response.json({ data: [{ is_sent: true }] }));
 
-    await new TwitchChatService().send(reply);
+    await expect(new TwitchChatService().send(reply)).resolves.toBe(true);
 
     const [url, init] = fetchMock.mock.calls[1];
     expect(url).toBe('https://api.twitch.tv/helix/chat/messages');
@@ -42,6 +42,21 @@ describe('TwitchChatService', () => {
     expect(JSON.parse(init!.body as string)).toEqual(reply);
   });
 
+  it('knows when Twitch accepts a message but doesn’t post it', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        Response.json({ access_token: 'token', expires_in: 5000 }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          data: [{ is_sent: false, drop_reason: { message: 'Held back' } }],
+        }),
+      );
+
+    await expect(new TwitchChatService().send(reply)).resolves.toBe(false);
+    expect(warn).toHaveBeenCalledWith('Twitch reply failed: Held back');
+  });
+
   it('logs a failure instead of throwing', async () => {
     fetchMock
       .mockResolvedValueOnce(
@@ -49,7 +64,7 @@ describe('TwitchChatService', () => {
       )
       .mockResolvedValueOnce(new Response(null, { status: 403 }));
 
-    await expect(new TwitchChatService().send(reply)).resolves.toBeUndefined();
+    await expect(new TwitchChatService().send(reply)).resolves.toBe(false);
     expect(warn).toHaveBeenCalledWith(
       'Twitch reply failed: Twitch answered 403',
     );

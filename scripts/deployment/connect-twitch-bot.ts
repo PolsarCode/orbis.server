@@ -51,7 +51,7 @@ async function main() {
 
   const bot = await authorize(
     'the bot',
-    'user:read:chat user:write:chat user:bot',
+    'user:read:chat user:write:chat user:bot user:read:moderated_channels',
   );
   console.log(`\n👉 Set TWITCH_BOT_USER_ID to ${bot.id}`);
 }

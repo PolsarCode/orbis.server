@@ -22,6 +22,7 @@ import { ACTIVITY_RANGES, ActivityService } from './activity.service';
 import { BotService, MAX_PAGE } from './bot.service';
 import { PickDiscordChannelDto } from './dto/pick-discord-channel.dto';
 import { SaveExpDto } from './dto/save-exp.dto';
+import { SaveShoutoutDto } from './dto/save-shoutout.dto';
 import { ToggleCommandDto } from './dto/toggle-command.dto';
 
 @Controller('communities/:communityId/bot')
@@ -86,6 +87,25 @@ export class BotController {
     @Body() settings: SaveExpDto,
   ) {
     return this.bots.saveExp(userId, communityId, settings);
+  }
+
+  @RateLimit(30, MINUTE)
+  @Get('twitch/moderator')
+  twitchModerator(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+  ) {
+    return this.bots.twitchModerator(userId, communityId);
+  }
+
+  @RateLimit(30, MINUTE)
+  @Put('shoutout')
+  saveShoutout(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Body() settings: SaveShoutoutDto,
+  ) {
+    return this.bots.saveShoutout(userId, communityId, settings);
   }
 
   @RateLimit(60, MINUTE)

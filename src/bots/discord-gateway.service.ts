@@ -7,15 +7,19 @@ import {
 import { WebSocketManager, WebSocketShardEvents } from '@discordjs/ws';
 import { MINUTE } from '../common/throttle';
 import { BotService } from './bot.service';
+import { runCommand, typedCommand } from './commands';
 import {
+  discordBotReadsText,
   discordBotToken,
   discordRest,
   registerDiscordCommands,
+  replyInDiscord,
 } from './discord-rest';
 import { ExpService } from './exp.service';
 
 const GUILDS = 1 << 0;
 const GUILD_MESSAGES = 1 << 9;
+const MESSAGE_CONTENT = 1 << 15;
 const DEFAULT = 0;
 const REPLY = 19;
 
@@ -66,7 +70,7 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
         case 'GUILD_DELETE':
           return await this.leftServer(d);
         case 'MESSAGE_CREATE':
-          return await this.countMessage(d);
+          return await this.readMessage(d);
       }
     } catch (error) {
       this.logger.warn(
@@ -75,10 +79,18 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  private async intents() {
+    const readsText = await discordBotReadsText().catch((error: Error) => {
+      this.warn(error);
+      return false;
+    });
+    return GUILDS | GUILD_MESSAGES | (readsText ? MESSAGE_CONTENT : 0);
+  }
+
   private async connect() {
     const manager = new WebSocketManager({
       token: discordBotToken()!,
-      intents: GUILDS | GUILD_MESSAGES,
+      intents: await this.intents(),
       rest: discordRest(),
     });
     this.manager = manager;
@@ -143,7 +155,7 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  private async countMessage(message: DiscordEvent['d']) {
+  private async readMessage(message: DiscordEvent['d']) {
     const {
       author,
       member,
@@ -156,6 +168,14 @@ export class DiscordGatewayService implements OnModuleInit, OnModuleDestroy {
       message.webhook_id ||
       (message.type !== DEFAULT && message.type !== REPLY)
     ) {
+      return;
+    }
+    const name = typedCommand(message.content);
+    const reply = name && runCommand(name);
+    if (reply) {
+      if (await this.bots.commandIsOn('discord', guildId, name)) {
+        await replyInDiscord(channelId, message.id, reply);
+      }
       return;
     }
     await this.exp.count('discord', guildId, {

@@ -54,6 +54,8 @@ export const ModelName = {
   CommunityBot: 'CommunityBot',
   BotAccess: 'BotAccess',
   DisabledCommand: 'DisabledCommand',
+  Shoutout: 'Shoutout',
+  ShoutoutSent: 'ShoutoutSent',
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
@@ -161,6 +163,27 @@ export const DisabledCommandScalarFieldEnum = {
 } as const
 
 export type DisabledCommandScalarFieldEnum = (typeof DisabledCommandScalarFieldEnum)[keyof typeof DisabledCommandScalarFieldEnum]
+
+
+export const ShoutoutScalarFieldEnum = {
+  communityId: 'communityId',
+  enabled: 'enabled',
+  message: 'message',
+  audience: 'audience',
+  cooldownHours: 'cooldownHours',
+  skip: 'skip'
+} as const
+
+export type ShoutoutScalarFieldEnum = (typeof ShoutoutScalarFieldEnum)[keyof typeof ShoutoutScalarFieldEnum]
+
+
+export const ShoutoutSentScalarFieldEnum = {
+  communityId: 'communityId',
+  accountId: 'accountId',
+  sentAt: 'sentAt'
+} as const
+
+export type ShoutoutSentScalarFieldEnum = (typeof ShoutoutSentScalarFieldEnum)[keyof typeof ShoutoutSentScalarFieldEnum]
 
 
 export const ExpRuleScalarFieldEnum = {

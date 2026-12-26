@@ -33,6 +33,16 @@ export type BotAccess = Prisma.BotAccessModel
  */
 export type DisabledCommand = Prisma.DisabledCommandModel
 /**
+ * Model Shoutout
+ * 
+ */
+export type Shoutout = Prisma.ShoutoutModel
+/**
+ * Model ShoutoutSent
+ * 
+ */
+export type ShoutoutSent = Prisma.ShoutoutSentModel
+/**
  * Model ExpRule
  * 
  */

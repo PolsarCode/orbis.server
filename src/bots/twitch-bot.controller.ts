@@ -12,10 +12,13 @@ import {
 import { SkipThrottle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import { BotService } from './bot.service';
-import { runCommand } from './commands';
+import { runCommand, typedCommand } from './commands';
 import { ExpService } from './exp.service';
+import { ShoutoutService } from './shoutout.service';
 import { TwitchChatService } from './twitch-chat.service';
 import { validTwitchSignature } from './twitch-signature';
+
+const MOD_BADGES = ['moderator', 'lead_moderator'];
 
 @SkipThrottle()
 @Controller('twitch/events')
@@ -26,6 +29,7 @@ export class TwitchBotController {
     private chat: TwitchChatService,
     private bots: BotService,
     private exp: ExpService,
+    private shoutouts: ShoutoutService,
   ) {}
 
   @Post()
@@ -69,18 +73,44 @@ export class TwitchBotController {
         this.logger.warn(`Couldn’t answer a command: ${error.message}`),
       );
       this.count(body, new Date(timestamp));
+      this.shoutOut(body);
     }
     return '';
   }
 
-  private count({ subscription, event }: Request['body'], sentAt: Date) {
-    const channelId = event.broadcaster_user_id;
+  private isOwnChatter({ subscription, event }: Request['body']) {
     const sharedFrom = event.source_broadcaster_user_id;
+    return (
+      event.chatter_user_id !== subscription.condition.user_id &&
+      (!sharedFrom || sharedFrom === event.broadcaster_user_id)
+    );
+  }
+
+  private shoutOut(body: Request['body']) {
+    const { subscription, event } = body;
     if (
-      event.chatter_user_id === subscription.condition.user_id ||
-      (sharedFrom && sharedFrom !== channelId) ||
-      event.message.text.trim().startsWith('!')
+      !this.isOwnChatter(body) ||
+      event.chatter_user_id === event.broadcaster_user_id ||
+      event.badges.some(({ set_id: badge }: { set_id: string }) =>
+        MOD_BADGES.includes(badge),
+      )
     ) {
+      return;
+    }
+    void this.shoutouts.greet({
+      channelId: event.broadcaster_user_id,
+      channelName: event.broadcaster_user_name,
+      botId: subscription.condition.user_id,
+      id: event.chatter_user_id,
+      login: event.chatter_user_login,
+      name: event.chatter_user_name,
+    });
+  }
+
+  private count(body: Request['body'], sentAt: Date) {
+    const { event } = body;
+    const channelId = event.broadcaster_user_id;
+    if (!this.isOwnChatter(body) || event.message.text.trim().startsWith('!')) {
       return;
     }
     void this.exp.count('twitch', channelId, {
@@ -92,7 +122,7 @@ export class TwitchBotController {
   }
 
   private async answer({ subscription, event }: Request['body']) {
-    const name = /^!(\w+)/.exec(event.message.text.trim())?.[1].toLowerCase();
+    const name = typedCommand(event.message.text);
     const message = name && runCommand(name);
     if (!message) return;
     const channelId = event.broadcaster_user_id;

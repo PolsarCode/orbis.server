@@ -387,6 +387,8 @@ export const ModelName = {
   CommunityBot: 'CommunityBot',
   BotAccess: 'BotAccess',
   DisabledCommand: 'DisabledCommand',
+  Shoutout: 'Shoutout',
+  ShoutoutSent: 'ShoutoutSent',
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
@@ -459,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "communityBot" | "botAccess" | "disabledCommand" | "expRule" | "expCooldown" | "memberExp" | "chatActivity" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
+    modelProps: "communityBot" | "botAccess" | "disabledCommand" | "shoutout" | "shoutoutSent" | "expRule" | "expCooldown" | "memberExp" | "chatActivity" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -682,6 +684,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DisabledCommandCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DisabledCommandCountAggregateOutputType> | number
+        }
+      }
+    }
+    Shoutout: {
+      payload: Prisma.$ShoutoutPayload<ExtArgs>
+      fields: Prisma.ShoutoutFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShoutoutFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShoutoutFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        findFirst: {
+          args: Prisma.ShoutoutFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShoutoutFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        findMany: {
+          args: Prisma.ShoutoutFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>[]
+        }
+        create: {
+          args: Prisma.ShoutoutCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        createMany: {
+          args: Prisma.ShoutoutCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShoutoutCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>[]
+        }
+        delete: {
+          args: Prisma.ShoutoutDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        update: {
+          args: Prisma.ShoutoutUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShoutoutDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShoutoutUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShoutoutUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShoutoutUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutPayload>
+        }
+        aggregate: {
+          args: Prisma.ShoutoutAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShoutout>
+        }
+        groupBy: {
+          args: Prisma.ShoutoutGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShoutoutGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShoutoutCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShoutoutCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShoutoutSent: {
+      payload: Prisma.$ShoutoutSentPayload<ExtArgs>
+      fields: Prisma.ShoutoutSentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShoutoutSentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShoutoutSentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        findFirst: {
+          args: Prisma.ShoutoutSentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShoutoutSentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        findMany: {
+          args: Prisma.ShoutoutSentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>[]
+        }
+        create: {
+          args: Prisma.ShoutoutSentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        createMany: {
+          args: Prisma.ShoutoutSentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShoutoutSentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>[]
+        }
+        delete: {
+          args: Prisma.ShoutoutSentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        update: {
+          args: Prisma.ShoutoutSentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShoutoutSentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShoutoutSentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShoutoutSentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShoutoutSentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShoutoutSentPayload>
+        }
+        aggregate: {
+          args: Prisma.ShoutoutSentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShoutoutSent>
+        }
+        groupBy: {
+          args: Prisma.ShoutoutSentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShoutoutSentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShoutoutSentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShoutoutSentCountAggregateOutputType> | number
         }
       }
     }
@@ -4976,6 +5126,27 @@ export const DisabledCommandScalarFieldEnum = {
 export type DisabledCommandScalarFieldEnum = (typeof DisabledCommandScalarFieldEnum)[keyof typeof DisabledCommandScalarFieldEnum]
 
 
+export const ShoutoutScalarFieldEnum = {
+  communityId: 'communityId',
+  enabled: 'enabled',
+  message: 'message',
+  audience: 'audience',
+  cooldownHours: 'cooldownHours',
+  skip: 'skip'
+} as const
+
+export type ShoutoutScalarFieldEnum = (typeof ShoutoutScalarFieldEnum)[keyof typeof ShoutoutScalarFieldEnum]
+
+
+export const ShoutoutSentScalarFieldEnum = {
+  communityId: 'communityId',
+  accountId: 'accountId',
+  sentAt: 'sentAt'
+} as const
+
+export type ShoutoutSentScalarFieldEnum = (typeof ShoutoutSentScalarFieldEnum)[keyof typeof ShoutoutSentScalarFieldEnum]
+
+
 export const ExpRuleScalarFieldEnum = {
   id: 'id',
   communityId: 'communityId',
@@ -5855,6 +6026,20 @@ export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'ShoutoutAudience'
+ */
+export type EnumShoutoutAudienceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShoutoutAudience'>
+    
+
+
+/**
+ * Reference to a field of type 'ShoutoutAudience[]'
+ */
+export type ListEnumShoutoutAudienceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShoutoutAudience[]'>
+    
+
+
+/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -6187,6 +6372,8 @@ export type GlobalOmitConfig = {
   communityBot?: Prisma.CommunityBotOmit
   botAccess?: Prisma.BotAccessOmit
   disabledCommand?: Prisma.DisabledCommandOmit
+  shoutout?: Prisma.ShoutoutOmit
+  shoutoutSent?: Prisma.ShoutoutSentOmit
   expRule?: Prisma.ExpRuleOmit
   expCooldown?: Prisma.ExpCooldownOmit
   memberExp?: Prisma.MemberExpOmit

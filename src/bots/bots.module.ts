@@ -8,6 +8,7 @@ import { ChatActivityController } from './chat-activity.controller';
 import { DiscordBotController } from './discord-bot.controller';
 import { DiscordGatewayService } from './discord-gateway.service';
 import { ExpService } from './exp.service';
+import { ShoutoutService } from './shoutout.service';
 import { TwitchBotController } from './twitch-bot.controller';
 import { TwitchChatService } from './twitch-chat.service';
 
@@ -23,6 +24,7 @@ import { TwitchChatService } from './twitch-chat.service';
     BotService,
     DiscordGatewayService,
     ExpService,
+    ShoutoutService,
     TwitchChatService,
     CommunityMemberGuard,
     PrismaService,

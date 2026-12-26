@@ -35,6 +35,61 @@ export async function helix(
   return response;
 }
 
+async function helixData<T>(path: string): Promise<T[]> {
+  const response = await helix(subscriptionToken, path, 'GET');
+  if (!response.ok) throw new Error(`Twitch answered ${response.status}`);
+  return ((await response.json()) as { data: T[] }).data;
+}
+
+export async function twitchIsLive(channelId: string): Promise<boolean> {
+  const streams = await helixData<{ type: string }>(
+    `/streams?user_id=${channelId}`,
+  );
+  return streams.some(({ type }) => type === 'live');
+}
+
+export async function twitchUserType(accountId: string): Promise<string> {
+  const [user] = await helixData<{ broadcaster_type: string }>(
+    `/users?id=${accountId}`,
+  );
+  return user?.broadcaster_type ?? '';
+}
+
+export async function lastTwitchGame(channelId: string): Promise<string> {
+  const [channel] = await helixData<{ game_name: string }>(
+    `/channels?broadcaster_id=${channelId}`,
+  );
+  return channel?.game_name ?? '';
+}
+
+export async function twitchBotLogin(): Promise<string | null> {
+  const [bot] = await helixData<{ login: string }>(
+    `/users?id=${process.env.TWITCH_BOT_USER_ID}`,
+  );
+  return bot?.login ?? null;
+}
+
+export async function twitchBotModerates(channelId: string): Promise<boolean> {
+  let after = '';
+  do {
+    const response = await helix(
+      subscriptionToken,
+      `/moderation/channels?user_id=${process.env.TWITCH_BOT_USER_ID}&first=100${after}`,
+      'GET',
+    );
+    if (!response.ok) throw new Error(`Twitch answered ${response.status}`);
+    const { data, pagination } = (await response.json()) as {
+      data: { broadcaster_id: string }[];
+      pagination?: { cursor?: string };
+    };
+    if (data.some(({ broadcaster_id: id }) => id === channelId)) return true;
+    after = pagination?.cursor
+      ? `&after=${encodeURIComponent(pagination.cursor)}`
+      : '';
+  } while (after);
+  return false;
+}
+
 export function twitchBotReady() {
   return Boolean(
     twitchCredentials() &&

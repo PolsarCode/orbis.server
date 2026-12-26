@@ -323,6 +323,8 @@ export type CommunityWhereInput = {
   bot?: Prisma.XOR<Prisma.CommunityBotNullableScalarRelationFilter, Prisma.CommunityBotWhereInput> | null
   expRules?: Prisma.ExpRuleListRelationFilter
   disabledCommands?: Prisma.DisabledCommandListRelationFilter
+  shoutout?: Prisma.XOR<Prisma.ShoutoutNullableScalarRelationFilter, Prisma.ShoutoutWhereInput> | null
+  shoutoutsSent?: Prisma.ShoutoutSentListRelationFilter
   memberExp?: Prisma.MemberExpListRelationFilter
   chatActivity?: Prisma.ChatActivityListRelationFilter
 }
@@ -363,6 +365,8 @@ export type CommunityOrderByWithRelationInput = {
   bot?: Prisma.CommunityBotOrderByWithRelationInput
   expRules?: Prisma.ExpRuleOrderByRelationAggregateInput
   disabledCommands?: Prisma.DisabledCommandOrderByRelationAggregateInput
+  shoutout?: Prisma.ShoutoutOrderByWithRelationInput
+  shoutoutsSent?: Prisma.ShoutoutSentOrderByRelationAggregateInput
   memberExp?: Prisma.MemberExpOrderByRelationAggregateInput
   chatActivity?: Prisma.ChatActivityOrderByRelationAggregateInput
 }
@@ -406,6 +410,8 @@ export type CommunityWhereUniqueInput = Prisma.AtLeast<{
   bot?: Prisma.XOR<Prisma.CommunityBotNullableScalarRelationFilter, Prisma.CommunityBotWhereInput> | null
   expRules?: Prisma.ExpRuleListRelationFilter
   disabledCommands?: Prisma.DisabledCommandListRelationFilter
+  shoutout?: Prisma.XOR<Prisma.ShoutoutNullableScalarRelationFilter, Prisma.ShoutoutWhereInput> | null
+  shoutoutsSent?: Prisma.ShoutoutSentListRelationFilter
   memberExp?: Prisma.MemberExpListRelationFilter
   chatActivity?: Prisma.ChatActivityListRelationFilter
 }, "id">
@@ -490,6 +496,8 @@ export type CommunityCreateInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -529,6 +537,8 @@ export type CommunityUncheckedCreateInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -567,6 +577,8 @@ export type CommunityUpdateInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -606,6 +618,8 @@ export type CommunityUncheckedUpdateInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -776,6 +790,34 @@ export type CommunityUpdateOneRequiredWithoutDisabledCommandsNestedInput = {
   upsert?: Prisma.CommunityUpsertWithoutDisabledCommandsInput
   connect?: Prisma.CommunityWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CommunityUpdateToOneWithWhereWithoutDisabledCommandsInput, Prisma.CommunityUpdateWithoutDisabledCommandsInput>, Prisma.CommunityUncheckedUpdateWithoutDisabledCommandsInput>
+}
+
+export type CommunityCreateNestedOneWithoutShoutoutInput = {
+  create?: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutInput, Prisma.CommunityUncheckedCreateWithoutShoutoutInput>
+  connectOrCreate?: Prisma.CommunityCreateOrConnectWithoutShoutoutInput
+  connect?: Prisma.CommunityWhereUniqueInput
+}
+
+export type CommunityUpdateOneRequiredWithoutShoutoutNestedInput = {
+  create?: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutInput, Prisma.CommunityUncheckedCreateWithoutShoutoutInput>
+  connectOrCreate?: Prisma.CommunityCreateOrConnectWithoutShoutoutInput
+  upsert?: Prisma.CommunityUpsertWithoutShoutoutInput
+  connect?: Prisma.CommunityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CommunityUpdateToOneWithWhereWithoutShoutoutInput, Prisma.CommunityUpdateWithoutShoutoutInput>, Prisma.CommunityUncheckedUpdateWithoutShoutoutInput>
+}
+
+export type CommunityCreateNestedOneWithoutShoutoutsSentInput = {
+  create?: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedCreateWithoutShoutoutsSentInput>
+  connectOrCreate?: Prisma.CommunityCreateOrConnectWithoutShoutoutsSentInput
+  connect?: Prisma.CommunityWhereUniqueInput
+}
+
+export type CommunityUpdateOneRequiredWithoutShoutoutsSentNestedInput = {
+  create?: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedCreateWithoutShoutoutsSentInput>
+  connectOrCreate?: Prisma.CommunityCreateOrConnectWithoutShoutoutsSentInput
+  upsert?: Prisma.CommunityUpsertWithoutShoutoutsSentInput
+  connect?: Prisma.CommunityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CommunityUpdateToOneWithWhereWithoutShoutoutsSentInput, Prisma.CommunityUpdateWithoutShoutoutsSentInput>, Prisma.CommunityUncheckedUpdateWithoutShoutoutsSentInput>
 }
 
 export type CommunityCreateNestedOneWithoutExpRulesInput = {
@@ -1113,6 +1155,8 @@ export type CommunityCreateWithoutBotInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostCreateNestedManyWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -1151,6 +1195,8 @@ export type CommunityUncheckedCreateWithoutBotInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedCreateNestedManyWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -1204,6 +1250,8 @@ export type CommunityUpdateWithoutBotInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUpdateManyWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -1242,6 +1290,8 @@ export type CommunityUncheckedUpdateWithoutBotInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedUpdateManyWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -1279,6 +1329,8 @@ export type CommunityCreateWithoutDisabledCommandsInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostCreateNestedManyWithoutCommunityInput
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -1317,6 +1369,8 @@ export type CommunityUncheckedCreateWithoutDisabledCommandsInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedCreateNestedManyWithoutCommunityInput
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -1370,6 +1424,8 @@ export type CommunityUpdateWithoutDisabledCommandsInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUpdateManyWithoutCommunityNestedInput
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -1408,6 +1464,356 @@ export type CommunityUncheckedUpdateWithoutDisabledCommandsInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedUpdateManyWithoutCommunityNestedInput
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
+  memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
+  chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
+}
+
+export type CommunityCreateWithoutShoutoutInput = {
+  name: string
+  description?: string | null
+  iconUrl?: string | null
+  coverUrl?: string | null
+  backgroundUrl?: string | null
+  twitchUserId?: string | null
+  twitchLogin?: string | null
+  showTwitchLive?: boolean
+  showTwitchClips?: boolean
+  showDiscordOnline?: boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isPublic?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedCommunitiesInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCommunityInput
+  roles?: Prisma.RoleCreateNestedManyWithoutCommunityInput
+  posts?: Prisma.PostCreateNestedManyWithoutCommunityInput
+  comments?: Prisma.CommentCreateNestedManyWithoutCommunityInput
+  invites?: Prisma.InviteCreateNestedManyWithoutCommunityInput
+  discordChannel?: Prisma.DiscordChannelCreateNestedOneWithoutCommunityInput
+  discordCharts?: Prisma.DiscordChartChannelCreateNestedOneWithoutCommunityInput
+  discordChartPosts?: Prisma.DiscordChartPostCreateNestedManyWithoutCommunityInput
+  forumSections?: Prisma.ForumSectionCreateNestedManyWithoutCommunityInput
+  bans?: Prisma.CommunityBanCreateNestedManyWithoutCommunityInput
+  forumCategories?: Prisma.ForumCategoryCreateNestedManyWithoutCommunityInput
+  forumThreads?: Prisma.ForumThreadCreateNestedManyWithoutCommunityInput
+  forumPosts?: Prisma.ForumPostCreateNestedManyWithoutCommunityInput
+  reposts?: Prisma.RepostCreateNestedManyWithoutCommunityInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostCreateNestedManyWithoutCommunityInput
+  bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
+  expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
+  disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
+  memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
+  chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
+}
+
+export type CommunityUncheckedCreateWithoutShoutoutInput = {
+  id?: number
+  name: string
+  description?: string | null
+  iconUrl?: string | null
+  coverUrl?: string | null
+  backgroundUrl?: string | null
+  twitchUserId?: string | null
+  twitchLogin?: string | null
+  showTwitchLive?: boolean
+  showTwitchClips?: boolean
+  showDiscordOnline?: boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  ownerId: number
+  isPublic?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCommunityInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutCommunityInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutCommunityInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutCommunityInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutCommunityInput
+  discordChannel?: Prisma.DiscordChannelUncheckedCreateNestedOneWithoutCommunityInput
+  discordCharts?: Prisma.DiscordChartChannelUncheckedCreateNestedOneWithoutCommunityInput
+  discordChartPosts?: Prisma.DiscordChartPostUncheckedCreateNestedManyWithoutCommunityInput
+  forumSections?: Prisma.ForumSectionUncheckedCreateNestedManyWithoutCommunityInput
+  bans?: Prisma.CommunityBanUncheckedCreateNestedManyWithoutCommunityInput
+  forumCategories?: Prisma.ForumCategoryUncheckedCreateNestedManyWithoutCommunityInput
+  forumThreads?: Prisma.ForumThreadUncheckedCreateNestedManyWithoutCommunityInput
+  forumPosts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutCommunityInput
+  reposts?: Prisma.RepostUncheckedCreateNestedManyWithoutCommunityInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedCreateNestedManyWithoutCommunityInput
+  bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
+  expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
+  disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
+  memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
+  chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
+}
+
+export type CommunityCreateOrConnectWithoutShoutoutInput = {
+  where: Prisma.CommunityWhereUniqueInput
+  create: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutInput, Prisma.CommunityUncheckedCreateWithoutShoutoutInput>
+}
+
+export type CommunityUpsertWithoutShoutoutInput = {
+  update: Prisma.XOR<Prisma.CommunityUpdateWithoutShoutoutInput, Prisma.CommunityUncheckedUpdateWithoutShoutoutInput>
+  create: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutInput, Prisma.CommunityUncheckedCreateWithoutShoutoutInput>
+  where?: Prisma.CommunityWhereInput
+}
+
+export type CommunityUpdateToOneWithWhereWithoutShoutoutInput = {
+  where?: Prisma.CommunityWhereInput
+  data: Prisma.XOR<Prisma.CommunityUpdateWithoutShoutoutInput, Prisma.CommunityUncheckedUpdateWithoutShoutoutInput>
+}
+
+export type CommunityUpdateWithoutShoutoutInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedCommunitiesNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCommunityNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutCommunityNestedInput
+  posts?: Prisma.PostUpdateManyWithoutCommunityNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutCommunityNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutCommunityNestedInput
+  discordChannel?: Prisma.DiscordChannelUpdateOneWithoutCommunityNestedInput
+  discordCharts?: Prisma.DiscordChartChannelUpdateOneWithoutCommunityNestedInput
+  discordChartPosts?: Prisma.DiscordChartPostUpdateManyWithoutCommunityNestedInput
+  forumSections?: Prisma.ForumSectionUpdateManyWithoutCommunityNestedInput
+  bans?: Prisma.CommunityBanUpdateManyWithoutCommunityNestedInput
+  forumCategories?: Prisma.ForumCategoryUpdateManyWithoutCommunityNestedInput
+  forumThreads?: Prisma.ForumThreadUpdateManyWithoutCommunityNestedInput
+  forumPosts?: Prisma.ForumPostUpdateManyWithoutCommunityNestedInput
+  reposts?: Prisma.RepostUpdateManyWithoutCommunityNestedInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUpdateManyWithoutCommunityNestedInput
+  bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
+  expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
+  disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
+  memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
+  chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
+}
+
+export type CommunityUncheckedUpdateWithoutShoutoutInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCommunityNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutCommunityNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutCommunityNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutCommunityNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutCommunityNestedInput
+  discordChannel?: Prisma.DiscordChannelUncheckedUpdateOneWithoutCommunityNestedInput
+  discordCharts?: Prisma.DiscordChartChannelUncheckedUpdateOneWithoutCommunityNestedInput
+  discordChartPosts?: Prisma.DiscordChartPostUncheckedUpdateManyWithoutCommunityNestedInput
+  forumSections?: Prisma.ForumSectionUncheckedUpdateManyWithoutCommunityNestedInput
+  bans?: Prisma.CommunityBanUncheckedUpdateManyWithoutCommunityNestedInput
+  forumCategories?: Prisma.ForumCategoryUncheckedUpdateManyWithoutCommunityNestedInput
+  forumThreads?: Prisma.ForumThreadUncheckedUpdateManyWithoutCommunityNestedInput
+  forumPosts?: Prisma.ForumPostUncheckedUpdateManyWithoutCommunityNestedInput
+  reposts?: Prisma.RepostUncheckedUpdateManyWithoutCommunityNestedInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedUpdateManyWithoutCommunityNestedInput
+  bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
+  expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
+  disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
+  memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
+  chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
+}
+
+export type CommunityCreateWithoutShoutoutsSentInput = {
+  name: string
+  description?: string | null
+  iconUrl?: string | null
+  coverUrl?: string | null
+  backgroundUrl?: string | null
+  twitchUserId?: string | null
+  twitchLogin?: string | null
+  showTwitchLive?: boolean
+  showTwitchClips?: boolean
+  showDiscordOnline?: boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isPublic?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutOwnedCommunitiesInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCommunityInput
+  roles?: Prisma.RoleCreateNestedManyWithoutCommunityInput
+  posts?: Prisma.PostCreateNestedManyWithoutCommunityInput
+  comments?: Prisma.CommentCreateNestedManyWithoutCommunityInput
+  invites?: Prisma.InviteCreateNestedManyWithoutCommunityInput
+  discordChannel?: Prisma.DiscordChannelCreateNestedOneWithoutCommunityInput
+  discordCharts?: Prisma.DiscordChartChannelCreateNestedOneWithoutCommunityInput
+  discordChartPosts?: Prisma.DiscordChartPostCreateNestedManyWithoutCommunityInput
+  forumSections?: Prisma.ForumSectionCreateNestedManyWithoutCommunityInput
+  bans?: Prisma.CommunityBanCreateNestedManyWithoutCommunityInput
+  forumCategories?: Prisma.ForumCategoryCreateNestedManyWithoutCommunityInput
+  forumThreads?: Prisma.ForumThreadCreateNestedManyWithoutCommunityInput
+  forumPosts?: Prisma.ForumPostCreateNestedManyWithoutCommunityInput
+  reposts?: Prisma.RepostCreateNestedManyWithoutCommunityInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostCreateNestedManyWithoutCommunityInput
+  bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
+  expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
+  disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
+  chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
+}
+
+export type CommunityUncheckedCreateWithoutShoutoutsSentInput = {
+  id?: number
+  name: string
+  description?: string | null
+  iconUrl?: string | null
+  coverUrl?: string | null
+  backgroundUrl?: string | null
+  twitchUserId?: string | null
+  twitchLogin?: string | null
+  showTwitchLive?: boolean
+  showTwitchClips?: boolean
+  showDiscordOnline?: boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  ownerId: number
+  isPublic?: boolean
+  isVerified?: boolean
+  createdAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCommunityInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutCommunityInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutCommunityInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutCommunityInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutCommunityInput
+  discordChannel?: Prisma.DiscordChannelUncheckedCreateNestedOneWithoutCommunityInput
+  discordCharts?: Prisma.DiscordChartChannelUncheckedCreateNestedOneWithoutCommunityInput
+  discordChartPosts?: Prisma.DiscordChartPostUncheckedCreateNestedManyWithoutCommunityInput
+  forumSections?: Prisma.ForumSectionUncheckedCreateNestedManyWithoutCommunityInput
+  bans?: Prisma.CommunityBanUncheckedCreateNestedManyWithoutCommunityInput
+  forumCategories?: Prisma.ForumCategoryUncheckedCreateNestedManyWithoutCommunityInput
+  forumThreads?: Prisma.ForumThreadUncheckedCreateNestedManyWithoutCommunityInput
+  forumPosts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutCommunityInput
+  reposts?: Prisma.RepostUncheckedCreateNestedManyWithoutCommunityInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedCreateNestedManyWithoutCommunityInput
+  bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
+  expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
+  disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
+  chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
+}
+
+export type CommunityCreateOrConnectWithoutShoutoutsSentInput = {
+  where: Prisma.CommunityWhereUniqueInput
+  create: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedCreateWithoutShoutoutsSentInput>
+}
+
+export type CommunityUpsertWithoutShoutoutsSentInput = {
+  update: Prisma.XOR<Prisma.CommunityUpdateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedUpdateWithoutShoutoutsSentInput>
+  create: Prisma.XOR<Prisma.CommunityCreateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedCreateWithoutShoutoutsSentInput>
+  where?: Prisma.CommunityWhereInput
+}
+
+export type CommunityUpdateToOneWithWhereWithoutShoutoutsSentInput = {
+  where?: Prisma.CommunityWhereInput
+  data: Prisma.XOR<Prisma.CommunityUpdateWithoutShoutoutsSentInput, Prisma.CommunityUncheckedUpdateWithoutShoutoutsSentInput>
+}
+
+export type CommunityUpdateWithoutShoutoutsSentInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutOwnedCommunitiesNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCommunityNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutCommunityNestedInput
+  posts?: Prisma.PostUpdateManyWithoutCommunityNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutCommunityNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutCommunityNestedInput
+  discordChannel?: Prisma.DiscordChannelUpdateOneWithoutCommunityNestedInput
+  discordCharts?: Prisma.DiscordChartChannelUpdateOneWithoutCommunityNestedInput
+  discordChartPosts?: Prisma.DiscordChartPostUpdateManyWithoutCommunityNestedInput
+  forumSections?: Prisma.ForumSectionUpdateManyWithoutCommunityNestedInput
+  bans?: Prisma.CommunityBanUpdateManyWithoutCommunityNestedInput
+  forumCategories?: Prisma.ForumCategoryUpdateManyWithoutCommunityNestedInput
+  forumThreads?: Prisma.ForumThreadUpdateManyWithoutCommunityNestedInput
+  forumPosts?: Prisma.ForumPostUpdateManyWithoutCommunityNestedInput
+  reposts?: Prisma.RepostUpdateManyWithoutCommunityNestedInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUpdateManyWithoutCommunityNestedInput
+  bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
+  expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
+  disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
+  chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
+}
+
+export type CommunityUncheckedUpdateWithoutShoutoutsSentInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  iconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  twitchLogin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showTwitchLive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showTwitchClips?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  showDiscordOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  links?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCommunityNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutCommunityNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutCommunityNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutCommunityNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutCommunityNestedInput
+  discordChannel?: Prisma.DiscordChannelUncheckedUpdateOneWithoutCommunityNestedInput
+  discordCharts?: Prisma.DiscordChartChannelUncheckedUpdateOneWithoutCommunityNestedInput
+  discordChartPosts?: Prisma.DiscordChartPostUncheckedUpdateManyWithoutCommunityNestedInput
+  forumSections?: Prisma.ForumSectionUncheckedUpdateManyWithoutCommunityNestedInput
+  bans?: Prisma.CommunityBanUncheckedUpdateManyWithoutCommunityNestedInput
+  forumCategories?: Prisma.ForumCategoryUncheckedUpdateManyWithoutCommunityNestedInput
+  forumThreads?: Prisma.ForumThreadUncheckedUpdateManyWithoutCommunityNestedInput
+  forumPosts?: Prisma.ForumPostUncheckedUpdateManyWithoutCommunityNestedInput
+  reposts?: Prisma.RepostUncheckedUpdateManyWithoutCommunityNestedInput
+  facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedUpdateManyWithoutCommunityNestedInput
+  bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
+  expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
+  disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -1445,6 +1851,8 @@ export type CommunityCreateWithoutExpRulesInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostCreateNestedManyWithoutCommunityInput
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -1483,6 +1891,8 @@ export type CommunityUncheckedCreateWithoutExpRulesInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedCreateNestedManyWithoutCommunityInput
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -1536,6 +1946,8 @@ export type CommunityUpdateWithoutExpRulesInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUpdateManyWithoutCommunityNestedInput
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -1574,6 +1986,8 @@ export type CommunityUncheckedUpdateWithoutExpRulesInput = {
   facebookMilestonePosts?: Prisma.FacebookMilestonePostUncheckedUpdateManyWithoutCommunityNestedInput
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -1612,6 +2026,8 @@ export type CommunityCreateWithoutMemberExpInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
 
@@ -1650,6 +2066,8 @@ export type CommunityUncheckedCreateWithoutMemberExpInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
 
@@ -1703,6 +2121,8 @@ export type CommunityUpdateWithoutMemberExpInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
 
@@ -1741,6 +2161,8 @@ export type CommunityUncheckedUpdateWithoutMemberExpInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
 
@@ -1778,6 +2200,8 @@ export type CommunityCreateWithoutChatActivityInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
 }
 
@@ -1816,6 +2240,8 @@ export type CommunityUncheckedCreateWithoutChatActivityInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
 }
 
@@ -1869,6 +2295,8 @@ export type CommunityUpdateWithoutChatActivityInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
 }
 
@@ -1907,6 +2335,8 @@ export type CommunityUncheckedUpdateWithoutChatActivityInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
 }
 
@@ -1943,6 +2373,8 @@ export type CommunityCreateWithoutMembershipsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -1981,6 +2413,8 @@ export type CommunityUncheckedCreateWithoutMembershipsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2034,6 +2468,8 @@ export type CommunityUpdateWithoutMembershipsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2072,6 +2508,8 @@ export type CommunityUncheckedUpdateWithoutMembershipsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2109,6 +2547,8 @@ export type CommunityCreateWithoutRolesInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2147,6 +2587,8 @@ export type CommunityUncheckedCreateWithoutRolesInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2200,6 +2642,8 @@ export type CommunityUpdateWithoutRolesInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2238,6 +2682,8 @@ export type CommunityUncheckedUpdateWithoutRolesInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2275,6 +2721,8 @@ export type CommunityCreateWithoutInvitesInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2313,6 +2761,8 @@ export type CommunityUncheckedCreateWithoutInvitesInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2366,6 +2816,8 @@ export type CommunityUpdateWithoutInvitesInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2404,6 +2856,8 @@ export type CommunityUncheckedUpdateWithoutInvitesInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2441,6 +2895,8 @@ export type CommunityCreateWithoutDiscordChannelInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2479,6 +2935,8 @@ export type CommunityUncheckedCreateWithoutDiscordChannelInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2532,6 +2990,8 @@ export type CommunityUpdateWithoutDiscordChannelInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2570,6 +3030,8 @@ export type CommunityUncheckedUpdateWithoutDiscordChannelInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2607,6 +3069,8 @@ export type CommunityCreateWithoutDiscordChartsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2645,6 +3109,8 @@ export type CommunityUncheckedCreateWithoutDiscordChartsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2698,6 +3164,8 @@ export type CommunityUpdateWithoutDiscordChartsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2736,6 +3204,8 @@ export type CommunityUncheckedUpdateWithoutDiscordChartsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2773,6 +3243,8 @@ export type CommunityCreateWithoutDiscordChartPostsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2811,6 +3283,8 @@ export type CommunityUncheckedCreateWithoutDiscordChartPostsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -2864,6 +3338,8 @@ export type CommunityUpdateWithoutDiscordChartPostsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -2902,6 +3378,8 @@ export type CommunityUncheckedUpdateWithoutDiscordChartPostsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -2939,6 +3417,8 @@ export type CommunityCreateWithoutBansInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -2977,6 +3457,8 @@ export type CommunityUncheckedCreateWithoutBansInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3030,6 +3512,8 @@ export type CommunityUpdateWithoutBansInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3068,6 +3552,8 @@ export type CommunityUncheckedUpdateWithoutBansInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3105,6 +3591,8 @@ export type CommunityCreateWithoutPostsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3143,6 +3631,8 @@ export type CommunityUncheckedCreateWithoutPostsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3196,6 +3686,8 @@ export type CommunityUpdateWithoutPostsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3234,6 +3726,8 @@ export type CommunityUncheckedUpdateWithoutPostsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3271,6 +3765,8 @@ export type CommunityCreateWithoutRepostsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3309,6 +3805,8 @@ export type CommunityUncheckedCreateWithoutRepostsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3362,6 +3860,8 @@ export type CommunityUpdateWithoutRepostsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3400,6 +3900,8 @@ export type CommunityUncheckedUpdateWithoutRepostsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3437,6 +3939,8 @@ export type CommunityCreateWithoutCommentsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3475,6 +3979,8 @@ export type CommunityUncheckedCreateWithoutCommentsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3528,6 +4034,8 @@ export type CommunityUpdateWithoutCommentsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3566,6 +4074,8 @@ export type CommunityUncheckedUpdateWithoutCommentsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3603,6 +4113,8 @@ export type CommunityCreateWithoutForumSectionsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3641,6 +4153,8 @@ export type CommunityUncheckedCreateWithoutForumSectionsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3694,6 +4208,8 @@ export type CommunityUpdateWithoutForumSectionsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3732,6 +4248,8 @@ export type CommunityUncheckedUpdateWithoutForumSectionsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3769,6 +4287,8 @@ export type CommunityCreateWithoutForumCategoriesInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3807,6 +4327,8 @@ export type CommunityUncheckedCreateWithoutForumCategoriesInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -3860,6 +4382,8 @@ export type CommunityUpdateWithoutForumCategoriesInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -3898,6 +4422,8 @@ export type CommunityUncheckedUpdateWithoutForumCategoriesInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -3935,6 +4461,8 @@ export type CommunityCreateWithoutForumThreadsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -3973,6 +4501,8 @@ export type CommunityUncheckedCreateWithoutForumThreadsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -4026,6 +4556,8 @@ export type CommunityUpdateWithoutForumThreadsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -4064,6 +4596,8 @@ export type CommunityUncheckedUpdateWithoutForumThreadsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -4101,6 +4635,8 @@ export type CommunityCreateWithoutForumPostsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -4139,6 +4675,8 @@ export type CommunityUncheckedCreateWithoutForumPostsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -4192,6 +4730,8 @@ export type CommunityUpdateWithoutForumPostsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -4230,6 +4770,8 @@ export type CommunityUncheckedUpdateWithoutForumPostsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -4267,6 +4809,8 @@ export type CommunityCreateWithoutFacebookMilestonePostsInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -4305,6 +4849,8 @@ export type CommunityUncheckedCreateWithoutFacebookMilestonePostsInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -4358,6 +4904,8 @@ export type CommunityUpdateWithoutFacebookMilestonePostsInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -4396,6 +4944,8 @@ export type CommunityUncheckedUpdateWithoutFacebookMilestonePostsInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -4433,6 +4983,8 @@ export type CommunityCreateWithoutOwnerInput = {
   bot?: Prisma.CommunityBotCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityCreateNestedManyWithoutCommunityInput
 }
@@ -4471,6 +5023,8 @@ export type CommunityUncheckedCreateWithoutOwnerInput = {
   bot?: Prisma.CommunityBotUncheckedCreateNestedOneWithoutCommunityInput
   expRules?: Prisma.ExpRuleUncheckedCreateNestedManyWithoutCommunityInput
   disabledCommands?: Prisma.DisabledCommandUncheckedCreateNestedManyWithoutCommunityInput
+  shoutout?: Prisma.ShoutoutUncheckedCreateNestedOneWithoutCommunityInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedCreateNestedManyWithoutCommunityInput
   memberExp?: Prisma.MemberExpUncheckedCreateNestedManyWithoutCommunityInput
   chatActivity?: Prisma.ChatActivityUncheckedCreateNestedManyWithoutCommunityInput
 }
@@ -4574,6 +5128,8 @@ export type CommunityUpdateWithoutOwnerInput = {
   bot?: Prisma.CommunityBotUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUpdateManyWithoutCommunityNestedInput
 }
@@ -4612,6 +5168,8 @@ export type CommunityUncheckedUpdateWithoutOwnerInput = {
   bot?: Prisma.CommunityBotUncheckedUpdateOneWithoutCommunityNestedInput
   expRules?: Prisma.ExpRuleUncheckedUpdateManyWithoutCommunityNestedInput
   disabledCommands?: Prisma.DisabledCommandUncheckedUpdateManyWithoutCommunityNestedInput
+  shoutout?: Prisma.ShoutoutUncheckedUpdateOneWithoutCommunityNestedInput
+  shoutoutsSent?: Prisma.ShoutoutSentUncheckedUpdateManyWithoutCommunityNestedInput
   memberExp?: Prisma.MemberExpUncheckedUpdateManyWithoutCommunityNestedInput
   chatActivity?: Prisma.ChatActivityUncheckedUpdateManyWithoutCommunityNestedInput
 }
@@ -4655,6 +5213,7 @@ export type CommunityCountOutputType = {
   facebookMilestonePosts: number
   expRules: number
   disabledCommands: number
+  shoutoutsSent: number
   memberExp: number
   chatActivity: number
 }
@@ -4675,6 +5234,7 @@ export type CommunityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   facebookMilestonePosts?: boolean | CommunityCountOutputTypeCountFacebookMilestonePostsArgs
   expRules?: boolean | CommunityCountOutputTypeCountExpRulesArgs
   disabledCommands?: boolean | CommunityCountOutputTypeCountDisabledCommandsArgs
+  shoutoutsSent?: boolean | CommunityCountOutputTypeCountShoutoutsSentArgs
   memberExp?: boolean | CommunityCountOutputTypeCountMemberExpArgs
   chatActivity?: boolean | CommunityCountOutputTypeCountChatActivityArgs
 }
@@ -4797,6 +5357,13 @@ export type CommunityCountOutputTypeCountDisabledCommandsArgs<ExtArgs extends ru
 /**
  * CommunityCountOutputType without action
  */
+export type CommunityCountOutputTypeCountShoutoutsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShoutoutSentWhereInput
+}
+
+/**
+ * CommunityCountOutputType without action
+ */
 export type CommunityCountOutputTypeCountMemberExpArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MemberExpWhereInput
 }
@@ -4845,6 +5412,8 @@ export type CommunitySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   bot?: boolean | Prisma.Community$botArgs<ExtArgs>
   expRules?: boolean | Prisma.Community$expRulesArgs<ExtArgs>
   disabledCommands?: boolean | Prisma.Community$disabledCommandsArgs<ExtArgs>
+  shoutout?: boolean | Prisma.Community$shoutoutArgs<ExtArgs>
+  shoutoutsSent?: boolean | Prisma.Community$shoutoutsSentArgs<ExtArgs>
   memberExp?: boolean | Prisma.Community$memberExpArgs<ExtArgs>
   chatActivity?: boolean | Prisma.Community$chatActivityArgs<ExtArgs>
   _count?: boolean | Prisma.CommunityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4930,6 +5499,8 @@ export type CommunityInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   bot?: boolean | Prisma.Community$botArgs<ExtArgs>
   expRules?: boolean | Prisma.Community$expRulesArgs<ExtArgs>
   disabledCommands?: boolean | Prisma.Community$disabledCommandsArgs<ExtArgs>
+  shoutout?: boolean | Prisma.Community$shoutoutArgs<ExtArgs>
+  shoutoutsSent?: boolean | Prisma.Community$shoutoutsSentArgs<ExtArgs>
   memberExp?: boolean | Prisma.Community$memberExpArgs<ExtArgs>
   chatActivity?: boolean | Prisma.Community$chatActivityArgs<ExtArgs>
   _count?: boolean | Prisma.CommunityCountOutputTypeDefaultArgs<ExtArgs>
@@ -4963,6 +5534,8 @@ export type $CommunityPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     bot: Prisma.$CommunityBotPayload<ExtArgs> | null
     expRules: Prisma.$ExpRulePayload<ExtArgs>[]
     disabledCommands: Prisma.$DisabledCommandPayload<ExtArgs>[]
+    shoutout: Prisma.$ShoutoutPayload<ExtArgs> | null
+    shoutoutsSent: Prisma.$ShoutoutSentPayload<ExtArgs>[]
     memberExp: Prisma.$MemberExpPayload<ExtArgs>[]
     chatActivity: Prisma.$ChatActivityPayload<ExtArgs>[]
   }
@@ -5396,6 +5969,8 @@ export interface Prisma__CommunityClient<T, Null = never, ExtArgs extends runtim
   bot<T extends Prisma.Community$botArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$botArgs<ExtArgs>>): Prisma.Prisma__CommunityBotClient<runtime.Types.Result.GetResult<Prisma.$CommunityBotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   expRules<T extends Prisma.Community$expRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$expRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   disabledCommands<T extends Prisma.Community$disabledCommandsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$disabledCommandsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisabledCommandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shoutout<T extends Prisma.Community$shoutoutArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$shoutoutArgs<ExtArgs>>): Prisma.Prisma__ShoutoutClient<runtime.Types.Result.GetResult<Prisma.$ShoutoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  shoutoutsSent<T extends Prisma.Community$shoutoutsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$shoutoutsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShoutoutSentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberExp<T extends Prisma.Community$memberExpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$memberExpArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemberExpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatActivity<T extends Prisma.Community$chatActivityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Community$chatActivityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -6253,6 +6828,49 @@ export type Community$disabledCommandsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.DisabledCommandScalarFieldEnum | Prisma.DisabledCommandScalarFieldEnum[]
+}
+
+/**
+ * Community.shoutout
+ */
+export type Community$shoutoutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Shoutout
+   */
+  select?: Prisma.ShoutoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Shoutout
+   */
+  omit?: Prisma.ShoutoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShoutoutInclude<ExtArgs> | null
+  where?: Prisma.ShoutoutWhereInput
+}
+
+/**
+ * Community.shoutoutsSent
+ */
+export type Community$shoutoutsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShoutoutSent
+   */
+  select?: Prisma.ShoutoutSentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShoutoutSent
+   */
+  omit?: Prisma.ShoutoutSentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShoutoutSentInclude<ExtArgs> | null
+  where?: Prisma.ShoutoutSentWhereInput
+  orderBy?: Prisma.ShoutoutSentOrderByWithRelationInput | Prisma.ShoutoutSentOrderByWithRelationInput[]
+  cursor?: Prisma.ShoutoutSentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShoutoutSentScalarFieldEnum | Prisma.ShoutoutSentScalarFieldEnum[]
 }
 
 /**

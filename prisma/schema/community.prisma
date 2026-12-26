@@ -37,6 +37,8 @@ model Community {
   bot                    CommunityBot?
   expRules               ExpRule[]
   disabledCommands       DisabledCommand[]
+  shoutout               Shoutout?
+  shoutoutsSent          ShoutoutSent[]
   memberExp              MemberExp[]
   chatActivity           ChatActivity[]
 

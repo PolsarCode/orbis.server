@@ -32,8 +32,15 @@ import {
   leaveDiscordServer,
 } from './discord-rest';
 import { ExpRuleDto, SaveExpDto } from './dto/save-exp.dto';
+import { SaveShoutoutDto } from './dto/save-shoutout.dto';
 import { ExpService } from './exp.service';
-import { subscribeToTwitchChat, twitchBotReady } from './twitch-api';
+import { SHOUTOUT, ShoutoutService } from './shoutout.service';
+import {
+  subscribeToTwitchChat,
+  twitchBotLogin,
+  twitchBotModerates,
+  twitchBotReady,
+} from './twitch-api';
 
 const labels: Record<AuthProvider, string> = {
   discord: 'Discord server',
@@ -66,26 +73,29 @@ export class BotService {
   constructor(
     private prisma: PrismaService,
     private exp: ExpService,
+    private shoutouts: ShoutoutService,
   ) {}
 
   async find(userId: number, communityId: number) {
     await assertBotAccess(this.prisma, userId, communityId);
-    const [bot, disabled, rules] = await Promise.all([
-      this.prisma.communityBot.findUnique({ where: { communityId } }),
-      this.prisma.disabledCommand.findMany({ where: { communityId } }),
-      this.prisma.expRule.findMany({
-        where: { communityId },
-        orderBy: [{ platform: 'asc' }, { id: 'asc' }],
-        select: {
-          platform: true,
-          channelId: true,
-          channelName: true,
-          amount: true,
-          waitMinutes: true,
-          enabled: true,
-        },
-      }),
-    ]);
+    const [bot, disabled, { enabled: shoutoutOn, ...shoutout }, rules] =
+      await Promise.all([
+        this.prisma.communityBot.findUnique({ where: { communityId } }),
+        this.prisma.disabledCommand.findMany({ where: { communityId } }),
+        this.shoutouts.settings(communityId),
+        this.prisma.expRule.findMany({
+          where: { communityId },
+          orderBy: [{ platform: 'asc' }, { id: 'asc' }],
+          select: {
+            platform: true,
+            channelId: true,
+            channelName: true,
+            amount: true,
+            waitMinutes: true,
+            enabled: true,
+          },
+        }),
+      ]);
     const connected = {
       discord: Boolean(bot?.discordGuildId),
       twitch: Boolean(bot?.twitchUserId),
@@ -98,12 +108,16 @@ export class BotService {
       discord: connected.discord ? { name: bot!.discordGuildName } : null,
       twitch: connected.twitch ? { name: bot!.twitchLogin } : null,
       expEnabled: bot?.expEnabled ?? false,
-      commands: commands.map(({ name, description }) => ({
-        name,
-        description,
-        twitch: isOn(name, 'twitch'),
-        discord: isOn(name, 'discord'),
-      })),
+      commands: [
+        ...commands.map(({ name, description }) => ({
+          name,
+          description,
+          twitch: isOn(name, 'twitch'),
+          discord: isOn(name, 'discord'),
+        })),
+        { ...SHOUTOUT, twitch: shoutoutOn, discord: null },
+      ],
+      shoutout,
       rules: rules
         .filter(({ platform }) => connected[platform])
         .sort(
@@ -120,6 +134,10 @@ export class BotService {
     enabled: boolean,
   ) {
     await assertBotAccess(this.prisma, userId, communityId);
+    if (name === SHOUTOUT.name && platform === 'twitch') {
+      await this.shoutouts.save(communityId, { enabled });
+      return;
+    }
     if (!commands.some((command) => command.name === name)) {
       throw new NotFoundException('That command doesn’t exist');
     }
@@ -133,6 +151,38 @@ export class BotService {
       create: command,
       update: {},
     });
+  }
+
+  async twitchModerator(userId: number, communityId: number) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    const unknown = { isModerator: null, botLogin: null };
+    const bot = await this.prisma.communityBot.findUnique({
+      where: { communityId },
+      select: { twitchUserId: true },
+    });
+    if (!bot?.twitchUserId || !twitchBotReady()) return unknown;
+    try {
+      const [isModerator, botLogin] = await Promise.all([
+        twitchBotModerates(bot.twitchUserId),
+        twitchBotLogin(),
+      ]);
+      return { isModerator, botLogin };
+    } catch (error) {
+      this.logger.warn(
+        `Couldn’t check if the bot is a Twitch mod: ${(error as Error).message}`,
+      );
+      return unknown;
+    }
+  }
+
+  async saveShoutout(
+    userId: number,
+    communityId: number,
+    settings: SaveShoutoutDto,
+  ) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    await this.shoutouts.save(communityId, settings);
+    return this.find(userId, communityId);
   }
 
   async commandIsOn(platform: AuthProvider, serverId: string, name: string) {

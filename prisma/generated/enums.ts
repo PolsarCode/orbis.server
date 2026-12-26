@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const ShoutoutAudience = {
+  everyone: 'everyone',
+  affiliate: 'affiliate',
+  partner: 'partner'
+} as const
+
+export type ShoutoutAudience = (typeof ShoutoutAudience)[keyof typeof ShoutoutAudience]
+
+
 export const CommentableType = {
   post: 'post',
   activity: 'activity',

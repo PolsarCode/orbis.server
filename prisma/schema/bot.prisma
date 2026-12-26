@@ -30,6 +30,32 @@ model DisabledCommand {
   @@id([communityId, platform, name])
 }
 
+enum ShoutoutAudience {
+  everyone
+  affiliate
+  partner
+}
+
+model Shoutout {
+  communityId   Int              @id
+  enabled       Boolean          @default(false)
+  message       String
+  audience      ShoutoutAudience @default(affiliate)
+  cooldownHours Int              @default(12)
+  skip          String[]
+  community     Community        @relation(fields: [communityId], references: [id], onDelete: Cascade)
+}
+
+model ShoutoutSent {
+  communityId Int
+  accountId   String
+  sentAt      DateTime
+  community   Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@id([communityId, accountId])
+  @@index([sentAt])
+}
+
 model ExpRule {
   id          Int           @id @default(autoincrement())
   communityId Int

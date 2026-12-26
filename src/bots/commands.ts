@@ -8,6 +8,10 @@ export const commands: Command[] = [
   },
 ];
 
+export function typedCommand(text: string) {
+  return /^!(\w+)/.exec(text.trim())?.[1].toLowerCase() ?? null;
+}
+
 export function runCommand(name: string) {
   return commands.find((command) => command.name === name)?.run() ?? null;
 }

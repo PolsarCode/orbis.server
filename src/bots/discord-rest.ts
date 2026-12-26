@@ -8,7 +8,17 @@ const CREATE_INVITE = BigInt(0x1);
 const VIEW_CHANNELS = BigInt(0x400);
 const MANAGE_WEBHOOKS = BigInt(0x20000000);
 const BOT_PERMISSIONS = CREATE_INVITE | VIEW_CHANNELS | MANAGE_WEBHOOKS;
-export const BOT_PERMISSIONS_PARAM = String(BOT_PERMISSIONS);
+const SEND_MESSAGES = BigInt(0x800);
+const READ_MESSAGE_HISTORY = BigInt(0x10000);
+const SEND_MESSAGES_IN_THREADS = BigInt(0x4000000000);
+export const BOT_PERMISSIONS_PARAM = String(
+  BOT_PERMISSIONS |
+    SEND_MESSAGES |
+    READ_MESSAGE_HISTORY |
+    SEND_MESSAGES_IN_THREADS,
+);
+
+const MESSAGE_CONTENT_FLAGS = (1 << 18) | (1 << 19);
 
 const STATUS_TIMEOUT_MS = 3000;
 const UNKNOWN_CHANNEL = 10003;
@@ -34,6 +44,27 @@ export function discordRest(options: Partial<RESTOptions> = {}) {
 export async function registerDiscordCommands(applicationId: string) {
   await discordRest().put(`/applications/${applicationId}/commands`, {
     body: commands.map(({ name, description }) => ({ name, description })),
+  });
+}
+
+export async function discordBotReadsText(): Promise<boolean> {
+  const { flags = 0 } = (await discordRest().get('/applications/@me')) as {
+    flags?: number;
+  };
+  return (flags & MESSAGE_CONTENT_FLAGS) !== 0;
+}
+
+export async function replyInDiscord(
+  channelId: string,
+  messageId: string,
+  content: string,
+) {
+  await discordRest().post(`/channels/${channelId}/messages`, {
+    body: {
+      content,
+      message_reference: { message_id: messageId, fail_if_not_exists: false },
+      allowed_mentions: { parse: [], replied_user: true },
+    },
   });
 }
 
