@@ -42,24 +42,11 @@ const SUPPRESS_EMBEDS = 1 << 2;
 const CHANNEL_LOST =
   'This channel was disconnected in Discord. Connect it again first';
 
-const SWITCHES = {
-  game: 'sendGames',
-} as const satisfies Record<MediaType, string>;
-
 type Chart = { type: MediaType; chart: ChartWeek };
 type Attached = Chart & { file: WebhookFile };
-type Switches = Record<(typeof SWITCHES)[MediaType], boolean>;
 
-const switchedOn = (channel: Switches) =>
-  CHART_TYPES.filter((type) => channel[SWITCHES[type]]);
-
-export function fillMessage(
-  message: string,
-  types: MediaType[],
-  chart: ChartWeek,
-) {
+export function fillMessage(message: string, chart: ChartWeek) {
   const values: Record<string, string> = {
-    type: typeList(types),
     date: fullDate(chart.startsAt),
     dates: weekRange(chart),
     week: String(Number(chart.week.slice(6))),
@@ -85,7 +72,7 @@ function discussionLinks(charts: Chart[]) {
 function chartMessage(charts: Chart[], channel: ChartChannel) {
   const types = charts.map(({ type }) => type);
   const { chart } = charts[0];
-  const message = channel.message && fillMessage(channel.message, types, chart);
+  const message = channel.message && fillMessage(channel.message, chart);
   return {
     identity: communityIdentity(channel.community),
     body: {
@@ -137,20 +124,13 @@ export class DiscordChartPostingService
 
   private async postDue() {
     const channels = await this.prisma.discordChartChannel.findMany({
-      where: {
-        lostAt: null,
-        OR: CHART_TYPES.map((type) => ({ [SWITCHES[type]]: true })),
-      },
+      where: { lostAt: null },
       orderBy: { createdAt: 'asc' },
       select: sendingSelect,
     });
     if (channels.length === 0) return;
 
-    const charts = await this.charts.startedToday(
-      CHART_TYPES.filter((type) =>
-        channels.some((channel) => channel[SWITCHES[type]]),
-      ),
-    );
+    const charts = await this.charts.startedToday(CHART_TYPES);
     if (charts.size === 0) return;
 
     const posted = await this.prisma.discordChartPost.findMany({
@@ -181,7 +161,7 @@ export class DiscordChartPostingService
     };
 
     for (const channel of channels) {
-      const due = switchedOn(channel).filter(
+      const due = CHART_TYPES.filter(
         (type) =>
           charts.has(type) && !done.has(`${channel.communityId}:${type}`),
       );
@@ -218,13 +198,9 @@ export class DiscordChartPostingService
     if (channel.lostAt) {
       throw new BadRequestException(CHANNEL_LOST);
     }
-    const types = switchedOn(channel);
-    if (types.length === 0) {
-      throw new BadRequestException('Turn on at least one chart first');
-    }
 
     const attached: Attached[] = [];
-    for (const type of types) {
+    for (const type of CHART_TYPES) {
       const chart = await this.charts.current(type);
       const file = await this.charts
         .image(type, chart)

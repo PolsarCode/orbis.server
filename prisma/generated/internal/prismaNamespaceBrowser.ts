@@ -320,7 +320,6 @@ export const DiscordChartChannelScalarFieldEnum = {
   guildName: 'guildName',
   channelId: 'channelId',
   isForum: 'isForum',
-  sendGames: 'sendGames',
   message: 'message',
   lostAt: 'lostAt',
   createdAt: 'createdAt'

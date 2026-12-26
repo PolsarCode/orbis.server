@@ -19,7 +19,6 @@ import {
 import { PrismaService } from '../prisma.service';
 
 export type DiscordChartSettings = {
-  sendGames?: boolean;
   message?: string | null;
 };
 
@@ -33,7 +32,6 @@ const viewSelect = {
   guildName: true,
   channelId: true,
   isForum: true,
-  sendGames: true,
   message: true,
   lostAt: true,
   createdAt: true,
@@ -50,7 +48,6 @@ export const chartChannelSelect = {
 
 export const sendingSelect = {
   ...chartChannelSelect,
-  sendGames: true,
   lostAt: true,
 } as const;
 
@@ -86,13 +83,12 @@ export class DiscordChartService {
   async update(
     userId: number,
     communityId: number,
-    { message, ...settings }: DiscordChartSettings,
+    { message }: DiscordChartSettings,
   ) {
     await this.communities.assertCanUseBot(userId, communityId);
     const { count } = await this.prisma.discordChartChannel.updateMany({
       where: { communityId },
       data: {
-        ...settings,
         message: message === undefined ? undefined : message?.trim() || null,
       },
     });

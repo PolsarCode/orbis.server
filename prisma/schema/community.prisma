@@ -154,7 +154,7 @@ model DiscordChartChannel {
   guildName    String?
   channelId    String
   isForum      Boolean   @default(false)
-  sendGames    Boolean   @default(false)
+  sendGames    Boolean   @default(false) @ignore
   message      String?   @db.VarChar(500)
   lostAt       DateTime?
   createdAt    DateTime  @default(now())

@@ -17,7 +17,6 @@ type Row = {
   webhookId: string;
   webhookToken: string;
   isForum: boolean;
-  sendGames: boolean;
   message: string | null;
   lostAt: Date | null;
   createdAt: Date;
@@ -41,7 +40,6 @@ function connection(overrides: Partial<Row> = {}): Row {
     webhookId: `hook-${communityId}`,
     webhookToken: `token-${communityId}`,
     isForum: false,
-    sendGames: true,
     message: null,
     lostAt: null,
     createdAt: new Date('2026-11-01T00:00:00Z'),
@@ -246,7 +244,7 @@ describe('Posting weekly charts to Discord', () => {
     jest.restoreAllMocks();
   });
 
-  it('posts each turned-on chart once per community and week, even across runs', async () => {
+  it('posts the games chart once per community and week, even across runs', async () => {
     rows = [connection({ communityId: 7 }), connection({ communityId: 8 })];
 
     await service.run();
@@ -298,14 +296,14 @@ describe('Posting weekly charts to Discord', () => {
     rows = [
       connection({
         message:
-          '@here The {TYPE} chart for week {week} of {Year} is out: {dates} (from {date}) {other}',
+          '@here The chart for week {WEEK} of {Year} is out: {dates} (from {date}) {other}',
       }),
     ];
 
     await service.run();
 
     expect(payload().body.content).toBe(
-      '@here The Games chart for week 46 of 2026 is out: Nov 9 – Nov 15, 2026 (from Nov 9, 2026) {other}\n\n[Join the discussion](https://orbis.test/c/y6h)',
+      '@here The chart for week 46 of 2026 is out: Nov 9 – Nov 15, 2026 (from Nov 9, 2026) {other}\n\n[Join the discussion](https://orbis.test/c/y6h)',
     );
     expect(payload().body.allowed_mentions).toEqual({ parse: ['everyone'] });
   });
@@ -319,20 +317,6 @@ describe('Posting weekly charts to Discord', () => {
       '[Join the discussion](https://orbis.test/c/y6h)',
     );
     expect(payload().file.name).toBe('orbis-game-chart-2026-11-09.png');
-  });
-
-  it('lists two charts with “and”', async () => {
-    rows = [
-      connection({
-        isForum: true,
-        message: 'Trending {type}',
-      }),
-    ];
-
-    await service.run();
-
-    expect(payload().body.content).toMatch(/^Trending Games\n\n/);
-    expect(payload().body.thread_name).toBe('Games · Nov 9 – Nov 15, 2026');
   });
 
   it('starts a titled post in forum channels', async () => {
@@ -358,7 +342,7 @@ describe('Posting weekly charts to Discord', () => {
     expect(posts.get('7:game:2026-W46')).toEqual({ messageId: '900' });
   });
 
-  it('skips lost connections and charts nobody turned on', async () => {
+  it('skips lost connections', async () => {
     rows = [connection({ lostAt: new Date() })];
 
     await service.run();
@@ -486,10 +470,8 @@ describe('Posting weekly charts to Discord', () => {
   });
 
   describe('sending right away', () => {
-    it('posts this week’s turned-on charts now without using up Monday’s post', async () => {
-      rows = [
-        connection({ sendGames: true, message: 'Testing the {type} chart' }),
-      ];
+    it('posts this week’s chart now without using up Monday’s post', async () => {
+      rows = [connection({ message: 'Testing week {week}' })];
       jest.spyOn(Date, 'now').mockReturnValue(STARTS_AT + 3 * 24 * HOUR);
 
       await service.sendNow(1, 7);
@@ -500,7 +482,7 @@ describe('Posting weekly charts to Discord', () => {
       ]);
       expect(discordCalls()).toHaveLength(1);
       expect(payload(0).body.content).toBe(
-        'Testing the Games chart\n\n[Join the discussion](https://orbis.test/c/y6h)',
+        'Testing week 46\n\n[Join the discussion](https://orbis.test/c/y6h)',
       );
       expect(payload(0).body.attachments).toHaveLength(1);
       expect(posts.size).toBe(0);
@@ -515,11 +497,11 @@ describe('Posting weekly charts to Discord', () => {
     it('sends the message being edited without saving it', async () => {
       rows = [connection({ message: 'Saved message' })];
 
-      await service.sendNow(1, 7, '  Draft for the {type} chart  ');
+      await service.sendNow(1, 7, '  Draft for week {week}  ');
       await service.sendNow(1, 7, '');
 
       expect(payload(0).body.content).toMatch(
-        /^Draft for the Games chart\n\n\[Join the discussion\]\(https:/,
+        /^Draft for week 46\n\n\[Join the discussion\]\(https:/,
       );
       expect(payload(1).body.content).toMatch(
         /^\[Join the discussion\]\(https:/,
@@ -528,11 +510,6 @@ describe('Posting weekly charts to Discord', () => {
     });
 
     it('explains when nothing can be sent', async () => {
-      rows = [connection({ sendGames: false })];
-      await expect(service.sendNow(1, 7)).rejects.toThrow(
-        new BadRequestException('Turn on at least one chart first'),
-      );
-
       rows = [connection({ lostAt: new Date() })];
       await expect(service.sendNow(1, 7)).rejects.toBeInstanceOf(
         BadRequestException,

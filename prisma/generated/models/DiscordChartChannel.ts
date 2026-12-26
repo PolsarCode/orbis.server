@@ -42,7 +42,6 @@ export type DiscordChartChannelMinAggregateOutputType = {
   guildName: string | null
   channelId: string | null
   isForum: boolean | null
-  sendGames: boolean | null
   message: string | null
   lostAt: Date | null
   createdAt: Date | null
@@ -56,7 +55,6 @@ export type DiscordChartChannelMaxAggregateOutputType = {
   guildName: string | null
   channelId: string | null
   isForum: boolean | null
-  sendGames: boolean | null
   message: string | null
   lostAt: Date | null
   createdAt: Date | null
@@ -70,7 +68,6 @@ export type DiscordChartChannelCountAggregateOutputType = {
   guildName: number
   channelId: number
   isForum: number
-  sendGames: number
   message: number
   lostAt: number
   createdAt: number
@@ -94,7 +91,6 @@ export type DiscordChartChannelMinAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendGames?: true
   message?: true
   lostAt?: true
   createdAt?: true
@@ -108,7 +104,6 @@ export type DiscordChartChannelMaxAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendGames?: true
   message?: true
   lostAt?: true
   createdAt?: true
@@ -122,7 +117,6 @@ export type DiscordChartChannelCountAggregateInputType = {
   guildName?: true
   channelId?: true
   isForum?: true
-  sendGames?: true
   message?: true
   lostAt?: true
   createdAt?: true
@@ -223,7 +217,6 @@ export type DiscordChartChannelGroupByOutputType = {
   guildName: string | null
   channelId: string
   isForum: boolean
-  sendGames: boolean
   message: string | null
   lostAt: Date | null
   createdAt: Date
@@ -260,7 +253,6 @@ export type DiscordChartChannelWhereInput = {
   guildName?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendGames?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableFilter<"DiscordChartChannel"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"DiscordChartChannel"> | Date | string
@@ -275,7 +267,6 @@ export type DiscordChartChannelOrderByWithRelationInput = {
   guildName?: Prisma.SortOrderInput | Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   lostAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -293,7 +284,6 @@ export type DiscordChartChannelWhereUniqueInput = Prisma.AtLeast<{
   guildName?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
-  sendGames?: Prisma.BoolFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableFilter<"DiscordChartChannel"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"DiscordChartChannel"> | Date | string
@@ -308,7 +298,6 @@ export type DiscordChartChannelOrderByWithAggregationInput = {
   guildName?: Prisma.SortOrderInput | Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   lostAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -330,7 +319,6 @@ export type DiscordChartChannelScalarWhereWithAggregatesInput = {
   guildName?: Prisma.StringNullableWithAggregatesFilter<"DiscordChartChannel"> | string | null
   channelId?: Prisma.StringWithAggregatesFilter<"DiscordChartChannel"> | string
   isForum?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
-  sendGames?: Prisma.BoolWithAggregatesFilter<"DiscordChartChannel"> | boolean
   message?: Prisma.StringNullableWithAggregatesFilter<"DiscordChartChannel"> | string | null
   lostAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DiscordChartChannel"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DiscordChartChannel"> | Date | string
@@ -343,7 +331,6 @@ export type DiscordChartChannelCreateInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
   createdAt?: Date | string
@@ -358,7 +345,6 @@ export type DiscordChartChannelUncheckedCreateInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
   createdAt?: Date | string
@@ -371,7 +357,6 @@ export type DiscordChartChannelUpdateInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -386,7 +371,6 @@ export type DiscordChartChannelUncheckedUpdateInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -400,7 +384,6 @@ export type DiscordChartChannelCreateManyInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
   createdAt?: Date | string
@@ -413,7 +396,6 @@ export type DiscordChartChannelUpdateManyMutationInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,7 +409,6 @@ export type DiscordChartChannelUncheckedUpdateManyInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -446,7 +427,6 @@ export type DiscordChartChannelCountOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -464,7 +444,6 @@ export type DiscordChartChannelMaxOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -478,7 +457,6 @@ export type DiscordChartChannelMinOrderByAggregateInput = {
   guildName?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   isForum?: Prisma.SortOrder
-  sendGames?: Prisma.SortOrder
   message?: Prisma.SortOrder
   lostAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -527,7 +505,6 @@ export type DiscordChartChannelCreateWithoutCommunityInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
   createdAt?: Date | string
@@ -540,7 +517,6 @@ export type DiscordChartChannelUncheckedCreateWithoutCommunityInput = {
   guildName?: string | null
   channelId: string
   isForum?: boolean
-  sendGames?: boolean
   message?: string | null
   lostAt?: Date | string | null
   createdAt?: Date | string
@@ -569,7 +545,6 @@ export type DiscordChartChannelUpdateWithoutCommunityInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,7 +557,6 @@ export type DiscordChartChannelUncheckedUpdateWithoutCommunityInput = {
   guildName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   isForum?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  sendGames?: Prisma.BoolFieldUpdateOperationsInput | boolean
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -598,7 +572,6 @@ export type DiscordChartChannelSelect<ExtArgs extends runtime.Types.Extensions.I
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendGames?: boolean
   message?: boolean
   lostAt?: boolean
   createdAt?: boolean
@@ -613,7 +586,6 @@ export type DiscordChartChannelSelectCreateManyAndReturn<ExtArgs extends runtime
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendGames?: boolean
   message?: boolean
   lostAt?: boolean
   createdAt?: boolean
@@ -628,7 +600,6 @@ export type DiscordChartChannelSelectUpdateManyAndReturn<ExtArgs extends runtime
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendGames?: boolean
   message?: boolean
   lostAt?: boolean
   createdAt?: boolean
@@ -643,13 +614,12 @@ export type DiscordChartChannelSelectScalar = {
   guildName?: boolean
   channelId?: boolean
   isForum?: boolean
-  sendGames?: boolean
   message?: boolean
   lostAt?: boolean
   createdAt?: boolean
 }
 
-export type DiscordChartChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "webhookId" | "webhookToken" | "guildId" | "guildName" | "channelId" | "isForum" | "sendGames" | "message" | "lostAt" | "createdAt", ExtArgs["result"]["discordChartChannel"]>
+export type DiscordChartChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"communityId" | "webhookId" | "webhookToken" | "guildId" | "guildName" | "channelId" | "isForum" | "message" | "lostAt" | "createdAt", ExtArgs["result"]["discordChartChannel"]>
 export type DiscordChartChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
 }
@@ -673,7 +643,6 @@ export type $DiscordChartChannelPayload<ExtArgs extends runtime.Types.Extensions
     guildName: string | null
     channelId: string
     isForum: boolean
-    sendGames: boolean
     message: string | null
     lostAt: Date | null
     createdAt: Date
@@ -1108,7 +1077,6 @@ export interface DiscordChartChannelFieldRefs {
   readonly guildName: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly channelId: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly isForum: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
-  readonly sendGames: Prisma.FieldRef<"DiscordChartChannel", 'Boolean'>
   readonly message: Prisma.FieldRef<"DiscordChartChannel", 'String'>
   readonly lostAt: Prisma.FieldRef<"DiscordChartChannel", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"DiscordChartChannel", 'DateTime'>

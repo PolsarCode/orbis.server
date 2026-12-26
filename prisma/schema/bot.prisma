@@ -7,7 +7,7 @@ model CommunityBot {
   twitchUserId           String?   @unique
   twitchLogin            String?
   twitchSubscriptionId   String?   @unique
-  expEnabled             Boolean   @default(false)
+  expEnabled             Boolean   @default(true)
   createdAt              DateTime  @default(now())
   community              Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
 }

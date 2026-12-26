@@ -36,7 +36,6 @@ const view = {
   guildName: 'Konoha',
   channelId: '66',
   isForum: false,
-  sendGames: true,
   message: null,
   lostAt: null,
   createdAt: new Date('2026-11-01T00:00:00Z'),
@@ -287,21 +286,21 @@ describe('Weekly charts in a Discord channel', () => {
       await expect(controller.find(1, 7)).resolves.toEqual({ channel: null });
     });
 
-    it('turns charts on and trims the message', async () => {
+    it('trims the message', async () => {
       await expect(
-        controller.update(1, 7, { sendGames: true, message: '  Hype!  ' }),
+        controller.update(1, 7, { message: '  Hype!  ' }),
       ).resolves.toEqual({ channel: view });
 
       expect(prisma.discordChartChannel.updateMany).toHaveBeenCalledWith({
         where: { communityId: 7 },
-        data: { sendGames: true, message: 'Hype!' },
+        data: { message: 'Hype!' },
       });
     });
 
     it('clears a blank message and leaves a missing one alone', async () => {
       await controller.update(1, 7, { message: '   ' });
       await controller.update(1, 7, { message: null });
-      await controller.update(1, 7, { sendGames: false });
+      await controller.update(1, 7, {});
 
       const data = prisma.discordChartChannel.updateMany.mock.calls.map(
         ([args]) => args.data,
@@ -309,7 +308,7 @@ describe('Weekly charts in a Discord channel', () => {
       expect(data).toEqual([
         { message: null },
         { message: null },
-        { sendGames: false, message: undefined },
+        { message: undefined },
       ]);
     });
 
@@ -317,7 +316,7 @@ describe('Weekly charts in a Discord channel', () => {
       prisma.discordChartChannel.updateMany.mockResolvedValue({ count: 0 });
 
       await expect(
-        controller.update(1, 7, { sendGames: true }),
+        controller.update(1, 7, { message: 'Hype!' }),
       ).rejects.toBeInstanceOf(NotFoundException);
     });
 
@@ -355,7 +354,7 @@ describe('Weekly charts in a Discord channel', () => {
         ForbiddenException,
       );
       await expect(
-        controller.update(2, 7, { sendGames: true }),
+        controller.update(2, 7, { message: 'Hype!' }),
       ).rejects.toBeInstanceOf(ForbiddenException);
       await expect(controller.disconnect(2, 7)).rejects.toBeInstanceOf(
         ForbiddenException,
@@ -382,10 +381,9 @@ describe('Weekly charts in a Discord channel', () => {
       ).toEqual([JwtAuthGuard, CommunityMemberGuard]);
     });
 
-    it('accepts on/off switches and a message up to 500 characters', async () => {
+    it('accepts a message up to 500 characters', async () => {
       await expect(
         errors({
-          sendGames: true,
           message: 'a'.repeat(500),
         }),
       ).resolves.toEqual([]);
@@ -393,14 +391,11 @@ describe('Weekly charts in a Discord channel', () => {
       await expect(errors({})).resolves.toEqual([]);
     });
 
-    it('refuses long messages and anything that isn’t a switch or text', async () => {
+    it('refuses long messages and anything that isn’t text', async () => {
       await expect(errors({ message: 'a'.repeat(501) })).resolves.toEqual([
         'message',
       ]);
       await expect(errors({ message: 12 })).resolves.toEqual(['message']);
-      await expect(errors({ sendGames: 'yes' })).resolves.toEqual([
-        'sendGames',
-      ]);
     });
 
     it('sends now with an optional message up to 500 characters', async () => {
