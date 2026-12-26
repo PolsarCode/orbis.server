@@ -36,6 +36,7 @@ model Community {
   facebookMilestonePosts FacebookMilestonePost[]
   bot                    CommunityBot?
   expRules               ExpRule[]
+  disabledCommands       DisabledCommand[]
   memberExp              MemberExp[]
   chatActivity           ChatActivity[]
 

@@ -461,14 +461,6 @@ export type ExpRuleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EnumAuthProviderFieldUpdateOperationsInput = {
-  set?: $Enums.AuthProvider
-}
-
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
 export type ExpRuleCreateNestedOneWithoutCooldownsInput = {
   create?: Prisma.XOR<Prisma.ExpRuleCreateWithoutCooldownsInput, Prisma.ExpRuleUncheckedCreateWithoutCooldownsInput>
   connectOrCreate?: Prisma.ExpRuleCreateOrConnectWithoutCooldownsInput

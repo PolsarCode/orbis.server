@@ -22,6 +22,7 @@ import {
   disconnected,
   removeDiscordServer,
 } from './bot-connections';
+import { commands } from './commands';
 import { inServerChannel, serverChannels } from './discord-channels';
 import {
   createInvite,
@@ -69,8 +70,9 @@ export class BotService {
 
   async find(userId: number, communityId: number) {
     await assertBotAccess(this.prisma, userId, communityId);
-    const [bot, rules] = await Promise.all([
+    const [bot, disabled, rules] = await Promise.all([
       this.prisma.communityBot.findUnique({ where: { communityId } }),
+      this.prisma.disabledCommand.findMany({ where: { communityId } }),
       this.prisma.expRule.findMany({
         where: { communityId },
         orderBy: [{ platform: 'asc' }, { id: 'asc' }],
@@ -88,16 +90,65 @@ export class BotService {
       discord: Boolean(bot?.discordGuildId),
       twitch: Boolean(bot?.twitchUserId),
     };
+    const isOn = (command: string, platform: AuthProvider) =>
+      !disabled.some(
+        (off) => off.name === command && off.platform === platform,
+      );
     return {
       discord: connected.discord ? { name: bot!.discordGuildName } : null,
       twitch: connected.twitch ? { name: bot!.twitchLogin } : null,
       expEnabled: bot?.expEnabled ?? false,
+      commands: commands.map(({ name, description }) => ({
+        name,
+        description,
+        twitch: isOn(name, 'twitch'),
+        discord: isOn(name, 'discord'),
+      })),
       rules: rules
         .filter(({ platform }) => connected[platform])
         .sort(
           (a, b) => Number(a.channelId !== '') - Number(b.channelId !== ''),
         ),
     };
+  }
+
+  async toggleCommand(
+    userId: number,
+    communityId: number,
+    name: string,
+    platform: AuthProvider,
+    enabled: boolean,
+  ) {
+    await assertBotAccess(this.prisma, userId, communityId);
+    if (!commands.some((command) => command.name === name)) {
+      throw new NotFoundException('That command doesn’t exist');
+    }
+    const command = { communityId, platform, name };
+    if (enabled) {
+      await this.prisma.disabledCommand.deleteMany({ where: command });
+      return;
+    }
+    await this.prisma.disabledCommand.upsert({
+      where: { communityId_platform_name: command },
+      create: command,
+      update: {},
+    });
+  }
+
+  async commandIsOn(platform: AuthProvider, serverId: string, name: string) {
+    const disabled = await this.prisma.disabledCommand.count({
+      where: {
+        platform,
+        name,
+        community: {
+          bot:
+            platform === 'discord'
+              ? { discordGuildId: serverId }
+              : { twitchUserId: serverId },
+        },
+      },
+    });
+    return disabled === 0;
   }
 
   async assertCanConnect(

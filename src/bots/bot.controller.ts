@@ -22,6 +22,7 @@ import { ACTIVITY_RANGES, ActivityService } from './activity.service';
 import { BotService, MAX_PAGE } from './bot.service';
 import { PickDiscordChannelDto } from './dto/pick-discord-channel.dto';
 import { SaveExpDto } from './dto/save-exp.dto';
+import { ToggleCommandDto } from './dto/toggle-command.dto';
 
 @Controller('communities/:communityId/bot')
 @UseGuards(JwtAuthGuard, CommunityMemberGuard)
@@ -85,6 +86,25 @@ export class BotController {
     @Body() settings: SaveExpDto,
   ) {
     return this.bots.saveExp(userId, communityId, settings);
+  }
+
+  @RateLimit(60, MINUTE)
+  @Put('commands/:name/:platform')
+  @HttpCode(204)
+  toggleCommand(
+    @UserId() userId: number,
+    @Param('communityId', ParseIntPipe) communityId: number,
+    @Param('name') name: string,
+    @Param('platform', new ParseEnumPipe(AuthProvider)) platform: AuthProvider,
+    @Body() { enabled }: ToggleCommandDto,
+  ): Promise<void> {
+    return this.bots.toggleCommand(
+      userId,
+      communityId,
+      name,
+      platform,
+      enabled,
+    );
   }
 
   @Get('members')

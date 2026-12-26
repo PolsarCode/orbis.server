@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   CommunityBot: 'CommunityBot',
   BotAccess: 'BotAccess',
+  DisabledCommand: 'DisabledCommand',
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
@@ -151,6 +152,15 @@ export const BotAccessScalarFieldEnum = {
 } as const
 
 export type BotAccessScalarFieldEnum = (typeof BotAccessScalarFieldEnum)[keyof typeof BotAccessScalarFieldEnum]
+
+
+export const DisabledCommandScalarFieldEnum = {
+  communityId: 'communityId',
+  platform: 'platform',
+  name: 'name'
+} as const
+
+export type DisabledCommandScalarFieldEnum = (typeof DisabledCommandScalarFieldEnum)[keyof typeof DisabledCommandScalarFieldEnum]
 
 
 export const ExpRuleScalarFieldEnum = {

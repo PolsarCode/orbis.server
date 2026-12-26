@@ -386,6 +386,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   CommunityBot: 'CommunityBot',
   BotAccess: 'BotAccess',
+  DisabledCommand: 'DisabledCommand',
   ExpRule: 'ExpRule',
   ExpCooldown: 'ExpCooldown',
   MemberExp: 'MemberExp',
@@ -458,7 +459,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "communityBot" | "botAccess" | "expRule" | "expCooldown" | "memberExp" | "chatActivity" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
+    modelProps: "communityBot" | "botAccess" | "disabledCommand" | "expRule" | "expCooldown" | "memberExp" | "chatActivity" | "community" | "membership" | "railFolder" | "role" | "membershipRole" | "invite" | "discordChannel" | "discordMessage" | "discordChartChannel" | "discordChartPost" | "communityBan" | "post" | "repost" | "comment" | "editVersion" | "like" | "bookmark" | "forumSection" | "forumCategory" | "forumThread" | "forumPost" | "friendship" | "suggestionDismissal" | "game" | "gameList" | "gameChart" | "hashtag" | "hashtagUsage" | "hashtagFollow" | "libraryEntry" | "libraryActivity" | "chartDiscussion" | "facebookChartPost" | "facebookReleasePost" | "facebookMilestonePost" | "facebookPost" | "conversation" | "conversationMember" | "message" | "messageReaction" | "notification" | "libraryNotice" | "report" | "reportComment" | "contentReport" | "block" | "mute" | "keywordFilter" | "setting" | "steamAccount" | "steamGame" | "user" | "oAuthAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -607,6 +608,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BotAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BotAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    DisabledCommand: {
+      payload: Prisma.$DisabledCommandPayload<ExtArgs>
+      fields: Prisma.DisabledCommandFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DisabledCommandFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DisabledCommandFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        findFirst: {
+          args: Prisma.DisabledCommandFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DisabledCommandFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        findMany: {
+          args: Prisma.DisabledCommandFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>[]
+        }
+        create: {
+          args: Prisma.DisabledCommandCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        createMany: {
+          args: Prisma.DisabledCommandCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DisabledCommandCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>[]
+        }
+        delete: {
+          args: Prisma.DisabledCommandDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        update: {
+          args: Prisma.DisabledCommandUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        deleteMany: {
+          args: Prisma.DisabledCommandDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DisabledCommandUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DisabledCommandUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>[]
+        }
+        upsert: {
+          args: Prisma.DisabledCommandUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DisabledCommandPayload>
+        }
+        aggregate: {
+          args: Prisma.DisabledCommandAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDisabledCommand>
+        }
+        groupBy: {
+          args: Prisma.DisabledCommandGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisabledCommandGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DisabledCommandCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DisabledCommandCountAggregateOutputType> | number
         }
       }
     }
@@ -4892,6 +4967,15 @@ export const BotAccessScalarFieldEnum = {
 export type BotAccessScalarFieldEnum = (typeof BotAccessScalarFieldEnum)[keyof typeof BotAccessScalarFieldEnum]
 
 
+export const DisabledCommandScalarFieldEnum = {
+  communityId: 'communityId',
+  platform: 'platform',
+  name: 'name'
+} as const
+
+export type DisabledCommandScalarFieldEnum = (typeof DisabledCommandScalarFieldEnum)[keyof typeof DisabledCommandScalarFieldEnum]
+
+
 export const ExpRuleScalarFieldEnum = {
   id: 'id',
   communityId: 'communityId',
@@ -6102,6 +6186,7 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   communityBot?: Prisma.CommunityBotOmit
   botAccess?: Prisma.BotAccessOmit
+  disabledCommand?: Prisma.DisabledCommandOmit
   expRule?: Prisma.ExpRuleOmit
   expCooldown?: Prisma.ExpCooldownOmit
   memberExp?: Prisma.MemberExpOmit

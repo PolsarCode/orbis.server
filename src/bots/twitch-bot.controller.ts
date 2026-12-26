@@ -65,7 +65,9 @@ export class TwitchBotController {
       type === 'notification' &&
       body.subscription.type === 'channel.chat.message'
     ) {
-      this.answer(body);
+      void this.answer(body).catch((error: Error) =>
+        this.logger.warn(`Couldn’t answer a command: ${error.message}`),
+      );
       this.count(body, new Date(timestamp));
     }
     return '';
@@ -89,13 +91,15 @@ export class TwitchBotController {
     });
   }
 
-  private answer({ subscription, event }: Request['body']) {
-    const [, name] = /^!(\w+)/.exec(event.message.text.trim()) ?? [];
-    const message = name && runCommand(name.toLowerCase());
+  private async answer({ subscription, event }: Request['body']) {
+    const name = /^!(\w+)/.exec(event.message.text.trim())?.[1].toLowerCase();
+    const message = name && runCommand(name);
     if (!message) return;
+    const channelId = event.broadcaster_user_id;
+    if (!(await this.bots.commandIsOn('twitch', channelId, name))) return;
 
-    void this.chat.send({
-      broadcaster_id: event.broadcaster_user_id,
+    await this.chat.send({
+      broadcaster_id: channelId,
       sender_id: subscription.condition.user_id,
       reply_parent_message_id: event.message_id,
       message,

@@ -48,6 +48,11 @@ export type CommunityBot = Prisma.CommunityBotModel
  */
 export type BotAccess = Prisma.BotAccessModel
 /**
+ * Model DisabledCommand
+ * 
+ */
+export type DisabledCommand = Prisma.DisabledCommandModel
+/**
  * Model ExpRule
  * 
  */

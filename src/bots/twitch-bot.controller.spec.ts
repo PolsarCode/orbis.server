@@ -27,10 +27,15 @@ function chat(text: string, event: object = {}) {
   };
 }
 
+const settled = () => new Promise((resolve) => setImmediate(resolve));
+
 describe('TwitchBotController', () => {
   const original = process.env.TWITCH_EVENTSUB_SECRET;
   const service = { send: jest.fn() };
-  const bots = { removedFromTwitch: jest.fn(() => Promise.resolve()) };
+  const bots = {
+    removedFromTwitch: jest.fn(() => Promise.resolve()),
+    commandIsOn: jest.fn(),
+  };
   const exp = { count: jest.fn() };
   const controller = new TwitchBotController(
     service as unknown as TwitchChatService,
@@ -59,6 +64,7 @@ describe('TwitchBotController', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    bots.commandIsOn.mockResolvedValue(true);
     process.env.TWITCH_EVENTSUB_SECRET = secret;
   });
 
@@ -73,25 +79,39 @@ describe('TwitchBotController', () => {
     ).toBe('hello');
   });
 
-  it.each(['!ping', '  !PING  ', '!ping please'])('answers %p', (text) => {
-    receive('notification', chat(text));
+  it.each(['!ping', '  !PING  ', '!ping please'])(
+    'answers %p',
+    async (text) => {
+      receive('notification', chat(text));
+      await settled();
 
-    expect(service.send).toHaveBeenCalledWith({
-      broadcaster_id: '10',
-      sender_id: '20',
-      reply_parent_message_id: 'abc',
-      message: '🏓 Pong!',
-    });
-  });
+      expect(bots.commandIsOn).toHaveBeenCalledWith('twitch', '10', 'ping');
+      expect(service.send).toHaveBeenCalledWith({
+        broadcaster_id: '10',
+        sender_id: '20',
+        reply_parent_message_id: 'abc',
+        message: '🏓 Pong!',
+      });
+    },
+  );
 
   it.each(['ping', 'say !ping', '!pingpong', '!', '🏓 Pong!'])(
     'stays quiet for %p',
-    (text) => {
+    async (text) => {
       receive('notification', chat(text));
+      await settled();
 
       expect(service.send).not.toHaveBeenCalled();
     },
   );
+
+  it('stays quiet when the command is turned off', async () => {
+    bots.commandIsOn.mockResolvedValue(false);
+    receive('notification', chat('!ping'));
+    await settled();
+
+    expect(service.send).not.toHaveBeenCalled();
+  });
 
   it('refuses a wrong signature, an old message and a missing secret', () => {
     const body = chat('!ping');

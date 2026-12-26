@@ -77,6 +77,12 @@ describe('BotService', () => {
       deleteMany: jest.fn(),
     },
     botAccess: { upsert: jest.fn(), deleteMany: jest.fn() },
+    disabledCommand: {
+      findMany: jest.fn(),
+      count: jest.fn(),
+      upsert: jest.fn(),
+      deleteMany: jest.fn(),
+    },
     $transaction: jest.fn((operations: unknown[]) => Promise.all(operations)),
   };
   const exp = { forget: jest.fn() };
@@ -123,6 +129,63 @@ describe('BotService', () => {
     prisma.discordChartChannel.findMany.mockResolvedValue([]);
     prisma.expRule.findMany.mockResolvedValue([]);
     prisma.expRule.count.mockResolvedValue(0);
+    prisma.disabledCommand.findMany.mockResolvedValue([]);
+  });
+
+  describe('commands', () => {
+    const ping = { communityId: COMMUNITY, platform: 'twitch', name: 'ping' };
+
+    beforeEach(() => as(adminRole, { userId: USER }));
+
+    it('are on until they’re turned off for one platform', async () => {
+      const found = async () =>
+        (await service.find(USER, COMMUNITY)).commands.find(
+          ({ name }) => name === 'ping',
+        );
+      expect(await found()).toMatchObject({ twitch: true, discord: true });
+
+      prisma.disabledCommand.findMany.mockResolvedValue([ping]);
+      expect(await found()).toMatchObject({ twitch: false, discord: true });
+    });
+
+    it('can be turned off and on again', async () => {
+      await service.toggleCommand(USER, COMMUNITY, 'ping', 'twitch', false);
+      expect(prisma.disabledCommand.upsert).toHaveBeenCalledWith({
+        where: { communityId_platform_name: ping },
+        create: ping,
+        update: {},
+      });
+
+      await service.toggleCommand(USER, COMMUNITY, 'ping', 'twitch', true);
+      expect(prisma.disabledCommand.deleteMany).toHaveBeenCalledWith({
+        where: ping,
+      });
+    });
+
+    it('refuses a command that doesn’t exist', async () => {
+      await expect(
+        service.toggleCommand(USER, COMMUNITY, 'nope', 'twitch', false),
+      ).rejects.toThrow(NotFoundException);
+      expect(prisma.disabledCommand.upsert).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['discord' as const, { discordGuildId: '9' }],
+      ['twitch' as const, { twitchUserId: '9' }],
+    ])('checks the community connected on %s', async (platform, bot) => {
+      prisma.disabledCommand.count.mockResolvedValue(1);
+      await expect(service.commandIsOn(platform, '9', 'ping')).resolves.toBe(
+        false,
+      );
+      expect(prisma.disabledCommand.count).toHaveBeenCalledWith({
+        where: { platform, name: 'ping', community: { bot } },
+      });
+
+      prisma.disabledCommand.count.mockResolvedValue(0);
+      await expect(service.commandIsOn(platform, '9', 'ping')).resolves.toBe(
+        true,
+      );
+    });
   });
 
   it('leaves blocked people and people who hide their chat off the leaderboard', async () => {
@@ -151,6 +214,10 @@ describe('BotService', () => {
       [
         'save EXP',
         () => service.saveExp(USER, COMMUNITY, { enabled: true, rules: [] }),
+      ],
+      [
+        'turn off a command',
+        () => service.toggleCommand(USER, COMMUNITY, 'ping', 'twitch', false),
       ],
       [
         'start connecting',

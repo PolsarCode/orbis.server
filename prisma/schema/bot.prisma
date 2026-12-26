@@ -21,6 +21,15 @@ model BotAccess {
   @@id([userId, communityId])
 }
 
+model DisabledCommand {
+  communityId Int
+  platform    AuthProvider
+  name        String
+  community   Community    @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@id([communityId, platform, name])
+}
+
 model ExpRule {
   id          Int           @id @default(autoincrement())
   communityId Int
