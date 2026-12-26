@@ -46,6 +46,9 @@ describe('Deleting accounts whose grace period is over', () => {
     contentReport: { deleteMany: jest.fn() },
     communityBan: { deleteMany: jest.fn(), updateMany: jest.fn() },
     invite: { updateMany: jest.fn() },
+    oAuthAccount: { findMany: jest.fn() },
+    memberExp: { deleteMany: jest.fn() },
+    expCooldown: { deleteMany: jest.fn() },
     notification: { deleteMany: jest.fn() },
     $transaction: jest.fn((work: unknown) =>
       typeof work === 'function' ? work(lock) : Promise.all(work as unknown[]),
@@ -104,6 +107,9 @@ describe('Deleting accounts whose grace period is over', () => {
     prisma.forumPost.findMany.mockResolvedValue([{ id: 21, communityId: 3 }]);
     prisma.post.findMany.mockResolvedValue([{ id: 31 }, { id: 30 }]);
     prisma.libraryEntry.findMany.mockResolvedValue([{ id: 40 }]);
+    prisma.oAuthAccount.findMany.mockResolvedValue([
+      { provider: 'discord', providerAccountId: '30' },
+    ]);
     prisma.comment.findMany
       .mockResolvedValueOnce([{ id: 51 }, { id: 50 }])
       .mockResolvedValueOnce([{ id: 50 }]);
@@ -168,6 +174,12 @@ describe('Deleting accounts whose grace period is over', () => {
     });
     expect(prisma.notification.deleteMany).toHaveBeenCalledWith({
       where: { actorId: 7 },
+    });
+    expect(prisma.memberExp.deleteMany).toHaveBeenCalledWith({
+      where: { platform: 'discord', accountId: '30' },
+    });
+    expect(prisma.expCooldown.deleteMany).toHaveBeenCalledWith({
+      where: { accountId: '30', rule: { platform: 'discord' } },
     });
     expect(prisma.user.delete).toHaveBeenCalledWith({ where: { id: 7 } });
     expect(storage.deleteUrl).toHaveBeenCalledWith(

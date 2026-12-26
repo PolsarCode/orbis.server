@@ -1,0 +1,56 @@
+model CommunityBot {
+  communityId          Int       @id
+  discordGuildId       String?   @unique
+  discordGuildName     String?
+  twitchUserId         String?   @unique
+  twitchLogin          String?
+  twitchSubscriptionId String?   @unique
+  expEnabled           Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  community            Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+}
+
+model BotAccess {
+  userId      Int
+  communityId Int
+  createdAt   DateTime   @default(now())
+  membership  Membership @relation(fields: [userId, communityId], references: [userId, communityId], onDelete: Cascade)
+
+  @@id([userId, communityId])
+}
+
+model ExpRule {
+  id          Int           @id @default(autoincrement())
+  communityId Int
+  platform    AuthProvider
+  channelId   String        @default("")
+  channelName String?
+  amount      Int
+  waitMinutes Int           @default(1)
+  enabled     Boolean       @default(true)
+  community   Community     @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  cooldowns   ExpCooldown[]
+
+  @@unique([communityId, platform, channelId])
+}
+
+model ExpCooldown {
+  ruleId    Int
+  accountId String
+  countedAt DateTime
+  rule      ExpRule  @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@id([ruleId, accountId])
+}
+
+model MemberExp {
+  communityId Int
+  platform    AuthProvider
+  accountId   String
+  name        String
+  exp         Int          @default(0)
+  community   Community    @relation(fields: [communityId], references: [id], onDelete: Cascade)
+
+  @@id([communityId, platform, accountId])
+  @@index([platform, accountId])
+}

@@ -182,6 +182,25 @@ export class AccountExportService {
       }),
     ]);
 
+    const linked = await this.prisma.oAuthAccount.findMany({
+      where: { userId },
+      select: { provider: true, providerAccountId: true },
+    });
+    const chatExp = await this.prisma.memberExp.findMany({
+      where: {
+        OR: linked.map(({ provider, providerAccountId }) => ({
+          platform: provider,
+          accountId: providerAccountId,
+        })),
+      },
+      select: {
+        platform: true,
+        name: true,
+        exp: true,
+        community: { select: { id: true, name: true } },
+      },
+    });
+
     const conversations = await this.prisma.conversation.findMany({
       where: {
         id: {
@@ -307,6 +326,7 @@ export class AccountExportService {
           joinedAt,
         }),
       ),
+      chatExp,
     };
   }
 }

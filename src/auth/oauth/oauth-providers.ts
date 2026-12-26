@@ -18,6 +18,7 @@ type ProviderConfig = {
   scope: string;
   communityScope?: string;
   channelScope?: string;
+  botScope: string;
   profile: (accessToken: string, clientId: string) => Promise<OAuthProfile>;
 };
 
@@ -29,6 +30,7 @@ export type DiscordServer = {
 
 const MANAGE_SERVER = BigInt(0x20);
 const ADMINISTRATOR = BigInt(0x8);
+export const VIEW_CHANNELS = '1024';
 
 export const OAUTH_TIMEOUT_MS = 10_000;
 
@@ -51,6 +53,7 @@ export const oauthProviders: Record<AuthProvider, ProviderConfig> = {
     scope: 'identify email',
     communityScope: 'identify guilds',
     channelScope: 'identify guilds webhook.incoming',
+    botScope: 'identify bot applications.commands',
     profile: async (accessToken) => {
       const user = await getJson('https://discord.com/api/users/@me', {
         Authorization: `Bearer ${accessToken}`,
@@ -75,6 +78,7 @@ export const oauthProviders: Record<AuthProvider, ProviderConfig> = {
     authorizeUrl: 'https://id.twitch.tv/oauth2/authorize',
     tokenUrl: 'https://id.twitch.tv/oauth2/token',
     scope: 'user:read:email',
+    botScope: 'channel:bot',
     profile: async (accessToken, clientId) => {
       const { data } = await getJson('https://api.twitch.tv/helix/users', {
         Authorization: `Bearer ${accessToken}`,

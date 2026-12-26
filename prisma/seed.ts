@@ -27,6 +27,7 @@ const PAGE_TOURS = [
   'media',
   'explore',
   'reports',
+  'bot',
 ];
 
 const characters = {
@@ -116,6 +117,7 @@ const communities: SeedCommunity[] = [
     owner: 'admin',
     isPublic: true,
     isVerified: true,
+    admins: ['anya', 'nami'],
     members: [
       ['admin', 'Club President'],
       ['anya'],
@@ -2991,6 +2993,60 @@ async function main() {
             reddit: 'https://www.reddit.com/r/seasonalanimeclub',
           },
         },
+      });
+      await prisma.communityBot.create({
+        data: {
+          communityId: created.id,
+          discordGuildId: '300000000000000001',
+          discordGuildName: 'Seasonal Anime Club',
+          twitchUserId: '300000001',
+          twitchLogin: 'seasonalanimeclub',
+          expEnabled: true,
+        },
+      });
+      await prisma.botAccess.create({
+        data: { communityId: created.id, userId: userIds.anya },
+      });
+      await prisma.expRule.createMany({
+        data: [
+          { platform: 'discord' as const, amount: 5 },
+          { platform: 'twitch' as const, amount: 3 },
+          {
+            platform: 'discord' as const,
+            channelId: '300000000000000101',
+            channelName: 'episode-reactions',
+            amount: 15,
+            waitMinutes: 5,
+          },
+          {
+            platform: 'discord' as const,
+            channelId: '300000000000000102',
+            channelName: 'bot-commands',
+            amount: 1,
+            enabled: false,
+          },
+        ].map((rule) => ({ ...rule, communityId: created.id })),
+      });
+      await prisma.memberExp.createMany({
+        data: [
+          { accountId: '100000000000000001', name: 'orbis_admin', exp: 3410 },
+          { accountId: '100000000000000002', name: 'Bond', exp: 2260 },
+          { accountId: '100000000000000003', name: 'Yor', exp: 1845 },
+        ].map((member) => ({
+          ...member,
+          communityId: created.id,
+          platform: 'discord' as const,
+        })),
+      });
+      await prisma.memberExp.createMany({
+        data: [
+          { accountId: '200000001', name: 'orbis_admin', exp: 565 },
+          { accountId: '200000002', name: 'loid_forger', exp: 1290 },
+        ].map((member) => ({
+          ...member,
+          communityId: created.id,
+          platform: 'twitch' as const,
+        })),
       });
       const alphabet =
         'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';

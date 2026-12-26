@@ -12,6 +12,7 @@ import { UsersService } from '../users/users.service';
 import { PrismaService } from '../prisma.service';
 import { StorageModule } from '../storage/storage.module';
 import { PresenceModule } from '../friends/presence.module';
+import { BotsModule } from '../bots/bots.module';
 import { CommunitiesModule } from '../communities/communities.module';
 import { DiscordChannelModule } from '../discord-channel/discord-channel.module';
 import { DiscordChartsModule } from '../discord-charts/discord-charts.module';
@@ -26,6 +27,7 @@ import { TwoFactorService } from './two-factor/two-factor.service';
     CommunitiesModule,
     DiscordChannelModule,
     DiscordChartsModule,
+    BotsModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET,
       signOptions: { expiresIn: '7d' },

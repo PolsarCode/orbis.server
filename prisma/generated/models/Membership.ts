@@ -248,6 +248,7 @@ export type MembershipWhereInput = {
   community?: Prisma.XOR<Prisma.CommunityScalarRelationFilter, Prisma.CommunityWhereInput>
   folder?: Prisma.XOR<Prisma.RailFolderNullableScalarRelationFilter, Prisma.RailFolderWhereInput> | null
   roles?: Prisma.MembershipRoleListRelationFilter
+  botAccess?: Prisma.XOR<Prisma.BotAccessNullableScalarRelationFilter, Prisma.BotAccessWhereInput> | null
 }
 
 export type MembershipOrderByWithRelationInput = {
@@ -262,6 +263,7 @@ export type MembershipOrderByWithRelationInput = {
   community?: Prisma.CommunityOrderByWithRelationInput
   folder?: Prisma.RailFolderOrderByWithRelationInput
   roles?: Prisma.MembershipRoleOrderByRelationAggregateInput
+  botAccess?: Prisma.BotAccessOrderByWithRelationInput
 }
 
 export type MembershipWhereUniqueInput = Prisma.AtLeast<{
@@ -280,6 +282,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   community?: Prisma.XOR<Prisma.CommunityScalarRelationFilter, Prisma.CommunityWhereInput>
   folder?: Prisma.XOR<Prisma.RailFolderNullableScalarRelationFilter, Prisma.RailFolderWhereInput> | null
   roles?: Prisma.MembershipRoleListRelationFilter
+  botAccess?: Prisma.XOR<Prisma.BotAccessNullableScalarRelationFilter, Prisma.BotAccessWhereInput> | null
 }, "userId_communityId">
 
 export type MembershipOrderByWithAggregationInput = {
@@ -319,6 +322,7 @@ export type MembershipCreateInput = {
   community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
   folder?: Prisma.RailFolderCreateNestedOneWithoutMembershipsInput
   roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUncheckedCreateInput = {
@@ -330,6 +334,7 @@ export type MembershipUncheckedCreateInput = {
   folderId?: number | null
   joinedAt?: Date | string
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessUncheckedCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUpdateInput = {
@@ -341,6 +346,7 @@ export type MembershipUpdateInput = {
   community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
   folder?: Prisma.RailFolderUpdateOneWithoutMembershipsNestedInput
   roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateInput = {
@@ -352,6 +358,7 @@ export type MembershipUncheckedUpdateInput = {
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUncheckedUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipCreateManyInput = {
@@ -379,6 +386,11 @@ export type MembershipUncheckedUpdateManyInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type MembershipScalarRelationFilter = {
+  is?: Prisma.MembershipWhereInput
+  isNot?: Prisma.MembershipWhereInput
 }
 
 export type MembershipListRelationFilter = {
@@ -440,9 +452,18 @@ export type MembershipSumOrderByAggregateInput = {
   folderId?: Prisma.SortOrder
 }
 
-export type MembershipScalarRelationFilter = {
-  is?: Prisma.MembershipWhereInput
-  isNot?: Prisma.MembershipWhereInput
+export type MembershipCreateNestedOneWithoutBotAccessInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutBotAccessInput, Prisma.MembershipUncheckedCreateWithoutBotAccessInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutBotAccessInput
+  connect?: Prisma.MembershipWhereUniqueInput
+}
+
+export type MembershipUpdateOneRequiredWithoutBotAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipCreateWithoutBotAccessInput, Prisma.MembershipUncheckedCreateWithoutBotAccessInput>
+  connectOrCreate?: Prisma.MembershipCreateOrConnectWithoutBotAccessInput
+  upsert?: Prisma.MembershipUpsertWithoutBotAccessInput
+  connect?: Prisma.MembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipUpdateToOneWithWhereWithoutBotAccessInput, Prisma.MembershipUpdateWithoutBotAccessInput>, Prisma.MembershipUncheckedUpdateWithoutBotAccessInput>
 }
 
 export type MembershipCreateNestedManyWithoutCommunityInput = {
@@ -593,6 +614,66 @@ export type MembershipUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.MembershipScalarWhereInput | Prisma.MembershipScalarWhereInput[]
 }
 
+export type MembershipCreateWithoutBotAccessInput = {
+  nickname?: string | null
+  showLibraryUpdates?: boolean
+  position?: number
+  joinedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
+  folder?: Prisma.RailFolderCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+}
+
+export type MembershipUncheckedCreateWithoutBotAccessInput = {
+  userId: number
+  communityId: number
+  nickname?: string | null
+  showLibraryUpdates?: boolean
+  position?: number
+  folderId?: number | null
+  joinedAt?: Date | string
+  roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+}
+
+export type MembershipCreateOrConnectWithoutBotAccessInput = {
+  where: Prisma.MembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutBotAccessInput, Prisma.MembershipUncheckedCreateWithoutBotAccessInput>
+}
+
+export type MembershipUpsertWithoutBotAccessInput = {
+  update: Prisma.XOR<Prisma.MembershipUpdateWithoutBotAccessInput, Prisma.MembershipUncheckedUpdateWithoutBotAccessInput>
+  create: Prisma.XOR<Prisma.MembershipCreateWithoutBotAccessInput, Prisma.MembershipUncheckedCreateWithoutBotAccessInput>
+  where?: Prisma.MembershipWhereInput
+}
+
+export type MembershipUpdateToOneWithWhereWithoutBotAccessInput = {
+  where?: Prisma.MembershipWhereInput
+  data: Prisma.XOR<Prisma.MembershipUpdateWithoutBotAccessInput, Prisma.MembershipUncheckedUpdateWithoutBotAccessInput>
+}
+
+export type MembershipUpdateWithoutBotAccessInput = {
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
+  folder?: Prisma.RailFolderUpdateOneWithoutMembershipsNestedInput
+  roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+}
+
+export type MembershipUncheckedUpdateWithoutBotAccessInput = {
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  communityId?: Prisma.IntFieldUpdateOperationsInput | number
+  nickname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showLibraryUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+}
+
 export type MembershipCreateWithoutCommunityInput = {
   nickname?: string | null
   showLibraryUpdates?: boolean
@@ -601,6 +682,7 @@ export type MembershipCreateWithoutCommunityInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   folder?: Prisma.RailFolderCreateNestedOneWithoutMembershipsInput
   roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutCommunityInput = {
@@ -611,6 +693,7 @@ export type MembershipUncheckedCreateWithoutCommunityInput = {
   folderId?: number | null
   joinedAt?: Date | string
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessUncheckedCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutCommunityInput = {
@@ -660,6 +743,7 @@ export type MembershipCreateWithoutFolderInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
   roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutFolderInput = {
@@ -670,6 +754,7 @@ export type MembershipUncheckedCreateWithoutFolderInput = {
   position?: number
   joinedAt?: Date | string
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessUncheckedCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutFolderInput = {
@@ -706,6 +791,7 @@ export type MembershipCreateWithoutRolesInput = {
   user: Prisma.UserCreateNestedOneWithoutMembershipsInput
   community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
   folder?: Prisma.RailFolderCreateNestedOneWithoutMembershipsInput
+  botAccess?: Prisma.BotAccessCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutRolesInput = {
@@ -716,6 +802,7 @@ export type MembershipUncheckedCreateWithoutRolesInput = {
   position?: number
   folderId?: number | null
   joinedAt?: Date | string
+  botAccess?: Prisma.BotAccessUncheckedCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutRolesInput = {
@@ -742,6 +829,7 @@ export type MembershipUpdateWithoutRolesInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
   folder?: Prisma.RailFolderUpdateOneWithoutMembershipsNestedInput
+  botAccess?: Prisma.BotAccessUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutRolesInput = {
@@ -752,6 +840,7 @@ export type MembershipUncheckedUpdateWithoutRolesInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  botAccess?: Prisma.BotAccessUncheckedUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipCreateWithoutUserInput = {
@@ -762,6 +851,7 @@ export type MembershipCreateWithoutUserInput = {
   community: Prisma.CommunityCreateNestedOneWithoutMembershipsInput
   folder?: Prisma.RailFolderCreateNestedOneWithoutMembershipsInput
   roles?: Prisma.MembershipRoleCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipUncheckedCreateWithoutUserInput = {
@@ -772,6 +862,7 @@ export type MembershipUncheckedCreateWithoutUserInput = {
   folderId?: number | null
   joinedAt?: Date | string
   roles?: Prisma.MembershipRoleUncheckedCreateNestedManyWithoutMembershipInput
+  botAccess?: Prisma.BotAccessUncheckedCreateNestedOneWithoutMembershipInput
 }
 
 export type MembershipCreateOrConnectWithoutUserInput = {
@@ -817,6 +908,7 @@ export type MembershipUpdateWithoutCommunityInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   folder?: Prisma.RailFolderUpdateOneWithoutMembershipsNestedInput
   roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutCommunityInput = {
@@ -827,6 +919,7 @@ export type MembershipUncheckedUpdateWithoutCommunityInput = {
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUncheckedUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutCommunityInput = {
@@ -855,6 +948,7 @@ export type MembershipUpdateWithoutFolderInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
   community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
   roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutFolderInput = {
@@ -865,6 +959,7 @@ export type MembershipUncheckedUpdateWithoutFolderInput = {
   position?: Prisma.IntFieldUpdateOperationsInput | number
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUncheckedUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutFolderInput = {
@@ -893,6 +988,7 @@ export type MembershipUpdateWithoutUserInput = {
   community?: Prisma.CommunityUpdateOneRequiredWithoutMembershipsNestedInput
   folder?: Prisma.RailFolderUpdateOneWithoutMembershipsNestedInput
   roles?: Prisma.MembershipRoleUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateWithoutUserInput = {
@@ -903,6 +999,7 @@ export type MembershipUncheckedUpdateWithoutUserInput = {
   folderId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.MembershipRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  botAccess?: Prisma.BotAccessUncheckedUpdateOneWithoutMembershipNestedInput
 }
 
 export type MembershipUncheckedUpdateManyWithoutUserInput = {
@@ -957,6 +1054,7 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
   folder?: boolean | Prisma.Membership$folderArgs<ExtArgs>
   roles?: boolean | Prisma.Membership$rolesArgs<ExtArgs>
+  botAccess?: boolean | Prisma.Membership$botAccessArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membership"]>
 
@@ -1002,6 +1100,7 @@ export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   community?: boolean | Prisma.CommunityDefaultArgs<ExtArgs>
   folder?: boolean | Prisma.Membership$folderArgs<ExtArgs>
   roles?: boolean | Prisma.Membership$rolesArgs<ExtArgs>
+  botAccess?: boolean | Prisma.Membership$botAccessArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MembershipIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1022,6 +1121,7 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
     community: Prisma.$CommunityPayload<ExtArgs>
     folder: Prisma.$RailFolderPayload<ExtArgs> | null
     roles: Prisma.$MembershipRolePayload<ExtArgs>[]
+    botAccess: Prisma.$BotAccessPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     userId: number
@@ -1429,6 +1529,7 @@ export interface Prisma__MembershipClient<T, Null = never, ExtArgs extends runti
   community<T extends Prisma.CommunityDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CommunityDefaultArgs<ExtArgs>>): Prisma.Prisma__CommunityClient<runtime.Types.Result.GetResult<Prisma.$CommunityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   folder<T extends Prisma.Membership$folderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$folderArgs<ExtArgs>>): Prisma.Prisma__RailFolderClient<runtime.Types.Result.GetResult<Prisma.$RailFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   roles<T extends Prisma.Membership$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  botAccess<T extends Prisma.Membership$botAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Membership$botAccessArgs<ExtArgs>>): Prisma.Prisma__BotAccessClient<runtime.Types.Result.GetResult<Prisma.$BotAccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1901,6 +2002,25 @@ export type Membership$rolesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.MembershipRoleScalarFieldEnum | Prisma.MembershipRoleScalarFieldEnum[]
+}
+
+/**
+ * Membership.botAccess
+ */
+export type Membership$botAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BotAccess
+   */
+  select?: Prisma.BotAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BotAccess
+   */
+  omit?: Prisma.BotAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BotAccessInclude<ExtArgs> | null
+  where?: Prisma.BotAccessWhereInput
 }
 
 /**

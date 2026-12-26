@@ -18,6 +18,31 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model CommunityBot
+ * 
+ */
+export type CommunityBot = Prisma.CommunityBotModel
+/**
+ * Model BotAccess
+ * 
+ */
+export type BotAccess = Prisma.BotAccessModel
+/**
+ * Model ExpRule
+ * 
+ */
+export type ExpRule = Prisma.ExpRuleModel
+/**
+ * Model ExpCooldown
+ * 
+ */
+export type ExpCooldown = Prisma.ExpCooldownModel
+/**
+ * Model MemberExp
+ * 
+ */
+export type MemberExp = Prisma.MemberExpModel
+/**
  * Model Community
  * 
  */

@@ -27,8 +27,8 @@ export * from "./enums"
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Communities
- * const communities = await prisma.community.findMany()
+ * // Fetch zero or more CommunityBots
+ * const communityBots = await prisma.communityBot.findMany()
  * ```
  * 
  * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
@@ -37,6 +37,31 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model CommunityBot
+ * 
+ */
+export type CommunityBot = Prisma.CommunityBotModel
+/**
+ * Model BotAccess
+ * 
+ */
+export type BotAccess = Prisma.BotAccessModel
+/**
+ * Model ExpRule
+ * 
+ */
+export type ExpRule = Prisma.ExpRuleModel
+/**
+ * Model ExpCooldown
+ * 
+ */
+export type ExpCooldown = Prisma.ExpCooldownModel
+/**
+ * Model MemberExp
+ * 
+ */
+export type MemberExp = Prisma.MemberExpModel
 /**
  * Model Community
  * 
